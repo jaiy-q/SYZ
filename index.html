@@ -202,6 +202,20 @@ body{background:
 .rock-card h4{font-size:15px;letter-spacing:.1em;display:flex;align-items:center}
 .rock-card p{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.7}
 .rock-card .en{font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+.rock-detail .back-link{margin-bottom:20px}
+.rock-intro{border:1px solid var(--line);border-radius:16px;padding:18px 20px;
+  background:rgba(15,29,42,.72);color:#c7d5de;font-size:13px;line-height:1.9}
+.rock-intro b{color:var(--gold-bright)}
+.rock-group{margin-top:20px;padding:20px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(135deg,rgba(78,44,24,.35),rgba(16,26,34,.78))}
+.rock-group h3{font-size:17px;letter-spacing:.08em;color:var(--gold-bright);margin-bottom:5px}
+.rock-group .group-note{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:14px}
+.rock-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.rock-example{padding:14px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.035)}
+.rock-example h4{font-size:14px;color:var(--ink);letter-spacing:.04em}
+.rock-example .rock-en{font-size:10px;color:var(--muted);margin:3px 0 7px;letter-spacing:.08em}
+.rock-example p{font-size:12px;color:#c7d5de;line-height:1.8}
+.rock-axis{font-size:11px;color:var(--gold);letter-spacing:.08em;margin-top:14px}
 
 footer{text-align:center;color:var(--muted);font-size:11px;letter-spacing:.12em;margin-top:50px;
   padding-top:24px;border-top:1px solid var(--line);line-height:2}
@@ -243,15 +257,15 @@ footer b{color:var(--gold)}
         <div class="portrait"><img src="assets/trilobite.png" alt="三三·三叶虫"></div>
         <div class="cast-name">三三</div><div class="cast-role">三叶虫 · 古生代海洋</div>
       </div>
-      <div class="cast-item" onclick="go('land','zone-igneous')">
+      <div class="cast-item" onclick="go('rock-igneous')">
         <div class="portrait"><img src="assets/basalt.png" alt="玄仔·玄武岩"></div>
         <div class="cast-name">玄仔</div><div class="cast-role">玄武岩 · 火成岩</div>
       </div>
-      <div class="cast-item" onclick="go('land','zone-metamorphic')">
+      <div class="cast-item" onclick="go('rock-metamorphic')">
         <div class="portrait"><img src="assets/serpentine-marble.png" alt="纹纹·蛇纹石化大理岩"></div>
         <div class="cast-name">纹纹</div><div class="cast-role">蛇纹石化大理岩 · 变质岩</div>
       </div>
-      <div class="cast-item" onclick="go('land','zone-igneous')">
+      <div class="cast-item" onclick="go('rock-igneous')">
         <div class="portrait"><img src="assets/prehnite.png" alt="葡葡·葡萄石"></div>
         <div class="cast-name">葡葡</div><div class="cast-role">葡萄石 · 次生矿物</div>
       </div>
@@ -368,17 +382,17 @@ footer b{color:var(--gold)}
             <text x="330" y="466" fill="#eafaff" font-size="15" font-weight="700">澜澜</text>
             <text x="330" y="482" fill="#9ee3ff" font-size="9">海蓝宝石</text>
           </g>
-          <g onclick="go('land','zone-igneous')" style="cursor:pointer">
+          <g onclick="go('rock-igneous')" style="cursor:pointer">
             <circle cx="845" cy="200" r="26" fill="#4a2a18" stroke="#ffb26b" stroke-width="2"/>
             <text x="845" y="196" fill="#fff3df" font-size="15" font-weight="700">玄仔</text>
             <text x="845" y="212" fill="#ffd9ad" font-size="9">玄武岩</text>
           </g>
-          <g onclick="go('land','zone-metamorphic')" style="cursor:pointer">
+          <g onclick="go('rock-metamorphic')" style="cursor:pointer">
             <circle cx="620" cy="240" r="26" fill="#4a2a18" stroke="#ffb26b" stroke-width="2"/>
             <text x="620" y="236" fill="#fff3df" font-size="15" font-weight="700">纹纹</text>
             <text x="620" y="252" fill="#ffd9ad" font-size="9">大理岩</text>
           </g>
-          <g onclick="go('land','zone-igneous')" style="cursor:pointer">
+          <g onclick="go('rock-igneous')" style="cursor:pointer">
             <circle cx="900" cy="300" r="26" fill="#4a2a18" stroke="#ffb26b" stroke-width="2"/>
             <text x="900" y="296" fill="#fff3df" font-size="15" font-weight="700">葡葡</text>
             <text x="900" y="312" fill="#ffd9ad" font-size="9">葡萄石</text>
@@ -529,7 +543,7 @@ footer b{color:var(--gold)}
           <span class="trait">外冷内热的反差萌</span><span class="trait">硬核靠谱的担当</span>
           <span class="trait">秩序感「强迫症」</span><span class="trait">低调的大地基石</span>
         </div>
-        <div style="margin-top:16px"><button class="back-link" style="margin:0" onclick="go('land','zone-igneous')">前往陆地 · 岩浆岩 →</button></div>
+        <div style="margin-top:16px"><button class="back-link" style="margin:0" onclick="go('rock-igneous')">前往陆地 · 岩浆岩 →</button></div>
       </div>
     </div>
 
@@ -544,204 +558,143 @@ footer b{color:var(--gold)}
     <div class="sec-head">
       <div class="sec-kicker">LAND REALM · THREE MAJOR ROCK TYPES</div>
       <h2 class="sec-title">陆地之境</h2>
-      <p class="sec-desc">按照三大类岩石分类——岩浆岩、沉积岩、变质岩，认识石语者家族的大地成员</p>
+      <p class="sec-desc">选择一类岩石，按普通地质学中的常见分类继续探索</p>
     </div>
 
     <div class="rock-types">
-      <div class="rock-card" onclick="jump('zone-igneous')">
+      <div class="rock-card" onclick="go('rock-igneous')">
         <h4><span class="dot" style="background:#ff8a3d"></span>岩浆岩（火成岩）</h4>
         <div class="en">Igneous Rock</div>
-        <p>岩浆冷凝而成 · 代表角色：玄仔（玄武岩），伴生次生矿物葡葡（葡萄石）</p>
+        <p>岩浆冷凝形成 · 按成分与侵入、喷出产状认识常见岩类</p>
       </div>
-      <div class="rock-card" onclick="jump('zone-sedimentary')">
+      <div class="rock-card" onclick="go('rock-sedimentary')">
         <h4><span class="dot" style="background:#d9c08a"></span>沉积岩</h4>
         <div class="en">Sedimentary Rock</div>
-        <p>风化搬运沉积成岩 · 承载古生物化石，三叶虫化石即赋存于沉积岩地层</p>
+        <p>沉积物或沉淀物固结形成 · 按物质来源与成因分类</p>
       </div>
-      <div class="rock-card" onclick="jump('zone-metamorphic')">
+      <div class="rock-card" onclick="go('rock-metamorphic')">
         <h4><span class="dot" style="background:#9ed3a6"></span>变质岩</h4>
         <div class="en">Metamorphic Rock</div>
-        <p>高温高压交代变质 · 代表角色：纹纹（蛇纹石化大理岩）</p>
+        <p>原岩在固态下经变质作用形成 · 按片理等结构特征分类</p>
       </div>
     </div>
+    <footer>石语者 · AI 地质拟人互动平台 &nbsp;|&nbsp; <b>奇石物语</b> · 河北地质大学地球科学学院</footer>
+  </div>
+</section>
 
-    <!-- Igneous : Basalt + Prehnite + video -->
-    <div class="zone land-zone" id="zone-igneous">
-      <div class="zone-info">
-        <div class="zone-tag">🔥 类别一 · 岩浆岩（火成岩）</div>
-        <h3>熔心少年 · 玄武岩</h3>
-        <div class="latin">Basalt · 基性喷出岩（火山岩）</div>
-        <p>由地幔部分熔融形成的玄武岩浆喷出地表冷凝而成，多产于大洋中脊、岛弧及大陆裂谷；熔岩黏度小、流动性强，喷出温度约 1200℃。玄武岩是岩性名称而非特定地质年代单位，各地质时期均有产出，如海南琼北玄武岩属新生代上新世—更新世，月球玄武岩形成于约 33—37 亿年前。</p>
-        <div class="quote">「别看我冷，我心里还留着一千二百度。」1200℃ 岩浆迅速冷却成岩——冷的是壳，热的是心。</div>
-        <p>主要矿物为基性斜长石（拉长石、中长石）与辉石（普通辉石），常含橄榄石；SiO₂ 约 45%~52%，富 Fe、Mg、Ca。致密坚硬，抗压强度可达 300 MPa，常见气孔构造、杏仁构造及规则五/六边形柱状节理。</p>
-        <div class="facts">
-          <span class="fact"><b>喷出温度</b> 约 1200℃</span>
-          <span class="fact"><b>密度</b> 2.8~3.3 g/cm³</span>
-          <span class="fact"><b>抗压</b> 可达 300 MPa</span>
-          <span class="fact"><b>主要矿物</b> 基性斜长石 / 辉石</span>
-        </div>
-        <div class="traits">
-          <span class="trait">外冷内热的反差萌</span><span class="trait">硬核靠谱的担当</span>
-          <span class="trait">秩序感「强迫症」</span><span class="trait">低调的大地基石</span>
-        </div>
-      </div>
-      <div class="zone-visual">
-        <div class="char-card">
-          <div class="portrait"><img src="assets/basalt.png" alt="玄仔"></div>
-          <div>
-            <h4>玄仔</h4>
-            <div class="sub">熔心少年 · 大地基石</div>
-            <div class="say">「别看我冷，我心里还留着一千二百度。」</div>
-          </div>
-        </div>
-        <div class="video-box">
-          <div class="video-label">▶ 角色自我介绍 · 玄武岩</div>
-          <video controls preload="metadata" poster="assets/basalt.png" playsinline>
-            <source src="assets/intro-basalt.mp4" type="video/mp4">
-            您的浏览器不支持 HTML5 视频播放。
-          </video>
-        </div>
-        <div class="mini-note">视频：自我介绍-玄武岩.mp4 · 可直接在上方播放器观看</div>
+<!-- ============ ROCK TYPE DETAILS ============ -->
+<section class="view rock-detail" id="v-rock-igneous">
+  <div class="wrap">
+    <button class="back-link" onclick="go('land')">← 返回陆地之境</button>
+    <div class="sec-head">
+      <div class="sec-kicker">IGNEOUS ROCKS</div>
+      <h2 class="sec-title">岩浆岩（火成岩）</h2>
+      <p class="sec-desc">岩浆或熔岩冷却、结晶形成</p>
+    </div>
+    <div class="rock-intro"><b>分类依据：</b>常先按化学成分和矿物组合由长英质（传统称酸性）至超镁铁质（传统称超基性）概分；另按形成位置分侵入岩和喷出岩。成分类别与产状是不同分类轴，以下列出各组合的常见代表，界限依教材与分类方案略有差异。</div>
+    <div class="rock-group">
+      <h3>长英质（酸性）</h3>
+      <p class="group-note">富硅、富长石和石英，常见浅色；常见侵入岩—喷出岩对应如下。</p>
+      <div class="rock-examples">
+        <article class="rock-example"><h4>花岗岩</h4><div class="rock-en">Granite · 侵入岩</div><p>常见粗粒结构，主要由石英、钾长石和斜长石组成，常含黑云母；是大陆地壳常见岩石。</p></article>
+        <article class="rock-example"><h4>流纹岩</h4><div class="rock-en">Rhyolite · 喷出岩</div><p>与花岗岩成分相近，熔岩在地表较快冷却，通常细粒；可见流纹构造。</p></article>
       </div>
     </div>
-
-    <!-- Associated secondary mineral : Prehnite -->
-    <div class="zone land-zone rev" id="zone-secondary">
-      <div class="zone-visual">
-        <div class="char-card">
-          <div class="portrait"><img src="assets/prehnite.png" alt="葡葡"></div>
-          <div>
-            <h4>葡葡</h4>
-            <div class="sub">翠珠抱团者 · 气孔里的温柔</div>
-            <div class="say">「一颗挨着一颗抱成串，就再也不怕孤单啦～」</div>
-          </div>
-        </div>
-        <div class="video-slot">
-          <div class="vi">🎬</div>
-          <b>角色短片 · 视频插入位</b>
-          <span>可在此插入葡葡（葡萄石）的自我介绍视频</span>
-        </div>
-      </div>
-      <div class="zone-info">
-        <div class="zone-tag">💠 关联角色 · 次生矿物（玄武岩气孔中生成）</div>
-        <h3>气孔里慢慢长出的耐心派</h3>
-        <div class="latin">Prehnite · 葡萄石（含水钙铝硅酸盐）</div>
-        <p>葡萄石是经热液蚀变形成的<strong>次生矿物</strong>，主要产在<strong>玄武岩等基性喷出岩的气孔和裂隙中</strong>，常与沸石类、方解石共生。化学式 Ca₂Al(AlSi₃O₁₀)(OH)₂，斜方晶系，集合体常呈葡萄状、肾状，因颗颗圆润凸起形似葡萄串而得名，故与玄仔紧密相伴。</p>
-        <div class="quote">「一颗挨着一颗抱成串，就再也不怕孤单啦～」是团队里最爱热闹的黏合剂。</div>
-        <p>常呈浅绿色，以黄绿色为佳，透明至半透明，玻璃光泽至珍珠光泽，优质者质感似"冰种翡翠"；摩氏硬度 6~6.5。为纪念 18 世纪在南非发现该矿物的荷兰陆军上校 Hendrik von Prehn，优质黄绿色种曾被称为"好望角祖母绿"。</p>
-        <div class="facts">
-          <span class="fact"><b>硬度</b> 6~6.5</span>
-          <span class="fact"><b>产状</b> 玄武岩气孔 / 裂隙</span>
-          <span class="fact"><b>命名</b> Hendrik von Prehn</span>
-        </div>
-        <div class="traits">
-          <span class="trait">爱抱团的人气王</span><span class="trait">圆润温柔的软萌担当</span>
-          <span class="trait">气孔里的耐心派</span><span class="trait">记着上校的念旧人</span>
-        </div>
+    <div class="rock-group">
+      <h3>中性</h3>
+      <p class="group-note">成分和矿物组合介于长英质与镁铁质之间，常见灰色调。</p>
+      <div class="rock-examples">
+        <article class="rock-example"><h4>闪长岩</h4><div class="rock-en">Diorite · 侵入岩</div><p>常呈中粒至粗粒，斜长石与角闪石等暗色矿物构成典型的“花斑”外观。</p></article>
+        <article class="rock-example"><h4>安山岩</h4><div class="rock-en">Andesite · 喷出岩</div><p>中性成分的常见火山岩，通常细粒或斑状结构，常见于岛弧等火山环境。</p></article>
       </div>
     </div>
-
-    <!-- Sedimentary : fossils -->
-    <div class="zone land-zone" id="zone-sedimentary">
-      <div class="zone-info">
-        <div class="zone-tag">📜 类别二 · 沉积岩（Sedimentary Rock）</div>
-        <h3>保存亿年记忆的岩层书页</h3>
-        <div class="latin">Sedimentary Rock · 化石的载体</div>
-        <p>沉积岩由风化剥蚀产物经搬运、沉积、固结成岩而形成，常呈层状，是<strong>保存古生物化石最重要的岩石类型</strong>。我们熟悉的三叶虫背壳化石、石灰岩、白云岩等，大多赋存于沉积岩地层之中；地质学家正是依靠沉积岩层与标准化石，重建古地理环境、划分对比地质年代。</p>
-        <div class="quote">「岁月失语，唯石能言。」一层层沉积岩，就是地球写下的编年史。</div>
-        <p>与三叶虫的相遇，就藏在沉积岩的层理之间——点击下方可回到海洋之境，观看三三（三叶虫）的自我介绍短片。</p>
-        <div class="facts">
-          <span class="fact"><b>典型构造</b> 层理</span>
-          <span class="fact"><b>常见类型</b> 石灰岩 / 砂岩 / 页岩</span>
-          <span class="fact"><b>科学价值</b> 化石载体 · 地层划分</span>
-        </div>
-        <div style="margin-top:16px"><button class="back-link" style="margin:0" onclick="go('ocean','zone-shallow')">前往海洋 · 看三叶虫短片 →</button></div>
-      </div>
-      <div class="zone-visual">
-        <div class="char-card">
-          <div class="portrait"><img src="assets/trilobite.png" alt="三叶虫化石"></div>
-          <div>
-            <h4>三三 · 化石印记</h4>
-            <div class="sub">沉积岩地层中的寒武纪标准化石</div>
-            <div class="say">「我不是昆虫哦，我是三叶虫纲！」</div>
-          </div>
-        </div>
-        <div class="video-slot">
-          <div class="vi">🐚</div>
-          <b>古生物化石 · 沉积岩的珍藏</b>
-          <span>三叶虫自我介绍视频见「海洋之境 · 浅海陆架」</span>
-        </div>
+    <div class="rock-group">
+      <h3>镁铁质（基性）</h3>
+      <p class="group-note">相对富铁、镁，常含辉石和钙质斜长石；喷出岩冷却较快、侵入岩冷却较慢。</p>
+      <div class="rock-examples">
+        <article class="rock-example"><h4>辉长岩</h4><div class="rock-en">Gabbro · 侵入岩</div><p>常呈粗粒结构，主要矿物为辉石和钙质斜长石，是玄武质岩浆在地下缓慢冷却的常见产物。</p></article>
+        <article class="rock-example"><h4>玄武岩</h4><div class="rock-en">Basalt · 喷出岩</div><p>常呈细粒结构，主要由基性斜长石和辉石组成，常见于洋壳及火山熔岩流。</p></article>
       </div>
     </div>
-
-    <!-- Metamorphic : Serpentinized marble -->
-    <div class="zone land-zone rev" id="zone-metamorphic">
-      <div class="zone-visual">
-        <div class="char-card">
-          <div class="portrait"><img src="assets/serpentine-marble.png" alt="纹纹"></div>
-          <div>
-            <h4>纹纹</h4>
-            <div class="sub">碧玉织纹者 · 山河的记事本</div>
-            <div class="say">「我身上的每一道纹，都是山川慢慢写给我的信。」</div>
-          </div>
-        </div>
-        <div class="video-slot">
-          <div class="vi">🎬</div>
-          <b>角色短片 · 视频插入位</b>
-          <span>可在此插入纹纹（蛇纹石化大理岩）的自我介绍视频</span>
-        </div>
-      </div>
-      <div class="zone-info">
-        <div class="zone-tag">🌿 类别三 · 变质岩（Metamorphic Rock）</div>
-        <h3>碧玉织纹者 · 蛇纹石化大理岩</h3>
-        <div class="latin">Serpentinized Marble · 区域变质岩</div>
-        <p>含蛇纹石的大理岩，属区域变质岩类，由含二氧化硅的热液在区域变质条件下交代白云岩等含镁质碳酸盐岩而成。主要矿物为方解石（约 45%~55%）、白云石（约 5%~10%）与蛇纹石（约 10%~35%）；因含碳酸盐，<strong>遇稀盐酸起泡</strong>。</p>
-        <div class="quote">「我身上的每一道纹，都是山川慢慢写给我的信。」黄绿与墨绿交织的蜿蜒"蛇纹"酷似蛇皮。</div>
-        <p>浅绿灰至绿色、黄绿色或黄白色，鳞片—粒状变晶结构、块状构造，蜡状光泽、质地细腻温润，蛇纹石摩氏硬度约 2.5~4，手摸有滑感。优质者可作彩石与玉石，陕西"蓝田玉"即属此类；河北承德、山东莱阳、辽宁辽阳、重庆城口、内蒙古武川等地均有产出。</p>
-        <div class="facts">
-          <span class="fact"><b>结构</b> 鳞片—粒状变晶</span>
-          <span class="fact"><b>硬度</b> 蛇纹石约 2.5~4</span>
-          <span class="fact"><b>鉴定</b> 遇稀盐酸起泡</span>
-          <span class="fact"><b>名产</b> 陕西「蓝田玉」</span>
-        </div>
-        <div class="traits">
-          <span class="trait">温柔治愈的老好人</span><span class="trait">慢工出细活的慢热派</span>
-          <span class="trait">遇酸吐泡泡的诚实小可爱</span><span class="trait">身怀「玉」质的宝藏</span>
-        </div>
+    <div class="rock-group">
+      <h3>超镁铁质（超基性）</h3>
+      <p class="group-note">富镁、铁，二氧化硅含量较低，常以橄榄石和辉石为主。</p>
+      <div class="rock-examples">
+        <article class="rock-example"><h4>橄榄岩</h4><div class="rock-en">Peridotite · 深成岩</div><p>主要由橄榄石和辉石组成，是上地幔的重要组成岩石；常见类型包括方辉橄榄岩和二辉橄榄岩。</p></article>
       </div>
     </div>
+    <p class="rock-axis">另一分类轴 · 产状与冷却：地下侵入、缓慢结晶常形成较粗晶粒；地表喷出、较快冷却常形成细粒或玻璃质结构。</p>
+    <footer>石语者 · AI 地质拟人互动平台 &nbsp;|&nbsp; <b>奇石物语</b> · 河北地质大学地球科学学院</footer>
+  </div>
+</section>
 
-    <!-- Gem crystal world : Aquamarine cross-link -->
-    <div class="zone land-zone" id="zone-gem">
-      <div class="zone-info">
-        <div class="zone-tag">✨ 延伸世界 · 宝石晶体 / 花岗伟晶岩</div>
-        <h3>宝石晶体世界 · 澜澜</h3>
-        <div class="latin">Aquamarine · 产于花岗伟晶岩 / 云母片岩</div>
-        <p>海蓝宝石形成于花岗伟晶岩或云母片岩中，常与锡、钨共生，其形成时代取决于所在岩体（如中国新疆可可托海伟晶岩）。作为「石语者」五位主角之一，澜澜以澄澈的海蓝与六方柱状晶形，守护着宝石晶体世界。</p>
-        <div class="facts">
-          <span class="fact"><b>产状</b> 花岗伟晶岩</span>
-          <span class="fact"><b>共生</b> 锡 / 钨</span>
-          <span class="fact"><b>著名产地</b> 新疆可可托海 / 巴西</span>
-        </div>
-        <div style="margin-top:16px"><button class="back-link" style="margin:0" onclick="go('ocean','zone-open')">前往海洋 · 澄海守望者 →</button></div>
-      </div>
-      <div class="zone-visual">
-        <div class="char-card">
-          <div class="portrait"><img src="assets/aquamarine.png" alt="澜澜"></div>
-          <div>
-            <h4>澜澜</h4>
-            <div class="sub">澄海守望者 · 三月福神石</div>
-            <div class="say">「风浪再大也别慌，我这一身海蓝，替你守着这片海。」</div>
-          </div>
-        </div>
-        <div class="video-slot">
-          <div class="vi">💎</div>
-          <b>宝石晶体 · 角色短片位</b>
-          <span>可在此插入澜澜（海蓝宝石）的自我介绍视频</span>
-        </div>
+<section class="view rock-detail" id="v-rock-sedimentary">
+  <div class="wrap">
+    <button class="back-link" onclick="go('land')">← 返回陆地之境</button>
+    <div class="sec-head">
+      <div class="sec-kicker">SEDIMENTARY ROCKS</div>
+      <h2 class="sec-title">沉积岩</h2>
+      <p class="sec-desc">沉积物经压实、胶结，或物质沉淀、堆积固结形成</p>
+    </div>
+    <div class="rock-intro"><b>分类依据：</b>普通地质学常按物质来源和形成过程概分为碎屑岩、化学岩、生物成因（含生物化学）岩。不同教材的细分口径可能不同，例如石灰岩可由化学沉淀或生物作用形成。</div>
+    <div class="rock-group">
+      <h3>碎屑岩</h3>
+      <p class="group-note">由先存岩石的碎屑经搬运、沉积和固结形成；常按碎屑粒度、磨圆度及基质等进一步描述。</p>
+      <div class="rock-examples">
+        <article class="rock-example"><h4>砾岩与角砾岩</h4><div class="rock-en">Conglomerate & Breccia</div><p>砾级碎屑占优势；砾岩的颗粒较圆，角砾岩的碎屑棱角较明显，可反映搬运距离和沉积环境差异。</p></article>
+        <article class="rock-example"><h4>砂岩</h4><div class="rock-en">Sandstone</div><p>以砂级颗粒为主，常见石英、长石及岩屑；颗粒成分和胶结物可进一步用于分类。</p></article>
+        <article class="rock-example"><h4>粉砂岩、泥岩与页岩</h4><div class="rock-en">Siltstone, Mudstone & Shale</div><p>以细粒碎屑为主。页岩常沿层理易裂成薄片；泥岩通常块状、不具明显页理。</p></article>
       </div>
     </div>
+    <div class="rock-group">
+      <h3>化学岩</h3>
+      <p class="group-note">溶解物质从水体中化学沉淀，或在蒸发浓缩等过程中结晶形成。</p>
+      <div class="rock-examples">
+        <article class="rock-example"><h4>石膏岩与岩盐</h4><div class="rock-en">Gypsum Rock & Rock Salt · 蒸发岩</div><p>常形成于干旱、蒸发强烈的封闭或受限水体；主要矿物分别为石膏和石盐。</p></article>
+        <article class="rock-example"><h4>石灰华</h4><div class="rock-en">Travertine · 化学沉淀</div><p>碳酸钙从泉水等水体中沉淀形成，常见多孔或层状构造；与生物成因石灰岩的成因不同。</p></article>
+      </div>
+    </div>
+    <div class="rock-group">
+      <h3>生物成因与生物化学岩</h3>
+      <p class="group-note">由生物骨骼、遗骸或有机质堆积、转化形成；生物作用与化学沉淀常可共同参与。</p>
+      <div class="rock-examples">
+        <article class="rock-example"><h4>生物碎屑石灰岩</h4><div class="rock-en">Bioclastic Limestone</div><p>由贝壳、珊瑚等碳酸盐骨骼碎屑组成或胶结而成，常含可辨认的化石。</p></article>
+        <article class="rock-example"><h4>白垩</h4><div class="rock-en">Chalk</div><p>一种细粒、较疏松的石灰岩，常由微小海洋生物的钙质骨骼堆积形成。</p></article>
+        <article class="rock-example"><h4>煤</h4><div class="rock-en">Coal · 有机成因沉积岩</div><p>植物遗体在缺氧环境中堆积并经历煤化作用形成，主要由富碳有机质组成。</p></article>
+      </div>
+    </div>
+    <footer>石语者 · AI 地质拟人互动平台 &nbsp;|&nbsp; <b>奇石物语</b> · 河北地质大学地球科学学院</footer>
+  </div>
+</section>
 
+<section class="view rock-detail" id="v-rock-metamorphic">
+  <div class="wrap">
+    <button class="back-link" onclick="go('land')">← 返回陆地之境</button>
+    <div class="sec-head">
+      <div class="sec-kicker">METAMORPHIC ROCKS</div>
+      <h2 class="sec-title">变质岩</h2>
+      <p class="sec-desc">原岩在基本保持固态的条件下，经温度、压力和流体作用发生矿物与结构变化</p>
+    </div>
+    <div class="rock-intro"><b>分类依据：</b>这里按常见构造特征分为片理（或片麻状构造）明显与块状、非片理两组。定向压力和片状、柱状矿物定向排列常促成片理；变质作用类型、原岩成分和变质程度也会影响最终岩石。</div>
+    <div class="rock-group">
+      <h3>片理或片麻状构造明显</h3>
+      <p class="group-note">矿物呈定向排列、平行面理或条带；泥质原岩随变质程度增加的常见序列示例为板岩—千枚岩—片岩—片麻岩，但不是所有岩石都沿同一路径演变。</p>
+      <div class="rock-examples">
+        <article class="rock-example"><h4>板岩</h4><div class="rock-en">Slate · 低级变质常见</div><p>多由泥质岩变质形成，细粒，具板状劈理，可沿较平整的面劈开。</p></article>
+        <article class="rock-example"><h4>千枚岩</h4><div class="rock-en">Phyllite</div><p>粒度仍较细，片理面常有丝绢光泽，通常代表比板岩更明显的重结晶。</p></article>
+        <article class="rock-example"><h4>片岩</h4><div class="rock-en">Schist</div><p>云母等片状矿物肉眼常可辨认，定向排列形成明显片理；石榴子石片岩是常见类型之一。</p></article>
+        <article class="rock-example"><h4>片麻岩</h4><div class="rock-en">Gneiss</div><p>浅色与深色矿物常呈条带或不连续分异，称片麻状构造；可由多种原岩经变质形成。</p></article>
+      </div>
+    </div>
+    <div class="rock-group">
+      <h3>块状或非片理构造常见</h3>
+      <p class="group-note">矿物不一定呈明显定向排列；常由成分较均一的原岩重结晶，或在接触变质等条件下形成。</p>
+      <div class="rock-examples">
+        <article class="rock-example"><h4>大理岩</h4><div class="rock-en">Marble · 原岩常为石灰岩或白云岩</div><p>碳酸盐矿物重结晶形成，常呈粒状变晶结构；矿物成分和杂质影响颜色与花纹。</p></article>
+        <article class="rock-example"><h4>石英岩</h4><div class="rock-en">Quartzite · 原岩常为石英砂岩</div><p>石英颗粒在变质作用下重结晶并紧密结合，整体坚硬，断口常穿过颗粒。</p></article>
+        <article class="rock-example"><h4>角岩</h4><div class="rock-en">Hornfels · 接触变质岩</div><p>围岩受岩浆侵入的热影响形成，通常致密、细粒，常见块状构造。</p></article>
+      </div>
+    </div>
     <footer>石语者 · AI 地质拟人互动平台 &nbsp;|&nbsp; <b>奇石物语</b> · 河北地质大学地球科学学院</footer>
   </div>
 </section>
@@ -751,10 +704,20 @@ function stopVideos(){
   document.querySelectorAll('video').forEach(v=>{v.pause();});
 }
 function go(view, target){
+  const landTargets={
+    'zone-igneous':'rock-igneous',
+    'zone-sedimentary':'rock-sedimentary',
+    'zone-metamorphic':'rock-metamorphic'
+  };
+  if(view==='land'&&landTargets[target]){
+    view=landTargets[target];
+    target=null;
+  }
   stopVideos();
   document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
   document.getElementById('v-'+view).classList.add('active');
-  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===view));
+  const navView=view.startsWith('rock-')?'land':view;
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===navView));
   window.scrollTo({top:0,behavior:'smooth'});
   document.querySelectorAll('.zone').forEach(z=>z.classList.remove('highlight'));
   if(target){
