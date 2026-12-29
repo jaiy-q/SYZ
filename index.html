@@ -206,7 +206,8 @@ body{background:
 
 .rock-types{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:30px}
 @media(max-width:720px){.rock-types{grid-template-columns:1fr}}
-.rock-card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--panel);cursor:pointer;transition:.3s}
+.rock-card{width:100%;text-align:left;color:var(--ink);font:inherit;border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px;background:var(--panel);cursor:pointer;transition:.3s}
 .rock-card:hover{transform:translateY(-3px);border-color:var(--gold)}
 .rock-card .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px}
 .rock-card h4{font-size:15px;letter-spacing:.1em;display:flex;align-items:center}
@@ -216,16 +217,29 @@ body{background:
 .rock-intro{border:1px solid var(--line);border-radius:16px;padding:18px 20px;
   background:rgba(15,29,42,.72);color:#c7d5de;font-size:13px;line-height:1.9}
 .rock-intro b{color:var(--gold-bright)}
+.rock-category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:20px}
+.rock-category-card{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:pointer;
+  padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);transition:.25s}
+.rock-category-card:hover,.rock-list-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.rock-category-card h3{font-size:16px;color:var(--gold-bright);letter-spacing:.06em;margin-bottom:8px}
+.rock-category-card p,.rock-list-card p{font-size:12px;color:#c7d5de;line-height:1.8}
+.rock-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:20px}
+.rock-list-card{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:pointer;
+  padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:.25s}
+.rock-list-card h3{font-size:15px;letter-spacing:.05em;margin-bottom:6px}
+.rock-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:18px}
+.rock-detail-grid .rock-group{margin-top:0}
 .rock-group{margin-top:20px;padding:20px;border:1px solid var(--line);border-radius:18px;
   background:linear-gradient(135deg,rgba(78,44,24,.35),rgba(16,26,34,.78))}
 .rock-group h3{font-size:17px;letter-spacing:.08em;color:var(--gold-bright);margin-bottom:5px}
 .rock-group .group-note{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:14px}
+.rock-group p{font-size:12.5px;color:#c7d5de;line-height:1.9}
 .rock-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
 .rock-example{padding:14px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.035)}
 .rock-example h4{font-size:14px;color:var(--ink);letter-spacing:.04em}
 .rock-example .rock-en{font-size:10px;color:var(--muted);margin:3px 0 7px;letter-spacing:.08em}
-.rock-example p{font-size:12px;color:#c7d5de;line-height:1.8}
-.rock-axis{font-size:11px;color:var(--gold);letter-spacing:.08em;margin-top:14px}
+.rock-detail .facts{margin:18px 0}
+.rock-detail .quote{margin-top:18px}
 
 footer{text-align:center;color:var(--muted);font-size:11px;letter-spacing:.12em;margin-top:50px;
   padding-top:24px;border-top:1px solid var(--line);line-height:2}
@@ -562,144 +576,170 @@ footer b{color:var(--gold)}
     </div>
 
     <div class="rock-types">
-      <div class="rock-card" onclick="go('rock-igneous')">
+      <button type="button" class="rock-card" onclick="go('rock-igneous')">
         <h4><span class="dot" style="background:#ff8a3d"></span>岩浆岩（火成岩）</h4>
         <div class="en">Igneous Rock</div>
         <p>岩浆冷凝形成 · 按成分与侵入、喷出产状认识常见岩类</p>
-      </div>
-      <div class="rock-card" onclick="go('rock-sedimentary')">
+      </button>
+      <button type="button" class="rock-card" onclick="go('rock-sedimentary')">
         <h4><span class="dot" style="background:#d9c08a"></span>沉积岩</h4>
         <div class="en">Sedimentary Rock</div>
         <p>沉积物或沉淀物固结形成 · 按物质来源与成因分类</p>
-      </div>
-      <div class="rock-card" onclick="go('rock-metamorphic')">
+      </button>
+      <button type="button" class="rock-card" onclick="go('rock-metamorphic')">
         <h4><span class="dot" style="background:#9ed3a6"></span>变质岩</h4>
         <div class="en">Metamorphic Rock</div>
         <p>原岩在固态下经变质作用形成 · 按片理等结构特征分类</p>
-      </div>
+      </button>
     </div>
     <footer>石语者 · AI 地质拟人互动平台 &nbsp;|&nbsp; <b>奇石物语</b> · 河北地质大学地球科学学院</footer>
   </div>
 </section>
 
-<!-- ============ ROCK TYPE DETAILS ============ -->
-<section class="view rock-detail" id="v-rock-igneous">
-  <div class="wrap">
-    <button class="back-link" onclick="go('land')">← 返回陆地之境</button>
-    <div class="sec-head">
-      <div class="sec-kicker">IGNEOUS ROCKS</div>
-      <h2 class="sec-title">岩浆岩（火成岩）</h2>
-      <p class="sec-desc">岩浆或熔岩冷却、结晶形成</p>
-    </div>
-    <div class="rock-intro"><b>分类依据：</b>常先按化学成分和矿物组合由长英质（传统称酸性）至超镁铁质（传统称超基性）概分；另按形成位置分侵入岩和喷出岩。成分类别与产状是不同分类轴，以下列出各组合的常见代表，界限依教材与分类方案略有差异。</div>
-    <div class="rock-group">
-      <h3>长英质（酸性）</h3>
-      <p class="group-note">富硅、富长石和石英，常见浅色；常见侵入岩—喷出岩对应如下。</p>
-      <div class="rock-examples">
-        <article class="rock-example"><h4>花岗岩</h4><div class="rock-en">Granite · 侵入岩</div><p>常见粗粒结构，主要由石英、钾长石和斜长石组成，常含黑云母；是大陆地壳常见岩石。</p></article>
-        <article class="rock-example"><h4>流纹岩</h4><div class="rock-en">Rhyolite · 喷出岩</div><p>与花岗岩成分相近，熔岩在地表较快冷却，通常细粒；可见流纹构造。</p></article>
-      </div>
-    </div>
-    <div class="rock-group">
-      <h3>中性</h3>
-      <p class="group-note">成分和矿物组合介于长英质与镁铁质之间，常见灰色调。</p>
-      <div class="rock-examples">
-        <article class="rock-example"><h4>闪长岩</h4><div class="rock-en">Diorite · 侵入岩</div><p>常呈中粒至粗粒，斜长石与角闪石等暗色矿物构成典型的“花斑”外观。</p></article>
-        <article class="rock-example"><h4>安山岩</h4><div class="rock-en">Andesite · 喷出岩</div><p>中性成分的常见火山岩，通常细粒或斑状结构，常见于岛弧等火山环境。</p></article>
-      </div>
-    </div>
-    <div class="rock-group">
-      <h3>镁铁质（基性）</h3>
-      <p class="group-note">相对富铁、镁，常含辉石和钙质斜长石；喷出岩冷却较快、侵入岩冷却较慢。</p>
-      <div class="rock-examples">
-        <article class="rock-example"><h4>辉长岩</h4><div class="rock-en">Gabbro · 侵入岩</div><p>常呈粗粒结构，主要矿物为辉石和钙质斜长石，是玄武质岩浆在地下缓慢冷却的常见产物。</p></article>
-        <article class="rock-example"><h4>玄武岩</h4><div class="rock-en">Basalt · 喷出岩</div><p>常呈细粒结构，主要由基性斜长石和辉石组成，常见于洋壳及火山熔岩流。</p></article>
-      </div>
-    </div>
-    <div class="rock-group">
-      <h3>超镁铁质（超基性）</h3>
-      <p class="group-note">富镁、铁，二氧化硅含量较低，常以橄榄石和辉石为主。</p>
-      <div class="rock-examples">
-        <article class="rock-example"><h4>橄榄岩</h4><div class="rock-en">Peridotite · 深成岩</div><p>主要由橄榄石和辉石组成，是上地幔的重要组成岩石；常见类型包括方辉橄榄岩和二辉橄榄岩。</p></article>
-      </div>
-    </div>
-    <p class="rock-axis">另一分类轴 · 产状与冷却：地下侵入、缓慢结晶常形成较粗晶粒；地表喷出、较快冷却常形成细粒或玻璃质结构。</p>
-    <footer>石语者 · AI 地质拟人互动平台 &nbsp;|&nbsp; <b>奇石物语</b> · 河北地质大学地球科学学院</footer>
-  </div>
-</section>
-
-<section class="view rock-detail" id="v-rock-sedimentary">
-  <div class="wrap">
-    <button class="back-link" onclick="go('land')">← 返回陆地之境</button>
-    <div class="sec-head">
-      <div class="sec-kicker">SEDIMENTARY ROCKS</div>
-      <h2 class="sec-title">沉积岩</h2>
-      <p class="sec-desc">沉积物经压实、胶结，或物质沉淀、堆积固结形成</p>
-    </div>
-    <div class="rock-intro"><b>分类依据：</b>普通地质学常按物质来源和形成过程概分为碎屑岩、化学岩、生物成因（含生物化学）岩。不同教材的细分口径可能不同，例如石灰岩可由化学沉淀或生物作用形成。</div>
-    <div class="rock-group">
-      <h3>碎屑岩</h3>
-      <p class="group-note">由先存岩石的碎屑经搬运、沉积和固结形成；常按碎屑粒度、磨圆度及基质等进一步描述。</p>
-      <div class="rock-examples">
-        <article class="rock-example"><h4>砾岩与角砾岩</h4><div class="rock-en">Conglomerate & Breccia</div><p>砾级碎屑占优势；砾岩的颗粒较圆，角砾岩的碎屑棱角较明显，可反映搬运距离和沉积环境差异。</p></article>
-        <article class="rock-example"><h4>砂岩</h4><div class="rock-en">Sandstone</div><p>以砂级颗粒为主，常见石英、长石及岩屑；颗粒成分和胶结物可进一步用于分类。</p></article>
-        <article class="rock-example"><h4>粉砂岩、泥岩与页岩</h4><div class="rock-en">Siltstone, Mudstone & Shale</div><p>以细粒碎屑为主。页岩常沿层理易裂成薄片；泥岩通常块状、不具明显页理。</p></article>
-      </div>
-    </div>
-    <div class="rock-group">
-      <h3>化学岩</h3>
-      <p class="group-note">溶解物质从水体中化学沉淀，或在蒸发浓缩等过程中结晶形成。</p>
-      <div class="rock-examples">
-        <article class="rock-example"><h4>石膏岩与岩盐</h4><div class="rock-en">Gypsum Rock & Rock Salt · 蒸发岩</div><p>常形成于干旱、蒸发强烈的封闭或受限水体；主要矿物分别为石膏和石盐。</p></article>
-        <article class="rock-example"><h4>石灰华</h4><div class="rock-en">Travertine · 化学沉淀</div><p>碳酸钙从泉水等水体中沉淀形成，常见多孔或层状构造；与生物成因石灰岩的成因不同。</p></article>
-      </div>
-    </div>
-    <div class="rock-group">
-      <h3>生物成因与生物化学岩</h3>
-      <p class="group-note">由生物骨骼、遗骸或有机质堆积、转化形成；生物作用与化学沉淀常可共同参与。</p>
-      <div class="rock-examples">
-        <article class="rock-example"><h4>生物碎屑石灰岩</h4><div class="rock-en">Bioclastic Limestone</div><p>由贝壳、珊瑚等碳酸盐骨骼碎屑组成或胶结而成，常含可辨认的化石。</p></article>
-        <article class="rock-example"><h4>白垩</h4><div class="rock-en">Chalk</div><p>一种细粒、较疏松的石灰岩，常由微小海洋生物的钙质骨骼堆积形成。</p></article>
-        <article class="rock-example"><h4>煤</h4><div class="rock-en">Coal · 有机成因沉积岩</div><p>植物遗体在缺氧环境中堆积并经历煤化作用形成，主要由富碳有机质组成。</p></article>
-      </div>
-    </div>
-    <footer>石语者 · AI 地质拟人互动平台 &nbsp;|&nbsp; <b>奇石物语</b> · 河北地质大学地球科学学院</footer>
-  </div>
-</section>
-
-<section class="view rock-detail" id="v-rock-metamorphic">
-  <div class="wrap">
-    <button class="back-link" onclick="go('land')">← 返回陆地之境</button>
-    <div class="sec-head">
-      <div class="sec-kicker">METAMORPHIC ROCKS</div>
-      <h2 class="sec-title">变质岩</h2>
-      <p class="sec-desc">原岩在基本保持固态的条件下，经温度、压力和流体作用发生矿物与结构变化</p>
-    </div>
-    <div class="rock-intro"><b>分类依据：</b>这里按常见构造特征分为片理（或片麻状构造）明显与块状、非片理两组。定向压力和片状、柱状矿物定向排列常促成片理；变质作用类型、原岩成分和变质程度也会影响最终岩石。</div>
-    <div class="rock-group">
-      <h3>片理或片麻状构造明显</h3>
-      <p class="group-note">矿物呈定向排列、平行面理或条带；泥质原岩随变质程度增加的常见序列示例为板岩—千枚岩—片岩—片麻岩，但不是所有岩石都沿同一路径演变。</p>
-      <div class="rock-examples">
-        <article class="rock-example"><h4>板岩</h4><div class="rock-en">Slate · 低级变质常见</div><p>多由泥质岩变质形成，细粒，具板状劈理，可沿较平整的面劈开。</p></article>
-        <article class="rock-example"><h4>千枚岩</h4><div class="rock-en">Phyllite</div><p>粒度仍较细，片理面常有丝绢光泽，通常代表比板岩更明显的重结晶。</p></article>
-        <article class="rock-example"><h4>片岩</h4><div class="rock-en">Schist</div><p>云母等片状矿物肉眼常可辨认，定向排列形成明显片理；石榴子石片岩是常见类型之一。</p></article>
-        <article class="rock-example"><h4>片麻岩</h4><div class="rock-en">Gneiss</div><p>浅色与深色矿物常呈条带或不连续分异，称片麻状构造；可由多种原岩经变质形成。</p></article>
-      </div>
-    </div>
-    <div class="rock-group">
-      <h3>块状或非片理构造常见</h3>
-      <p class="group-note">矿物不一定呈明显定向排列；常由成分较均一的原岩重结晶，或在接触变质等条件下形成。</p>
-      <div class="rock-examples">
-        <article class="rock-example"><h4>大理岩</h4><div class="rock-en">Marble · 原岩常为石灰岩或白云岩</div><p>碳酸盐矿物重结晶形成，常呈粒状变晶结构；矿物成分和杂质影响颜色与花纹。</p></article>
-        <article class="rock-example"><h4>石英岩</h4><div class="rock-en">Quartzite · 原岩常为石英砂岩</div><p>石英颗粒在变质作用下重结晶并紧密结合，整体坚硬，断口常穿过颗粒。</p></article>
-        <article class="rock-example"><h4>角岩</h4><div class="rock-en">Hornfels · 接触变质岩</div><p>围岩受岩浆侵入的热影响形成，通常致密、细粒，常见块状构造。</p></article>
-      </div>
-    </div>
-    <footer>石语者 · AI 地质拟人互动平台 &nbsp;|&nbsp; <b>奇石物语</b> · 河北地质大学地球科学学院</footer>
-  </div>
-</section>
+<!-- Rock category, list and detail views are rendered from the catalog below. -->
 
 <script>
+const rockCatalog=[
+  {
+    id:'igneous',name:'岩浆岩（火成岩）',english:'IGNEOUS ROCKS',
+    description:'岩浆或熔岩冷却、结晶形成。常按化学成分与形成产状两条不同的分类轴认识。',
+    classification:'普通地质学常按矿物组合和化学成分概分为长英质（传统称酸性）、中性、镁铁质（传统称基性）和超镁铁质（传统称超基性）；侵入与喷出则是另一条产状分类轴。各类别界限会随教材和分类方案略有差异。',
+    categories:[
+      {id:'igneous-felsic',title:'长英质（酸性）',note:'富石英和长石，常见代表为花岗岩与流纹岩。',rocks:[
+        {id:'granite',name:'花岗岩',english:'Granite',brief:'常见粗粒结构，主要由石英和长石组成。',overview:'花岗岩是常见的长英质侵入岩，通常由石英、钾长石和斜长石组成，也常含黑云母等暗色矿物。',formation:'富硅岩浆在地下较深处缓慢冷却、结晶，矿物有较充分的生长时间，因而常形成肉眼可辨的晶粒。',features:'多呈浅色调，常见粗粒结构；矿物比例和粒度会随具体岩体而变化。它是大陆地壳中常见的侵入岩类型。',key:'花岗岩与流纹岩成分相近，但前者在地下侵入结晶，后者由地表熔岩冷却形成。',facts:[['类别','长英质侵入岩'],['常见矿物','石英、长石'],['常见结构','粗粒']],
+        },
+        {id:'rhyolite',name:'流纹岩',english:'Rhyolite',brief:'与花岗岩成分相近，通常为细粒或斑状火山岩。',overview:'流纹岩是长英质喷出岩，与花岗岩具有相近的总体化学成分，通常富含硅和长石质矿物。',formation:'长英质熔岩喷出地表后较快冷却，常形成细粒基质；若部分晶体先在地下形成，可出现斑状结构。',features:'常见细粒或斑状结构，有时可见熔岩流动形成的流纹构造。高硅熔岩通常黏度较高。',key:'判别时要区分成分与产状：流纹岩是喷出岩，花岗岩是相近成分的侵入岩。',facts:[['类别','长英质喷出岩'],['常见结构','细粒、斑状'],['对应代表','花岗岩']],
+        }
+      ]},
+      {id:'igneous-intermediate',title:'中性',note:'成分和矿物组合居中，常见代表为闪长岩与安山岩。',rocks:[
+        {id:'diorite',name:'闪长岩',english:'Diorite',brief:'中性成分的侵入岩，常见斜长石与角闪石等矿物。',overview:'闪长岩是常见的中性侵入岩，常由斜长石和角闪石、黑云母等暗色矿物组成。',formation:'中性岩浆在地下冷却结晶，常形成中粒至粗粒结构；具体矿物组合会因岩浆成分而异。',features:'浅色斜长石与暗色矿物相间，常呈俗称“盐胡椒状”的外观。',key:'闪长岩与安山岩总体成分相近，前者侵入结晶、后者喷出冷却。',facts:[['类别','中性侵入岩'],['常见矿物','斜长石、角闪石'],['常见结构','中粒至粗粒']],
+        },
+        {id:'andesite',name:'安山岩',english:'Andesite',brief:'常见中性火山岩，通常为细粒或斑状结构。',overview:'安山岩是常见的中性喷出岩，常见于俯冲带相关的火山岩系。',formation:'中性成分熔岩喷出后较快冷却，形成细粒基质；晶体若在喷发前已开始生长，可形成斑状结构。',features:'常见斜长石，以及辉石、角闪石等暗色矿物；具体组合和外观具有变化。',key:'名称常与安第斯山脉火山岩相关；分类上它是喷出岩，常与侵入岩闪长岩作成分对照。',facts:[['类别','中性喷出岩'],['常见结构','细粒、斑状'],['常见环境','岛弧等火山带']],
+        }
+      ]},
+      {id:'igneous-mafic',title:'镁铁质（基性）',note:'相对富铁、镁，常见代表为辉长岩与玄武岩。',rocks:[
+        {id:'gabbro',name:'辉长岩',english:'Gabbro',brief:'粗粒镁铁质侵入岩，常由辉石和钙质斜长石组成。',overview:'辉长岩是常见的镁铁质侵入岩，主要矿物通常包括辉石和钙质斜长石。',formation:'玄武质岩浆在地下缓慢冷却结晶，形成可辨认的粗粒矿物集合体。',features:'常呈深色粗粒结构；与玄武岩总体成分相近，但形成位置和冷却速度不同。',key:'辉长岩是侵入岩，玄武岩是喷出岩；粗粒与细粒差别主要反映冷却环境。',facts:[['类别','镁铁质侵入岩'],['常见矿物','辉石、斜长石'],['常见结构','粗粒']],
+        },
+        {id:'basalt',name:'玄武岩',english:'Basalt',brief:'常见细粒镁铁质喷出岩，也是洋壳的重要组成岩石。',overview:'玄武岩是常见的镁铁质火山岩，通常含基性斜长石和辉石，也可含橄榄石。',formation:'玄武质熔岩喷出地表或海底后较快冷却，通常形成细粒结构；气体逸出可留下气孔。',features:'多呈深色、细粒，部分熔岩流可形成柱状节理或气孔构造；这些特征并非每块玄武岩都具备。',key:'玄武岩广布于洋壳和火山熔岩流中；粗粒的辉长岩是其常见侵入岩成分对应类型。',facts:[['类别','镁铁质喷出岩'],['常见结构','细粒'],['常见构造','局部可见气孔、柱状节理']],
+        }
+      ]},
+      {id:'igneous-ultramafic',title:'超镁铁质（超基性）',note:'富镁、铁，常以橄榄石和辉石为主；代表岩石橄榄岩。',rocks:[
+        {id:'peridotite',name:'橄榄岩',english:'Peridotite',brief:'以橄榄石和辉石为主，是上地幔的重要组成岩石。',overview:'橄榄岩是一类超镁铁质岩石，主要由橄榄石和辉石组成，是上地幔的重要组成部分。',formation:'多见于地幔环境，也可由构造过程带到地表；具体成因与地质背景相关。',features:'常呈深色、富橄榄石，矿物比例不同可进一步划分为若干类型；遭受流体作用时可发生蛇纹石化。',key:'橄榄岩常作为地幔岩石代表，不应简单等同于地表常见的普通火山岩。',facts:[['类别','超镁铁质岩'],['常见矿物','橄榄石、辉石'],['典型意义','上地幔组成岩石']],
+        }
+      ]}
+    ]
+  },
+  {
+    id:'sedimentary',name:'沉积岩',english:'SEDIMENTARY ROCKS',
+    description:'沉积物经压实、胶结，或物质沉淀、堆积固结形成。',
+    classification:'普通地质学常按物质来源与形成过程概分为碎屑岩、化学岩和生物成因（含生物化学）岩。不同教材细分口径可能不同；石灰岩既可由化学沉淀形成，也可与生物作用有关。',
+    categories:[
+      {id:'sedimentary-clastic',title:'碎屑岩',note:'先存岩石碎屑经搬运、沉积和固结形成，粒度是常见细分依据。',rocks:[
+        {id:'conglomerate',name:'砾岩',english:'Conglomerate',brief:'含较多砾级碎屑，砾石颗粒通常较圆。',overview:'砾岩是以砾级碎屑颗粒为主要组成的碎屑沉积岩，颗粒通常呈次圆至圆状。',formation:'较粗碎屑经搬运、沉积后被压实并由胶结物固结；圆度常与搬运和磨蚀过程有关。',features:'可见砾石状颗粒及其间的基质或胶结物，砾石成分可能来自多种先存岩石。',key:'砾岩与角砾岩主要依碎屑颗粒形态区分，但成因判断还需结合沉积环境等证据。',facts:[['大类','碎屑岩'],['主要粒级','砾级'],['识别线索','较圆的粗碎屑']],
+        },
+        {id:'breccia',name:'角砾岩',english:'Breccia',brief:'由棱角较明显的粗碎屑组成，成因类型多样。',overview:'角砾岩是由棱角状或次棱角状粗碎屑组成的岩石，既可为沉积岩，也可见于断层或火山等地质环境。',formation:'沉积成因角砾岩常与较近源、搬运较短的碎屑堆积有关；其他成因角砾岩需根据具体地质背景判定。',features:'碎屑边角较明显，常由基质或胶结物充填。仅凭外观不宜断定其具体成因。',key:'“角砾岩”描述的是岩石及碎屑特征，判断成因时不能把所有角砾岩都视为同一种沉积环境产物。',facts:[['大类','碎屑岩（沉积成因类型）'],['主要粒级','砾级'],['识别线索','棱角状粗碎屑']],
+        },
+        {id:'sandstone',name:'砂岩',english:'Sandstone',brief:'以砂级颗粒为主，颗粒成分和胶结物类型多样。',overview:'砂岩是以砂级颗粒为主要碎屑组分的沉积岩，常见石英、长石和岩屑。',formation:'砂粒经搬运和沉积后，在埋藏过程中压实，并由硅质、碳酸盐或其他胶结物固结。',features:'颗粒大小、分选、磨圆度、成分和胶结物均有变化，这些特征是进一步分类和解释的依据。',key:'同为砂岩，矿物组成和沉积环境可差异很大；不能仅凭颜色判断其成分或成因。',facts:[['大类','碎屑岩'],['主要粒级','砂级'],['常见组分','石英、长石、岩屑']],
+        },
+        {id:'siltstone',name:'粉砂岩',english:'Siltstone',brief:'以粉砂级颗粒为主，颗粒通常比砂岩更细。',overview:'粉砂岩是以粉砂级碎屑颗粒为主的细粒碎屑沉积岩。',formation:'粉砂颗粒沉积后，经压实和胶结固结；常见于水动力较弱、细颗粒能够沉积的环境。',features:'颗粒一般不易用肉眼逐粒辨认，岩石可呈薄层或较均一块状。具体构造受沉积条件影响。',key:'粉砂岩、泥岩和页岩都属细粒碎屑岩，粒度和层理、劈裂特征可帮助区分。',facts:[['大类','碎屑岩'],['主要粒级','粉砂级'],['识别线索','细粒、通常无明显页理']],
+        },
+        {id:'mudstone',name:'泥岩',english:'Mudstone',brief:'以黏土和粉砂等细粒物质为主，通常呈块状。',overview:'泥岩是由泥级细颗粒组成的细粒沉积岩，主要包含黏土级和粉砂级颗粒。',formation:'细颗粒在低能环境中沉积，埋藏后经过压实和胶结形成岩石。',features:'通常较细密，常呈块状，不像典型页岩那样容易沿层理裂成薄片；实际特征仍因岩性而异。',key:'泥岩和页岩均为细粒沉积岩；页岩的显著特点是发育易劈裂的页理。',facts:[['大类','碎屑岩'],['主要粒级','泥级'],['常见构造','块状']],
+        },
+        {id:'shale',name:'页岩',english:'Shale',brief:'细粒碎屑岩，常沿层理裂成薄片。',overview:'页岩是具有明显页理、容易沿平行层理方向劈裂的细粒沉积岩。',formation:'泥质沉积物逐渐埋藏、压实和固结，细粒颗粒与层理共同形成其典型构造。',features:'常可剥裂成薄片；颜色、矿物组成和有机质含量因沉积物及环境而异。',key:'页岩的名称强调页理和劈裂特征；并非所有细粒泥质岩都具有典型页岩构造。',facts:[['大类','碎屑岩'],['主要粒级','泥级'],['识别线索','沿页理易裂成薄片']],
+        }
+      ]},
+      {id:'sedimentary-chemical',title:'化学岩',note:'溶解物质从水体沉淀或经蒸发浓缩结晶形成。',rocks:[
+        {id:'gypsum-rock',name:'石膏岩',english:'Gypsum Rock',brief:'以石膏矿物为主要成分，常见于蒸发岩层。',overview:'石膏岩是以石膏（含水硫酸钙）为主要造岩矿物的化学沉积岩。',formation:'含硫酸根和钙离子的水体蒸发浓缩时，石膏可从水中沉淀并累积成层。',features:'硬度较低，常与其他蒸发岩共生；岩层的组成和纯度会有差异。',key:'石膏岩属于蒸发岩，识别其矿物成分比单凭外观颜色更可靠。',facts:[['大类','化学沉积岩'],['主要矿物','石膏'],['常见环境','蒸发浓缩水体']],
+        },
+        {id:'rock-salt',name:'岩盐',english:'Rock Salt',brief:'以石盐（岩盐矿物）为主，常由盐水蒸发沉淀形成。',overview:'岩盐是以石盐矿物（主要成分为氯化钠）为主的蒸发岩。',formation:'受限水体蒸发浓缩、盐类依次沉淀时，石盐可形成沉积层；其形成常伴随其他蒸发矿物。',features:'纯净岩盐多为无色或浅色，杂质会带来不同颜色；易溶于水。',key:'岩盐是岩石名称，主要造岩矿物为石盐；它与石膏岩同属蒸发岩但矿物组成不同。',facts:[['大类','化学沉积岩'],['主要矿物','石盐'],['常见环境','蒸发岩盆地']],
+        },
+        {id:'travertine',name:'石灰华',english:'Travertine',brief:'碳酸钙从泉水等水体沉淀形成的多孔或层状岩石。',overview:'石灰华是碳酸钙从地表水体中沉淀形成的化学沉积岩，常见于泉水、温泉等环境。',formation:'水体中碳酸盐体系变化可促使碳酸钙沉淀并逐层累积，气泡、植物等也可能影响其孔隙和构造。',features:'常见孔洞、层理或带状外观，具体形态随沉淀环境而变化。',key:'石灰华的主要成因是水体中的碳酸钙沉淀；它与生物碎屑石灰岩的成因路径不同。',facts:[['大类','化学沉积岩'],['主要成分','碳酸钙'],['常见构造','多孔、层状']],
+        }
+      ]},
+      {id:'sedimentary-biogenic',title:'生物成因与生物化学岩',note:'生物骨骼、遗骸或有机质参与堆积与转化；也可能伴随化学沉淀。',rocks:[
+        {id:'bioclastic-limestone',name:'生物碎屑石灰岩',english:'Bioclastic Limestone',brief:'由贝壳、珊瑚等碳酸盐骨骼碎屑组成或胶结。',overview:'生物碎屑石灰岩是由生物骨骼或其碎屑占重要组成的石灰岩，常见贝壳、珊瑚等碳酸盐残骸。',formation:'生物遗骸在海底等环境中堆积、破碎并经胶结或重结晶，形成不同类型的生物碎屑灰岩。',features:'常可见化石或骨骼碎屑，但部分颗粒可能已被重结晶或胶结物掩盖。',key:'石灰岩的成因并不单一；生物碎屑石灰岩与化学沉淀形成的石灰岩应按成因区分。',facts:[['大类','生物成因沉积岩'],['主要组分','碳酸盐骨骼碎屑'],['识别线索','化石或生物碎屑']],
+        },
+        {id:'chalk',name:'白垩',english:'Chalk',brief:'细粒、较疏松的石灰岩，常由微小海洋生物钙质骨骼组成。',overview:'白垩是一种细粒、常较疏松的石灰岩，许多白垩沉积由微小海洋生物的钙质骨骼堆积形成。',formation:'浮游生物钙质骨骼沉降至海底并累积，经过埋藏和固结形成白垩层。',features:'常呈白色或浅色、质地较软，主要成分为碳酸钙；不同沉积层的特征并不完全相同。',key:'白垩是石灰岩的一种，常具有生物成因；其细粒外观与粗粒贝壳碎屑灰岩不同。',facts:[['大类','生物成因石灰岩'],['主要成分','碳酸钙'],['常见组分','微小海洋生物钙质骨骼']],
+        },
+        {id:'coal',name:'煤',english:'Coal',brief:'植物遗体在缺氧环境中堆积并经煤化作用形成的有机质岩石。',overview:'煤是以富碳有机质为主的沉积岩，主要由古代植物遗体转化形成。',formation:'植物遗体在缺氧、易保存的环境中聚集，埋藏后经历压实和煤化作用，逐渐转变为煤。',features:'可见层状或条带状结构，性质和含碳程度会随煤化程度及原始物质而变化。',key:'煤在成因分类中常列为有机成因沉积岩；它与主要由矿物颗粒组成的碎屑岩不同。',facts:[['大类','有机成因沉积岩'],['主要来源','植物遗体'],['关键过程','埋藏与煤化']],
+        }
+      ]}
+    ]
+  },
+  {
+    id:'metamorphic',name:'变质岩',english:'METAMORPHIC ROCKS',
+    description:'原岩在基本保持固态的条件下，经温度、压力和流体作用发生矿物与结构变化。',
+    classification:'这里按常见构造特征分为片理或片麻状构造明显、以及块状或非片理两组。原岩成分、变质作用类型和变质程度都会影响产物，分类并非单一成因序列。',
+    categories:[
+      {id:'metamorphic-foliated',title:'片理或片麻状构造明显',note:'矿物定向排列或形成条带；泥质原岩常见板岩—千枚岩—片岩—片麻岩序列。',rocks:[
+        {id:'slate',name:'板岩',english:'Slate',brief:'细粒变质岩，常具板状劈理，可沿较平整的面劈开。',overview:'板岩是常见的细粒变质岩，常由泥质沉积岩经低级变质作用形成。',formation:'定向压力等变质作用使细小片状矿物产生定向排列，形成发育良好的板状劈理。',features:'颗粒通常较细，常可沿较平直的劈理面分裂成薄板；不同板岩的颜色和成分各异。',key:'板岩的板状劈理是识别要点；它与沉积岩页岩沿层理劈裂的成因不同。',facts:[['构造','板状劈理'],['常见原岩','泥质岩'],['相对变质程度','常见低级']],
+        },
+        {id:'phyllite',name:'千枚岩',english:'Phyllite',brief:'细粒片理面常具丝绢光泽，重结晶通常比板岩明显。',overview:'千枚岩是具有明显片理的细粒变质岩，常被视作板岩与片岩之间的常见类型。',formation:'泥质原岩在变质作用中发生更明显的重结晶，细小云母等片状矿物沿片理定向排列。',features:'片理面常有丝绢光泽，矿物颗粒通常不如典型片岩那样容易辨认。',key:'板岩—千枚岩—片岩常作为泥质原岩变质程度变化的示例，但不是所有岩石都沿同一序列演化。',facts:[['构造','片理'],['常见原岩','泥质岩'],['识别线索','丝绢光泽']],
+        },
+        {id:'schist',name:'片岩',english:'Schist',brief:'云母等片状矿物常肉眼可辨，定向排列形成明显片理。',overview:'片岩是一类片理发育的变质岩，常含较多云母等片状矿物，矿物组成可有较大变化。',formation:'变质过程中片状矿物定向生长或重结晶，形成显著片理；原岩和变质条件决定具体矿物组合。',features:'片理面较明显，片状矿物常可辨认；石榴子石片岩是常见的具体类型之一。',key:'“片岩”强调片理构造，并不表示其矿物组成固定；描述时可进一步说明主要矿物。',facts:[['构造','片理明显'],['常见矿物','云母等片状矿物'],['具体类型示例','石榴子石片岩']],
+        },
+        {id:'gneiss',name:'片麻岩',english:'Gneiss',brief:'浅色与深色矿物常呈条带或不连续分异。',overview:'片麻岩是具有典型片麻状构造的变质岩，浅色和深色矿物常呈条带状分布。',formation:'多种原岩可在变质作用中重结晶和分异形成片麻状构造；其具体成因和原岩类型并不唯一。',features:'常见浅色长英质矿物与深色矿物条带相间，条带可连续也可不连续。',key:'片麻岩依据构造特征识别，不应将所有片麻岩都归入同一原岩或单一变质路径。',facts:[['构造','片麻状条带'],['常见组分','浅色与深色矿物'],['原岩','类型多样']],
+        }
+      ]},
+      {id:'metamorphic-nonfoliated',title:'块状或非片理构造常见',note:'矿物通常不呈明显定向排列，常见大理岩、石英岩与角岩。',rocks:[
+        {id:'marble',name:'大理岩',english:'Marble',brief:'石灰岩或白云岩等碳酸盐岩重结晶形成。',overview:'大理岩是由碳酸盐岩经变质重结晶形成的岩石，主要矿物常为方解石或白云石。',formation:'石灰岩、白云岩等原岩在变质作用下发生重结晶，原有沉积构造可能减弱或消失。',features:'常呈粒状变晶结构，颜色和纹理受矿物组成及杂质影响；可由多种碳酸盐岩原岩形成。',key:'大理岩是变质岩，不应与外观相似的石灰岩混淆；二者原岩与形成过程不同。',facts:[['构造','常见块状、粒状变晶'],['常见原岩','石灰岩、白云岩'],['主要矿物','方解石或白云石']],
+        },
+        {id:'quartzite',name:'石英岩',english:'Quartzite',brief:'石英砂岩重结晶形成，石英颗粒紧密结合、岩石坚硬。',overview:'石英岩是以石英为主的变质岩，常由石英砂岩经重结晶形成。',formation:'石英砂岩在变质作用下，石英颗粒发生重结晶并相互紧密结合。',features:'通常坚硬致密，断裂常穿过石英颗粒而非沿颗粒边界；具体构造受原岩和变质作用影响。',key:'石英岩属于变质岩；未变质的石英砂岩仍保留碎屑颗粒和胶结特征。',facts:[['构造','常见块状'],['常见原岩','石英砂岩'],['主要矿物','石英']],
+        },
+        {id:'hornfels',name:'角岩',english:'Hornfels',brief:'常见接触变质岩，通常致密细粒、呈块状构造。',overview:'角岩是一类常见的接触变质岩，常形成于岩浆侵入体周围受热变质的围岩中。',formation:'围岩受侵入岩体的热影响，在较小范围内发生重结晶或新矿物形成；具体矿物组合取决于原岩成分。',features:'常呈致密细粒、块状构造，通常没有显著片理；不同原岩可形成不同类型角岩。',key:'角岩常与接触变质有关，但鉴定和成因解释仍需结合矿物、原岩及地质背景。',facts:[['构造','常见块状'],['变质类型','接触变质'],['常见特征','致密、细粒']],
+        }
+      ]}
+    ]
+  }
+];
+
+function escapeRockText(value){
+  return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function rockFooter(){
+  return '<footer>石语者 · AI 地质拟人互动平台 &nbsp;|&nbsp; <b>奇石物语</b> · 河北地质大学地球科学学院</footer>';
+}
+function renderRockPages(){
+  const views=[];
+  rockCatalog.forEach(type=>{
+    const categories=type.categories.map(category=>
+      `<button type="button" class="rock-category-card" onclick="go('rock-list-${escapeRockText(category.id)}')"><h3>${escapeRockText(category.title)}</h3><p>${escapeRockText(category.note)}</p></button>`
+    ).join('');
+    views.push(`<section class="view rock-detail rock-type-page" id="v-rock-${escapeRockText(type.id)}"><div class="wrap">
+      <button class="back-link" onclick="go('land')">← 返回陆地之境</button>
+      <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.english)}</div><h2 class="sec-title">${escapeRockText(type.name)}</h2><p class="sec-desc">${escapeRockText(type.description)}</p></div>
+      <div class="rock-intro"><b>常见分类：</b>${escapeRockText(type.classification)}</div>
+      <div class="rock-category-grid">${categories}</div>${rockFooter()}</div></section>`);
+    type.categories.forEach(category=>{
+      const rockCards=category.rocks.map(rock=>
+        `<button type="button" class="rock-list-card" onclick="go('rock-item-${escapeRockText(rock.id)}')"><h3>${escapeRockText(rock.name)}</h3><p>${escapeRockText(rock.brief)}</p></button>`
+      ).join('');
+      views.push(`<section class="view rock-detail rock-list-page" id="v-rock-list-${escapeRockText(category.id)}"><div class="wrap">
+        <button class="back-link" onclick="go('rock-${escapeRockText(type.id)}')">← 返回${escapeRockText(type.name)}分类</button>
+        <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.name)} · 分类列表</div><h2 class="sec-title">${escapeRockText(category.title)}</h2><p class="sec-desc">${escapeRockText(category.note)}</p></div>
+        <div class="rock-intro">本页列出这一分类中的常见代表岩石。选择名称可查看形成过程、主要特征和相关信息。</div>
+        <div class="rock-list">${rockCards}</div>${rockFooter()}</div></section>`);
+      category.rocks.forEach(rock=>{
+        const facts=rock.facts.map(([label,value])=>
+          `<span class="fact"><b>${escapeRockText(label)}</b> ${escapeRockText(value)}</span>`
+        ).join('');
+        views.push(`<section class="view rock-detail rock-item-page" id="v-rock-item-${escapeRockText(rock.id)}"><div class="wrap">
+          <button class="back-link" onclick="go('rock-list-${escapeRockText(category.id)}')">← 返回${escapeRockText(category.title)}列表</button>
+          <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.name)} · ${escapeRockText(category.title)}</div><h2 class="sec-title">${escapeRockText(rock.name)}</h2><div class="latin">${escapeRockText(rock.english)}</div></div>
+          <div class="rock-intro"><b>基本概述：</b>${escapeRockText(rock.overview)}</div>
+          <div class="rock-detail-grid">
+            <section class="rock-group"><h3>形成与成因</h3><p>${escapeRockText(rock.formation)}</p></section>
+            <section class="rock-group"><h3>主要特征</h3><p>${escapeRockText(rock.features)}</p></section>
+          </div>
+          <div class="facts">${facts}</div>
+          <div class="quote">${escapeRockText(rock.key)}</div>${rockFooter()}</div></section>`);
+      });
+    });
+  });
+  document.body.insertAdjacentHTML('beforeend',views.join(''));
+}
+renderRockPages();
+
 function stopVideos(){
   document.querySelectorAll('video').forEach(v=>{v.pause();});
 }
@@ -713,9 +753,11 @@ function go(view, target){
     view=landTargets[target];
     target=null;
   }
+  const activeView=document.getElementById('v-'+view);
+  if(!activeView)return;
   stopVideos();
   document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
-  document.getElementById('v-'+view).classList.add('active');
+  activeView.classList.add('active');
   const navView=view.startsWith('rock-')?'land':view;
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===navView));
   window.scrollTo({top:0,behavior:'smooth'});
