@@ -891,6 +891,24 @@ function draw(){
   requestAnimationFrame(draw);
 }
 init();draw();addEventListener('resize',init);
+
+const legacyFooterSignature='石语者·AI地质拟人互动平台|奇石物语·河北地质大学地球科学学院';
+function removeLegacyFooterSignature(){
+  const normalize=text=>text.replace(/\s+/g,'').replace(/[·•・]/g,'·').replace(/[｜]/g,'|');
+  const matches=[...document.body.querySelectorAll('*')]
+    .filter(element=>normalize(element.textContent)===legacyFooterSignature);
+  const matchingElements=new Set(matches);
+  matches
+    .filter(element=>{
+      for(let parent=element.parentElement;parent&&parent!==document.body;parent=parent.parentElement){
+        if(matchingElements.has(parent))return false;
+      }
+      return true;
+    })
+    .forEach(element=>element.remove());
+}
+removeLegacyFooterSignature();
+new MutationObserver(removeLegacyFooterSignature).observe(document.body,{childList:true,subtree:true,characterData:true});
 </script>
 </body>
 </html>
