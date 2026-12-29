@@ -221,7 +221,7 @@ body{background:
 .rock-category-card{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:pointer;
   padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);transition:.25s}
 .rock-category-card:hover,.rock-list-card:hover{transform:translateY(-3px);border-color:var(--gold)}
-.rock-category-card h3{font-size:16px;color:var(--gold-bright);letter-spacing:.06em;margin-bottom:8px}
+.rock-category-card h3{font-size:16px;color:var(--gold-bright);letter-spacing:.06em}
 .rock-category-card p,.rock-list-card p{font-size:12px;color:#c7d5de;line-height:1.8}
 .rock-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:20px}
 .rock-list-card{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:pointer;
@@ -602,10 +602,8 @@ footer b{color:var(--gold)}
 const rockCatalog=[
   {
     id:'igneous',name:'岩浆岩（火成岩）',english:'IGNEOUS ROCKS',
-    description:'岩浆或熔岩冷却、结晶并固结形成的岩石。',
-    classification:'普通地质学常按矿物组合和化学成分概分为长英质（传统称酸性）、中性、镁铁质（传统称基性）和超镁铁质（传统称超基性）；侵入与喷出则是另一条产状分类轴。各类别界限会随教材和分类方案略有差异。',
     categories:[
-      {id:'igneous-felsic',title:'长英质（酸性）',note:'二氧化硅相对较高，矿物以石英和长石等长英质矿物为主。',rocks:[
+      {id:'igneous-felsic',title:'长英质（酸性）',rocks:[
         {id:'granite',name:'花岗岩',english:'Granite',brief:'常见粗粒结构，主要由石英和长石组成。',overview:'花岗岩是常见的长英质侵入岩，通常由石英、钾长石和斜长石组成，也常含黑云母等暗色矿物。',formation:'富硅岩浆在地下较深处缓慢冷却、结晶，矿物有较充分的生长时间，因而常形成肉眼可辨的晶粒。',features:'多呈浅色调，常见粗粒结构；矿物比例和粒度会随具体岩体而变化。它是大陆地壳中常见的侵入岩类型。',key:'花岗岩与流纹岩成分相近，但前者在地下侵入结晶，后者由地表熔岩冷却形成。',facts:[['类别','长英质侵入岩'],['常见矿物','石英、长石'],['常见结构','粗粒']],
         },
         {id:'rhyolite',name:'流纹岩',english:'Rhyolite',brief:'与花岗岩成分相近，通常为细粒或斑状火山岩。',overview:'流纹岩是长英质喷出岩，与花岗岩具有相近的总体化学成分，通常富含硅和长石质矿物。',formation:'长英质熔岩喷出地表后较快冷却，常形成细粒基质；若部分晶体先在地下形成，可出现斑状结构。',features:'常见细粒或斑状结构，有时可见熔岩流动形成的流纹构造。高硅熔岩通常黏度较高。',key:'判别时要区分成分与产状：流纹岩是喷出岩，花岗岩是相近成分的侵入岩。',facts:[['类别','长英质喷出岩'],['常见结构','细粒、斑状'],['对应代表','花岗岩']],
@@ -616,7 +614,7 @@ const rockCatalog=[
         {id:'aplite',name:'细晶岩',english:'Aplite',brief:'浅色、细粒的脉状岩石，常见花岗质成分。',overview:'细晶岩通常指浅色、粒度均匀而细小的长英质脉岩，常见花岗质成分。',formation:'富硅残余岩浆进入裂隙或岩体边部后冷却结晶，形成细粒矿物集合体。',features:'常由石英和长石组成，颗粒通常较均匀细小；矿物组合和脉体关系可因岩体而异。',key:'细晶岩以细粒、浅色和常见脉状产出为特征，与晶体异常粗大的伟晶岩形成对照。',facts:[['类别','常见长英质脉岩'],['常见矿物','石英、长石'],['识别线索','浅色、均匀细粒']]},
         {id:'granophyre',name:'文象斑岩',english:'Granophyre',brief:'常具石英与长石细密共生结构的浅成酸性岩。',overview:'文象斑岩是一类常见长英质浅成岩，名称常用于描述石英与长石的特殊共生结构。',formation:'富硅岩浆在浅部冷却结晶时，石英与碱性长石可形成交生结构；具体形成条件随岩体而异。',features:'薄片下常见石英与长石呈细密文象状交生，肉眼外观和粒度变化较大。',key:'文象斑岩的识别重在矿物交生结构；不应只凭名称推断其精确成分或冷却历史。',facts:[['类别','常见长英质浅成岩'],['常见矿物','石英、长石'],['识别线索','石英—长石交生结构']]}
       ]},
-      {id:'igneous-intermediate',title:'中性',note:'成分和矿物组合介于长英质与镁铁质之间。',rocks:[
+      {id:'igneous-intermediate',title:'中性',rocks:[
         {id:'diorite',name:'闪长岩',english:'Diorite',brief:'中性成分的侵入岩，常见斜长石与角闪石等矿物。',overview:'闪长岩是常见的中性侵入岩，常由斜长石和角闪石、黑云母等暗色矿物组成。',formation:'中性岩浆在地下冷却结晶，常形成中粒至粗粒结构；具体矿物组合会因岩浆成分而异。',features:'浅色斜长石与暗色矿物相间，常呈俗称“盐胡椒状”的外观。',key:'闪长岩与安山岩总体成分相近，前者侵入结晶、后者喷出冷却。',facts:[['类别','中性侵入岩'],['常见矿物','斜长石、角闪石'],['常见结构','中粒至粗粒']],
         },
         {id:'andesite',name:'安山岩',english:'Andesite',brief:'常见中性火山岩，通常为细粒或斑状结构。',overview:'安山岩是常见的中性喷出岩，常见于俯冲带相关的火山岩系。',formation:'中性成分熔岩喷出后较快冷却，形成细粒基质；晶体若在喷发前已开始生长，可形成斑状结构。',features:'常见斜长石，以及辉石、角闪石等暗色矿物；具体组合和外观具有变化。',key:'名称常与安第斯山脉火山岩相关；分类上它是喷出岩，常与侵入岩闪长岩作成分对照。',facts:[['类别','中性喷出岩'],['常见结构','细粒、斑状'],['常见环境','岛弧等火山带']],
@@ -628,7 +626,7 @@ const rockCatalog=[
         {id:'tonalite',name:'英云闪长岩',english:'Tonalite',brief:'以斜长石和石英为主、钾长石较少的侵入岩。',overview:'英云闪长岩是常见的深成侵入岩，通常富斜长石和石英，钾长石比例相对较低。',formation:'富硅岩浆在地下缓慢冷却结晶，形成中粒至粗粒结构；矿物比例用于与花岗闪长岩等相邻岩类区分。',features:'常含角闪石或黑云母等暗色矿物，颜色和粒度随岩体组成而变化。',key:'英云闪长岩按石英和长石比例命名，常见于弧岩浆岩体；构造环境仍需结合地质资料判断。',facts:[['类别','中性至长英质侵入岩'],['常见矿物','斜长石、石英'],['识别线索','钾长石相对较少']]},
         {id:'monzonite',name:'二长岩',english:'Monzonite',brief:'钾长石与斜长石含量相近、通常含少量石英的侵入岩。',overview:'二长岩是一类以钾长石和斜长石为主要长石、两者比例大致接近的侵入岩。',formation:'中性至长英质岩浆在地下结晶形成；具体矿物组成随岩浆演化和分类界线而变化。',features:'常为中粒至粗粒，可含角闪石、辉石或黑云母等暗色矿物。',key:'二长岩的命名依赖长石比例和石英含量等岩石学标准，外观相似的样品仍需鉴定矿物组成。',facts:[['类别','中性至长英质侵入岩'],['主要矿物','钾长石、斜长石'],['常见结构','中粒至粗粒']]}
       ]},
-      {id:'igneous-mafic',title:'镁铁质（基性）',note:'铁、镁相对较丰富，常以辉石和钙质斜长石等为主。',rocks:[
+      {id:'igneous-mafic',title:'镁铁质（基性）',rocks:[
         {id:'gabbro',name:'辉长岩',english:'Gabbro',brief:'粗粒镁铁质侵入岩，常由辉石和钙质斜长石组成。',overview:'辉长岩是常见的镁铁质侵入岩，主要矿物通常包括辉石和钙质斜长石。',formation:'玄武质岩浆在地下缓慢冷却结晶，形成可辨认的粗粒矿物集合体。',features:'常呈深色粗粒结构；与玄武岩总体成分相近，但形成位置和冷却速度不同。',key:'辉长岩是侵入岩，玄武岩是喷出岩；粗粒与细粒差别主要反映冷却环境。',facts:[['类别','镁铁质侵入岩'],['常见矿物','辉石、斜长石'],['常见结构','粗粒']],
         },
         {id:'basalt',name:'玄武岩',english:'Basalt',brief:'常见细粒镁铁质喷出岩，也是洋壳的重要组成岩石。',overview:'玄武岩是常见的镁铁质火山岩，通常含基性斜长石和辉石，也可含橄榄石。',formation:'玄武质熔岩喷出地表或海底后较快冷却，通常形成细粒结构；气体逸出可留下气孔。',features:'多呈深色、细粒，部分熔岩流可形成柱状节理或气孔构造；这些特征并非每块玄武岩都具备。',key:'玄武岩广布于洋壳和火山熔岩流中；粗粒的辉长岩是其常见侵入岩成分对应类型。',facts:[['类别','镁铁质喷出岩'],['常见结构','细粒'],['常见构造','局部可见气孔、柱状节理']],
@@ -638,7 +636,7 @@ const rockCatalog=[
         {id:'tholeiitic-basalt',name:'拉斑玄武岩',english:'Tholeiitic Basalt',brief:'常见于洋中脊和大型火成岩省等环境的一类玄武岩。',overview:'拉斑玄武岩是按主量元素特征划分的玄武岩系列之一，常见于洋中脊及多种大陆火山岩系。',formation:'玄武质岩浆结晶分异和熔融程度等因素影响其成分；具体演化过程需结合岩石化学与地质背景判断。',features:'常为细粒或斑状，矿物以斜长石和辉石为主；分类通常需要化学分析，不能仅凭颜色辨认。',key:'拉斑系列与碱性系列属于地球化学分类，不代表固定的单一构造环境或独特外观。',facts:[['类别','镁铁质火山岩系列'],['常见矿物','斜长石、辉石'],['识别依据','主量元素特征']]},
         {id:'alkali-basalt',name:'碱性玄武岩',english:'Alkali Basalt',brief:'相对富碱的玄武岩类型，常见于多种板内火山环境。',overview:'碱性玄武岩是按地球化学特征划分的一类玄武岩，通常相对富钠、钾等碱金属元素。',formation:'地幔部分熔融程度、源区组成和岩浆演化等因素共同影响其成分；产出环境并非唯一。',features:'常为细粒或斑状，可含橄榄石和富钠钙斜长石等矿物；需依据化学成分而非单一外观分类。',key:'碱性玄武岩与拉斑玄武岩是玄武岩的系列类型，二者界线依采用的地球化学分类方案而定。',facts:[['类别','镁铁质火山岩系列'],['常见矿物','斜长石、辉石，可含橄榄石'],['识别依据','碱金属相对含量']]}
       ]},
-      {id:'igneous-ultramafic',title:'超镁铁质（超基性）',note:'以富镁、铁矿物为主，二氧化硅相对较低。',rocks:[
+      {id:'igneous-ultramafic',title:'超镁铁质（超基性）',rocks:[
         {id:'peridotite',name:'橄榄岩',english:'Peridotite',brief:'以橄榄石和辉石为主，是上地幔的重要组成岩石。',overview:'橄榄岩是一类超镁铁质岩石，主要由橄榄石和辉石组成，是上地幔的重要组成部分。',formation:'多见于地幔环境，也可由构造过程带到地表；具体成因与地质背景相关。',features:'常呈深色、富橄榄石，矿物比例不同可进一步划分为若干类型；遭受流体作用时可发生蛇纹石化。',key:'橄榄岩常作为地幔岩石代表，不应简单等同于地表常见的普通火山岩。',facts:[['类别','超镁铁质岩'],['常见矿物','橄榄石、辉石'],['典型意义','上地幔组成岩石']],
         },
         {id:'dunite',name:'纯橄岩',english:'Dunite',brief:'以橄榄石为绝对优势矿物的超镁铁质岩。',overview:'纯橄岩是橄榄岩的一种，通常由绝大部分橄榄石组成，辉石等矿物含量较少。',formation:'可见于地幔岩体或镁铁质岩浆系统中的堆晶体；具体成因需结合岩体和构造背景判断。',features:'新鲜面常呈橄榄绿色，风化后颜色可变化；橄榄石比例高是其主要识别依据。',key:'纯橄岩是按矿物组成划分的超镁铁质岩，不应仅凭绿色外观作出鉴定。',facts:[['类别','超镁铁质岩'],['主要矿物','橄榄石'],['识别依据','橄榄石占绝对优势']]},
@@ -651,10 +649,8 @@ const rockCatalog=[
   },
   {
     id:'sedimentary',name:'沉积岩',english:'SEDIMENTARY ROCKS',
-    description:'沉积岩是沉积物经沉积、压实和胶结等成岩作用固结，或水中溶解物质经沉淀、堆积后形成的岩石。',
-    classification:'普通地质学常按物质来源与形成过程概分为碎屑岩、化学岩和生物成因（含生物化学）岩。不同教材细分口径可能不同；石灰岩既可由化学沉淀形成，也可与生物作用有关。',
     categories:[
-      {id:'sedimentary-clastic',title:'碎屑岩',note:'先存岩石碎屑经搬运、沉积，并通过压实、胶结等成岩作用形成。',rocks:[
+      {id:'sedimentary-clastic',title:'碎屑岩',rocks:[
         {id:'conglomerate',name:'砾岩',english:'Conglomerate',brief:'含较多砾级碎屑，砾石颗粒通常较圆。',overview:'砾岩是以砾级碎屑颗粒为主要组成的碎屑沉积岩，颗粒通常呈次圆至圆状。',formation:'较粗碎屑经搬运、沉积后被压实并由胶结物固结；圆度常与搬运和磨蚀过程有关。',features:'可见砾石状颗粒及其间的基质或胶结物，砾石成分可能来自多种先存岩石。',key:'砾岩与角砾岩主要依碎屑颗粒形态区分，但成因判断还需结合沉积环境等证据。',facts:[['大类','碎屑岩'],['主要粒级','砾级'],['识别线索','较圆的粗碎屑']],
         },
         {id:'breccia',name:'角砾岩',english:'Breccia',brief:'由棱角较明显的粗碎屑组成，成因类型多样。',overview:'角砾岩是由棱角状或次棱角状粗碎屑组成的岩石，既可为沉积岩，也可见于断层或火山等地质环境。',formation:'沉积成因角砾岩常与较近源、搬运较短的碎屑堆积有关；其他成因角砾岩需根据具体地质背景判定。',features:'碎屑边角较明显，常由基质或胶结物充填。仅凭外观不宜断定其具体成因。',key:'“角砾岩”描述的是岩石及碎屑特征，判断成因时不能把所有角砾岩都视为同一种沉积环境产物。',facts:[['大类','碎屑岩（沉积成因类型）'],['主要粒级','砾级'],['识别线索','棱角状粗碎屑']],
@@ -673,7 +669,7 @@ const rockCatalog=[
         {id:'litharenite',name:'岩屑砂岩',english:'Litharenite',brief:'含较多岩屑颗粒的砂岩，成分受物源区影响明显。',overview:'岩屑砂岩是一类岩屑含量较高的砂岩，常含石英、长石及多种岩石碎屑。',formation:'物源岩石经风化、搬运和沉积后，岩屑与其他砂级颗粒共同埋藏并胶结；搬运和成岩作用会改变其组成。',features:'碎屑颗粒成分多样，分选和磨圆程度变化较大；进一步命名通常依据薄片中的颗粒比例。',key:'岩屑砂岩按碎屑组成划分，不能仅凭颜色或单个岩屑推断唯一物源。',facts:[['大类','碎屑岩'],['主要组分','岩屑、石英、长石'],['识别依据','岩屑比例较高']]},
         {id:'diamictite',name:'杂砾岩',english:'Diamictite',brief:'由粒度混杂、分选较差的碎屑固结形成的岩石。',overview:'杂砾岩是由多种粒级颗粒混杂组成、通常分选较差的沉积岩。',formation:'冰川沉积、碎屑流或其他高浓度搬运过程都可能形成杂砾质沉积，具体成因需结合地质构造和沉积背景判定。',features:'可见细粒基质中混有砾石等粗颗粒，碎屑形态和成分变化很大。',key:'“杂砾岩”描述的是粒度混杂特征，并不等同于冰碛岩；成因需有独立证据支持。',facts:[['大类','碎屑沉积岩'],['主要特征','粒度混杂、分选较差'],['可能成因','冰川、碎屑流等多种过程']]}
       ]},
-      {id:'sedimentary-chemical',title:'化学岩',note:'水溶液中的溶解物质经化学沉淀形成，包括蒸发浓缩结晶。',rocks:[
+      {id:'sedimentary-chemical',title:'化学岩',rocks:[
         {id:'gypsum-rock',name:'石膏岩',english:'Gypsum Rock',brief:'以石膏矿物为主要成分，常见于蒸发岩层。',overview:'石膏岩是以石膏（含水硫酸钙）为主要造岩矿物的化学沉积岩。',formation:'含硫酸根和钙离子的水体蒸发浓缩时，石膏可从水中沉淀并累积成层。',features:'硬度较低，常与其他蒸发岩共生；岩层的组成和纯度会有差异。',key:'石膏岩属于蒸发岩，识别其矿物成分比单凭外观颜色更可靠。',facts:[['大类','化学沉积岩'],['主要矿物','石膏'],['常见环境','蒸发浓缩水体']],
         },
         {id:'rock-salt',name:'岩盐',english:'Rock Salt',brief:'以石盐（岩盐矿物）为主，常由盐水蒸发沉淀形成。',overview:'岩盐是以石盐矿物（主要成分为氯化钠）为主的蒸发岩。',formation:'受限水体蒸发浓缩、盐类依次沉淀时，石盐可形成沉积层；其形成常伴随其他蒸发矿物。',features:'纯净岩盐多为无色或浅色，杂质会带来不同颜色；易溶于水。',key:'岩盐是岩石名称，主要造岩矿物为石盐；它与石膏岩同属蒸发岩但矿物组成不同。',facts:[['大类','化学沉积岩'],['主要矿物','石盐'],['常见环境','蒸发岩盆地']],
@@ -687,7 +683,7 @@ const rockCatalog=[
         {id:'oolitic-limestone',name:'鲕粒灰岩',english:'Oolitic Limestone',brief:'常含同心层状鲕粒的石灰岩，多见于浅海高能环境。',overview:'鲕粒灰岩是含有较多鲕粒的石灰岩，鲕粒通常由碳酸钙围绕核心形成同心层。',formation:'碳酸盐颗粒在浅水中滚动或受水流搅动时可逐层包裹沉淀；具体形成机制也受生物和水化学过程影响。',features:'常见圆形至近圆形、具层状包壳的鲕粒，粒间可由方解石胶结或泥晶充填。',key:'鲕粒灰岩是沉积构造与成分特征的岩石类型，常列为化学或生物化学沉积岩，具体分类口径会有差异。',facts:[['大类','碳酸盐沉积岩'],['主要成分','方解石等碳酸盐矿物'],['识别线索','具同心包壳的鲕粒']]},
         {id:'phosphorite',name:'磷块岩',english:'Phosphorite',brief:'富含磷酸盐矿物的沉积岩，常与海洋沉积过程有关。',overview:'磷块岩是富含磷酸盐矿物的沉积岩，常见造岩矿物为磷灰石族矿物。',formation:'海水中的磷可经生物吸收、上升流和成岩再富集等过程形成磷质沉积；不同矿床成因各异。',features:'可呈颗粒状、结核状或层状，常伴有碳酸盐、硅质和有机质组分。',key:'磷块岩常按化学或生物化学沉积岩讨论，磷质富集过程复杂，不宜归结为单一成因。',facts:[['大类','磷质沉积岩'],['主要矿物','磷灰石族矿物'],['常见环境','海相沉积及成岩富集']]}
       ]},
-      {id:'sedimentary-biogenic',title:'生物成因与生物化学岩',note:'生物骨骼、遗骸或有机质累积并经成岩作用形成，常伴有化学沉淀；部分岩类归属因教材分类口径而异。',rocks:[
+      {id:'sedimentary-biogenic',title:'生物成因与生物化学岩',rocks:[
         {id:'bioclastic-limestone',name:'生物碎屑石灰岩',english:'Bioclastic Limestone',brief:'由贝壳、珊瑚等碳酸盐骨骼碎屑组成或胶结。',overview:'生物碎屑石灰岩是由生物骨骼或其碎屑占重要组成的石灰岩，常见贝壳、珊瑚等碳酸盐残骸。',formation:'生物遗骸在海底等环境中堆积、破碎并经胶结或重结晶，形成不同类型的生物碎屑灰岩。',features:'常可见化石或骨骼碎屑，但部分颗粒可能已被重结晶或胶结物掩盖。',key:'石灰岩的成因并不单一；生物碎屑石灰岩与化学沉淀形成的石灰岩应按成因区分。',facts:[['大类','生物成因沉积岩'],['主要组分','碳酸盐骨骼碎屑'],['识别线索','化石或生物碎屑']],
         },
         {id:'chalk',name:'白垩',english:'Chalk',brief:'细粒、较疏松的石灰岩，常由微小海洋生物钙质骨骼组成。',overview:'白垩是一种细粒、常较疏松的石灰岩，许多白垩沉积由微小海洋生物的钙质骨骼堆积形成。',formation:'浮游生物钙质骨骼沉降至海底并累积，经过埋藏和固结形成白垩层。',features:'常呈白色或浅色、质地较软，主要成分为碳酸钙；不同沉积层的特征并不完全相同。',key:'白垩是石灰岩的一种，常具有生物成因；其细粒外观与粗粒贝壳碎屑灰岩不同。',facts:[['大类','生物成因石灰岩'],['主要成分','碳酸钙'],['常见组分','微小海洋生物钙质骨骼']],
@@ -704,10 +700,8 @@ const rockCatalog=[
   },
   {
     id:'metamorphic',name:'变质岩',english:'METAMORPHIC ROCKS',
-    description:'变质岩是原岩在基本保持固态的条件下，经温度、压力和流体作用发生矿物或结构变化形成的岩石。',
-    classification:'这里按常见构造特征分为片理或片麻状构造明显、以及块状或非片理两组。原岩成分、变质作用类型和变质程度都会影响产物，分类并非单一成因序列。',
     categories:[
-      {id:'metamorphic-foliated',title:'片理或片麻状构造明显',note:'定向压力等作用使矿物定向排列，或形成条带、面理的变质岩。',rocks:[
+      {id:'metamorphic-foliated',title:'片理或片麻状构造明显',rocks:[
         {id:'slate',name:'板岩',english:'Slate',brief:'细粒变质岩，常具板状劈理，可沿较平整的面劈开。',overview:'板岩是常见的细粒变质岩，常由泥质沉积岩经低级变质作用形成。',formation:'定向压力等变质作用使细小片状矿物产生定向排列，形成发育良好的板状劈理。',features:'颗粒通常较细，常可沿较平直的劈理面分裂成薄板；不同板岩的颜色和成分各异。',key:'板岩的板状劈理是识别要点；它与沉积岩页岩沿层理劈裂的成因不同。',facts:[['构造','板状劈理'],['常见原岩','泥质岩'],['相对变质程度','常见低级']],
         },
         {id:'phyllite',name:'千枚岩',english:'Phyllite',brief:'细粒片理面常具丝绢光泽，重结晶通常比板岩明显。',overview:'千枚岩是具有明显片理的细粒变质岩，常被视作板岩与片岩之间的常见类型。',formation:'泥质原岩在变质作用中发生更明显的重结晶，细小云母等片状矿物沿片理定向排列。',features:'片理面常有丝绢光泽，矿物颗粒通常不如典型片岩那样容易辨认。',key:'板岩—千枚岩—片岩常作为泥质原岩变质程度变化的示例，但不是所有岩石都沿同一序列演化。',facts:[['构造','片理'],['常见原岩','泥质岩'],['识别线索','丝绢光泽']],
@@ -723,7 +717,7 @@ const rockCatalog=[
         {id:'blueschist',name:'蓝片岩',english:'Blueschist',brief:'高压低温变质岩，常含蓝闪石等蓝色角闪石。',overview:'蓝片岩是一类常见高压低温变质岩，典型矿物可包括蓝闪石、硬柱石或多硅白云母。',formation:'洋壳等基性原岩在俯冲带较高压力、相对较低温度条件下变质形成，后可随构造过程折返。',features:'常呈蓝灰色并具有片理，但颜色和矿物组合因原岩及后期改造而变化。',key:'蓝片岩相矿物组合可指示俯冲相关高压低温条件；准确解释需依赖矿物组合和地质背景。',facts:[['变质条件','高压、相对低温'],['代表矿物','蓝闪石等'],['常见原岩','基性火山岩、凝灰岩']]},
         {id:'amphibolite',name:'角闪岩',english:'Amphibolite',brief:'以角闪石和斜长石为主，构造可呈片理状或块状。',overview:'角闪岩通常以角闪石和斜长石为主要矿物，常由基性火成岩经变质作用形成。',formation:'基性原岩在中高级变质条件下重结晶形成；具体矿物组合受原岩化学成分、压力温度及流体影响。',features:'暗色角闪石与浅色斜长石常呈粒状集合体，可出现片理或片麻状构造，也有块状类型。',key:'角闪岩的构造和成因类型多样；此处列于片理类仅代表常见具定向构造的实例。',facts:[['常见矿物','角闪石、斜长石'],['常见原岩','基性火成岩'],['构造','可具片理，也可块状']]}
       ]},
-      {id:'metamorphic-nonfoliated',title:'块状或非片理构造常见',note:'缺少明显定向片理的变质岩，常见于矿物重结晶或接触变质等情形，具体成因并非唯一。',rocks:[
+      {id:'metamorphic-nonfoliated',title:'块状或非片理构造常见',rocks:[
         {id:'marble',name:'大理岩',english:'Marble',brief:'石灰岩或白云岩等碳酸盐岩重结晶形成。',overview:'大理岩是由碳酸盐岩经变质重结晶形成的岩石，主要矿物常为方解石或白云石。',formation:'石灰岩、白云岩等原岩在变质作用下发生重结晶，原有沉积构造可能减弱或消失。',features:'常呈粒状变晶结构，颜色和纹理受矿物组成及杂质影响；可由多种碳酸盐岩原岩形成。',key:'大理岩是变质岩，不应与外观相似的石灰岩混淆；二者原岩与形成过程不同。',facts:[['构造','常见块状、粒状变晶'],['常见原岩','石灰岩、白云岩'],['主要矿物','方解石或白云石']],
         },
         {id:'quartzite',name:'石英岩',english:'Quartzite',brief:'石英砂岩重结晶形成，石英颗粒紧密结合、岩石坚硬。',overview:'石英岩是以石英为主的变质岩，常由石英砂岩经重结晶形成。',formation:'石英砂岩在变质作用下，石英颗粒发生重结晶并相互紧密结合。',features:'通常坚硬致密，断裂常穿过石英颗粒而非沿颗粒边界；具体构造受原岩和变质作用影响。',key:'石英岩属于变质岩；未变质的石英砂岩仍保留碎屑颗粒和胶结特征。',facts:[['构造','常见块状'],['常见原岩','石英砂岩'],['主要矿物','石英']],
@@ -749,32 +743,30 @@ const takeSedimentaryRocks=ids=>ids.map(id=>{
 const sedimentaryRock=(id,name,english,brief,overview,formation,features,key,facts)=>({
   id,name,english,brief,overview,formation,features,key,facts
 });
-sedimentaryType.description='沉积岩由沉积物固结或物质沉淀、堆积形成；本目录先按物质来源分为外源与内源。';
-sedimentaryType.classification='这里采用便于浏览的来源口径：外源类包括陆源碎屑及火山碎屑，内源类按沉淀物质或生物、有机质来源分组。传统教材也常按碎屑岩、化学岩和生物成因岩分类；实际成因可能交叉，边界随分类方案而异。';
 sedimentaryType.categories=[
-  {id:'sedimentary-exogenous',title:'外源沉积岩',note:'物质来自陆地风化碎屑或火山喷发碎屑，经搬运、沉积及固结形成；火山碎屑岩的具体归类在不同体系中略有差异。',categories:[
-    {id:'sedimentary-terrigenous',title:'陆源碎屑岩',note:'陆地先存岩石风化形成的碎屑，经搬运、沉积、压实和胶结固结。',rocks:takeSedimentaryRocks([
+  {id:'sedimentary-exogenous',title:'外源沉积岩',categories:[
+    {id:'sedimentary-terrigenous',title:'陆源碎屑岩',rocks:takeSedimentaryRocks([
       'conglomerate','breccia','sandstone','siltstone','mudstone','shale','arkose','graywacke','quartz-arenite','litharenite','diamictite'
     ])},
-    {id:'sedimentary-volcaniclastic',title:'火山碎屑岩',note:'火山喷发产生的碎屑经堆积并固结；依据碎屑粒级和形态常分为集块岩、火山角砾岩和凝灰岩。',rocks:[
+    {id:'sedimentary-volcaniclastic',title:'火山碎屑岩',rocks:[
       sedimentaryRock('volcanic-agglomerate','集块岩','Volcanic Agglomerate','以较粗大的火山弹或火山碎屑为主，碎屑多呈较圆或不规则状。','集块岩是由粗大火山碎屑堆积固结形成的火山碎屑岩，常含火山弹或其他大粒级碎屑。','爆发式喷发抛出的较大熔岩团块和火山物质落积后，经压实、胶结或熔结而固结。','碎屑粒径通常较大，形态可较圆、不规则或呈火山弹状；具体结构取决于喷发和沉积过程。','集块岩通常以较粗火山碎屑为特征；火山碎屑岩粒级界线依所采用的分类规范而定。',[['大类','火山碎屑岩'],['主要碎屑','粗大火山弹、火山岩块'],['常见过程','喷发、堆积与固结']]),
       sedimentaryRock('volcanic-breccia','火山角砾岩','Volcanic Breccia','由棱角状火山岩块或火山碎屑组成，常见于火山喷发及其周边堆积。','火山角砾岩是以棱角状火山碎屑为重要组成的火山碎屑岩。','火山爆发、火山穹丘破碎或熔岩流崩解等过程可产生角砾，随后堆积并固结；成因需结合地质背景判断。','常见棱角状火山岩块及较细基质，粒度、基质比例和胶结程度变化较大。','“火山角砾岩”限定了火山碎屑成因，与成因多样的普通角砾岩不可仅凭名称等同。',[['大类','火山碎屑岩'],['主要碎屑','棱角状火山岩块'],['识别线索','粗碎屑与火山成因证据']]),
       sedimentaryRock('tuff','凝灰岩','Tuff','以火山灰级碎屑为主，常较细粒，也可含晶屑和岩屑。','凝灰岩是由火山灰等细粒火山碎屑堆积并固结形成的火山碎屑岩。','喷发产生的火山灰在空中降落或经水流再搬运后沉积，随后压实、胶结或发生熔结。','通常较细粒，可含晶体和岩石碎屑；颜色、层理和固结程度随物源与成岩作用变化。','凝灰岩依据火山灰粒级及火山碎屑成分命名；再搬运火山灰岩层的归类会因分类口径而异。',[['大类','火山碎屑岩'],['主要碎屑','火山灰、晶屑和岩屑'],['常见过程','火山灰沉积与固结']])
     ]}
   ]},
-  {id:'sedimentary-endogenous',title:'内源沉积岩',note:'主要由水体中的化学、生物化学沉淀，生物遗骸或有机质富集形成；各组之间可能存在成因联系。',categories:[
-    {id:'sedimentary-carbonate',title:'碳酸盐岩',note:'以碳酸盐矿物为主，包括石灰岩、白云岩及其生物碎屑、化学沉淀和混合类型。',rocks:[
+  {id:'sedimentary-endogenous',title:'内源沉积岩',categories:[
+    {id:'sedimentary-carbonate',title:'碳酸盐岩',rocks:[
       sedimentaryRock('limestone','石灰岩','Limestone','以方解石等碳酸盐矿物为主，成因可包括生物作用、化学沉淀及二者共同作用。','石灰岩是以碳酸钙矿物为主的碳酸盐沉积岩，成分、结构和形成过程多样。','碳酸盐可由生物骨骼堆积、海水或淡水中的化学沉淀及成岩改造等过程形成。','可呈泥晶、颗粒、生物碎屑或结晶结构；外观相似的石灰岩可能具有不同成因。','石灰岩可按成分、结构或成因进一步分类；目录中的化学、生物成因代表并非互斥的绝对类别。',[['大类','碳酸盐沉积岩'],['主要矿物','方解石等碳酸盐矿物'],['常见成因','生物作用、化学沉淀或混合过程']]),
       ...takeSedimentaryRocks(['dolostone','marl','travertine','bioclastic-limestone','chalk','coquina','stromatolitic-limestone','oolitic-limestone'])
     ]},
-    {id:'sedimentary-evaporite',title:'蒸发岩',note:'受限水体蒸发浓缩，使盐类矿物沉淀并累积形成。',rocks:takeSedimentaryRocks(['gypsum-rock','rock-salt'])},
-    {id:'sedimentary-siliceous',title:'硅质岩',note:'以二氧化硅或硅质生物遗骸为主，既有化学沉淀类型，也有生物成因类型。',rocks:takeSedimentaryRocks(['chert','diatomite','radiolarite'])},
-    {id:'sedimentary-chemical-rich',title:'铁质、锰质、磷质与铝质岩',note:'按富集的主要元素或矿物概分；其沉淀、风化和成岩过程复杂，具体归属并非所有体系都一致。',rocks:[
+    {id:'sedimentary-evaporite',title:'蒸发岩',rocks:takeSedimentaryRocks(['gypsum-rock','rock-salt'])},
+    {id:'sedimentary-siliceous',title:'硅质岩',rocks:takeSedimentaryRocks(['chert','diatomite','radiolarite'])},
+    {id:'sedimentary-chemical-rich',title:'铁质、锰质、磷质与铝质岩',rocks:[
       ...takeSedimentaryRocks(['banded-iron-formation','phosphorite']),
       sedimentaryRock('bauxite-rock','铝土质岩','Bauxitic Rock','富含铝的风化壳或沉积堆积物，常由含铝矿物组成。','铝土质岩是富铝岩石的概称，常见于强烈风化形成的残积层，也可经搬运再沉积。','铝硅酸盐在湿热条件下风化淋滤，铝质物质残留或经搬运沉积并成岩；成因依产状而异。','常含一水硬铝石、一水软铝石或三水铝石等矿物，也可混有铁质和黏土矿物。','铝土质岩常作为铝质沉积物讨论，但残积成因与搬运沉积类型应结合具体地质背景区分。',[['富集组分','铝质矿物'],['常见矿物','一水硬铝石、一水软铝石或三水铝石'],['常见过程','强烈风化、残积或再沉积']]),
       sedimentaryRock('manganese-rock','锰质岩','Manganese-rich Sedimentary Rock','以锰氧化物或含锰矿物富集为特征的沉积岩或沉积矿层。','锰质岩是对富锰沉积岩及沉积矿层的概称，矿物组成和成因类型多样。','锰可在水体中沉淀，也可经生物地球化学作用、成岩迁移或热液输入而富集。','可含锰氧化物、碳酸盐或硅酸盐矿物，常呈结核、层状或透镜状；外观不足以单独判定成因。','锰质岩包含多种矿床和岩石类型，具体成因与“沉积岩”边界需结合地质背景判断。',[['富集组分','锰'],['常见矿物','锰氧化物、碳酸盐或硅酸盐矿物'],['常见产状','结核状、层状或透镜状']])
     ]},
-    {id:'sedimentary-organic',title:'可燃有机岩',note:'以保存并转化的有机质为重要组成，包括煤和富有机质页岩等。',rocks:takeSedimentaryRocks(['coal','oil-shale'])}
+    {id:'sedimentary-organic',title:'可燃有机岩',rocks:takeSedimentaryRocks(['coal','oil-shale'])}
   ]}
 ];
 
@@ -790,7 +782,7 @@ function renderRockPages(){
     ?`rock-category-${escapeRockText(category.id)}`
     :`rock-list-${escapeRockText(category.id)}`;
   const renderCategoryCards=categories=>categories.map(category=>
-    `<button type="button" class="rock-category-card" onclick="go('${categoryTarget(category)}')"><h3>${escapeRockText(category.title)}</h3><p>${escapeRockText(category.note)}</p></button>`
+    `<button type="button" class="rock-category-card" onclick="go('${categoryTarget(category)}')"><h3>${escapeRockText(category.title)}</h3></button>`
   ).join('');
   const renderList=(type,category,parentView)=>{
     const rockCards=category.rocks.map(rock=>
@@ -798,8 +790,7 @@ function renderRockPages(){
     ).join('');
     views.push(`<section class="view rock-detail rock-list-page" id="v-rock-list-${escapeRockText(category.id)}"><div class="wrap">
       <button class="back-link" onclick="go('${parentView}')">← 返回上一级分类</button>
-      <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.name)} · 分类列表</div><h2 class="sec-title">${escapeRockText(category.title)}</h2><p class="sec-desc">${escapeRockText(category.note)}</p></div>
-      <div class="rock-intro">本页列出这一分类中的常见代表岩石。选择名称可查看形成过程、主要特征和相关信息。</div>
+      <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.name)} · 分类列表</div><h2 class="sec-title">${escapeRockText(category.title)}</h2></div>
       <div class="rock-list">${rockCards}</div>${rockFooter()}</div></section>`);
     category.rocks.forEach(rock=>{
       const facts=rock.facts.map(([label,value])=>
@@ -820,7 +811,7 @@ function renderRockPages(){
   const renderNestedCategory=(type,category,parentView)=>{
     views.push(`<section class="view rock-detail rock-type-page" id="v-rock-category-${escapeRockText(category.id)}"><div class="wrap">
       <button class="back-link" onclick="go('${parentView}')">← 返回上一级分类</button>
-      <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.english)}</div><h2 class="sec-title">${escapeRockText(category.title)}</h2><p class="sec-desc">${escapeRockText(category.note)}</p></div>
+      <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.english)}</div><h2 class="sec-title">${escapeRockText(category.title)}</h2></div>
       <div class="rock-category-grid">${renderCategoryCards(category.categories)}</div>${rockFooter()}</div></section>`);
     category.categories.forEach(child=>{
       if(child.categories?.length)renderNestedCategory(type,child,`rock-category-${category.id}`);
@@ -830,8 +821,7 @@ function renderRockPages(){
   rockCatalog.forEach(type=>{
     views.push(`<section class="view rock-detail rock-type-page" id="v-rock-${escapeRockText(type.id)}"><div class="wrap">
       <button class="back-link" onclick="go('land')">← 返回陆地之境</button>
-      <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.english)}</div><h2 class="sec-title">${escapeRockText(type.name)}</h2><p class="sec-desc">${escapeRockText(type.description)}</p></div>
-      ${type.classification?`<div class="rock-intro"><b>分类说明：</b>${escapeRockText(type.classification)}</div>`:''}
+      <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.english)}</div><h2 class="sec-title">${escapeRockText(type.name)}</h2></div>
       <div class="rock-category-grid">${renderCategoryCards(type.categories)}</div>${rockFooter()}</div></section>`);
     type.categories.forEach(category=>{
       if(category.categories?.length)renderNestedCategory(type,category,`rock-${type.id}`);
