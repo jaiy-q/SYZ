@@ -45,11 +45,26 @@ body{background:
 .brand .mark{width:30px;height:30px;border-radius:8px;border:1px solid var(--gold);
   display:grid;place-items:center;font-size:15px;background:rgba(224,190,124,.1)}
 .brand small{display:block;font-size:9px;letter-spacing:.22em;color:var(--muted);font-weight:400;margin-top:2px}
-.nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.nav{display:flex;gap:4px;flex-wrap:nowrap;justify-content:flex-end;white-space:nowrap}
 .nav button{background:transparent;border:1px solid transparent;color:var(--muted);
-  padding:7px 14px;border-radius:999px;font-size:13px;cursor:pointer;transition:.25s;letter-spacing:.06em}
+  padding:5px 9px;border-radius:999px;font-size:11px;cursor:pointer;transition:.25s;letter-spacing:.02em;white-space:nowrap}
 .nav button:hover{color:var(--ink);border-color:var(--line)}
 .nav button.active{color:var(--gold-bright);background:rgba(224,190,124,.12);border-color:var(--gold)}
+@media(max-width:620px){
+  .topbar{gap:6px;padding:8px 12px}
+  .brand{gap:6px;font-size:14px}
+  .brand .mark{width:24px;height:24px}
+  .brand small{display:none}
+  .nav{width:auto;gap:2px;margin-left:auto}
+  .nav button{flex:0 0 auto;padding:5px 6px;font-size:10px;letter-spacing:0}
+}
+@media(max-width:360px){
+  .topbar{gap:2px;padding:8px}
+  .brand{gap:4px;font-size:13px}
+  .brand .mark{width:22px;height:22px}
+  .nav{gap:1px}
+  .nav button{padding:4px 3px;font-size:9px}
+}
 
 /* ===== Views ===== */
 .view{position:relative;z-index:1;display:none;min-height:100vh;padding:92px clamp(16px,5vw,64px) 64px;
@@ -60,12 +75,10 @@ body{background:
 .wrap{max-width:1180px;margin:0 auto}
 
 /* ===== Cover ===== */
-.cover{flex-direction:column;align-items:center;text-align:center;justify-content:center;
-  min-height:100vh;padding-top:110px}
-.cover-meta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}
-.pill{border:1px solid var(--line);color:var(--gold);border-radius:999px;padding:6px 15px;
-  font-size:12px;letter-spacing:.1em;background:rgba(224,190,124,.06)}
-.eyebrow{font-size:12px;letter-spacing:.42em;color:var(--ocean);margin-bottom:14px;text-transform:uppercase}
+.cover{flex-direction:column;align-items:center;text-align:center;justify-content:flex-start;
+  min-height:100vh;padding-top:clamp(82px,10vh,100px)}
+@media(max-width:620px){.cover{padding-top:60px}}
+.eyebrow{font-size:12px;letter-spacing:.42em;color:var(--ocean);margin-bottom:8px;text-transform:uppercase}
 .title{font-size:clamp(64px,12vw,132px);font-weight:900;letter-spacing:.12em;line-height:1;
   background:linear-gradient(180deg,#fff6df 0%,#e7c98a 45%,#b98d4e 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
@@ -78,7 +91,7 @@ body{background:
 .intro-line{max-width:640px;color:var(--muted);line-height:2;font-size:14px;margin-top:16px;letter-spacing:.05em}
 
 .cast{display:flex;gap:clamp(10px,2vw,26px);justify-content:center;align-items:flex-end;
-  flex-wrap:wrap;margin:38px 0 28px;perspective:1000px}
+  flex-wrap:wrap;margin:28px 0 20px;perspective:1000px}
 .cast-item{width:clamp(96px,12vw,148px);text-align:center;cursor:pointer;transition:transform .35s,filter .35s}
 .cast-item:hover{transform:translateY(-12px) scale(1.05)}
 .cast-item:nth-child(1){transform:translateY(10px)}.cast-item:nth-child(1):hover{transform:translateY(-6px) scale(1.05)}
@@ -98,7 +111,7 @@ body{background:
   color:var(--gold-bright);font-size:15px;letter-spacing:.16em;cursor:pointer;transition:.3s;font-weight:600}
 .cta:hover{background:linear-gradient(135deg,rgba(224,190,124,.4),rgba(224,190,124,.16));
   transform:translateY(-3px);box-shadow:0 10px 30px rgba(224,190,124,.22)}
-.cover-foot{margin-top:30px;color:var(--muted);font-size:12px;letter-spacing:.12em;line-height:1.9}
+.cover-foot{margin-top:20px;color:var(--muted);font-size:12px;letter-spacing:.12em;line-height:1.9}
 .cover-foot b{color:var(--gold);font-weight:600}
 
 /* ===== Section headers ===== */
@@ -241,11 +254,6 @@ footer b{color:var(--gold)}
 <!-- ============ VIEW 1 : COVER ============ -->
 <section class="view cover active" id="v-cover">
   <div class="wrap">
-    <div class="cover-meta">
-      <span class="pill">河北地质大学 · 地球科学学院</span>
-      <span class="pill">首届「超级个体」OPC 创业挑战赛</span>
-      <span class="pill">AI + 数字文创与消费创新类</span>
-    </div>
     <div class="eyebrow">AI · GEOLOGICAL ANTHROPOMORPHIC IP UNIVERSE</div>
     <h1 class="title">石语者</h1>
     <div class="subtitle">AI 地质拟人互动平台</div>
