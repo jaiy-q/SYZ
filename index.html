@@ -240,6 +240,20 @@ body{background:
 .rock-example .rock-en{font-size:10px;color:var(--muted);margin:3px 0 7px;letter-spacing:.08em}
 .rock-detail .facts{margin:18px 0}
 .rock-detail .quote{margin-top:18px}
+.ocean-zone-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ocean-zone-card{min-height:150px;border-color:rgba(79,195,232,.35);background:linear-gradient(135deg,rgba(18,62,96,.58),rgba(10,28,44,.82))}
+.ocean-zone-card:hover{border-color:var(--ocean);box-shadow:0 12px 30px rgba(79,195,232,.12)}
+.ocean-zone-card h3{font-size:18px;color:#bcecff;letter-spacing:.08em;margin-bottom:8px}
+.ocean-zone-card p{color:#c7d5de;font-size:12px;line-height:1.8}
+.ocean-zone-card .en{font-size:10px;color:var(--ocean);letter-spacing:.15em;margin-bottom:8px}
+.ocean-detail-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);gap:22px;align-items:start}
+.ocean-detail-media{display:flex;flex-direction:column;gap:14px}
+.ocean-detail-media .char-card{align-items:flex-start}
+.ocean-detail-media .char-card .portrait{width:112px}
+.ocean-detail-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.ocean-detail-nav .back-link{margin:0}
+.identity-note{display:inline-flex;align-items:center;margin-top:8px;padding:4px 10px;border:1px solid rgba(79,195,232,.42);border-radius:999px;color:#9ee3ff;background:rgba(79,195,232,.08);font-size:11px}
+@media(max-width:820px){.ocean-zone-grid{grid-template-columns:1fr}.ocean-detail-grid{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -273,15 +287,15 @@ body{background:
         <div class="portrait"><img src="assets/trilobite.png" alt="三三·三叶虫"></div>
         <div class="cast-name">三三</div><div class="cast-role">三叶虫 · 古生代海洋</div>
       </div>
-      <div class="cast-item" onclick="go('rock-igneous')">
+      <div class="cast-item" onclick="go('ocean','zone-abyss')">
         <div class="portrait"><img src="assets/basalt.png" alt="玄仔·玄武岩"></div>
         <div class="cast-name">玄仔</div><div class="cast-role">玄武岩 · 火成岩</div>
       </div>
-      <div class="cast-item" onclick="go('rock-metamorphic')">
+      <div class="cast-item" onclick="go('rock-item-marble')">
         <div class="portrait"><img src="assets/serpentine-marble.png" alt="纹纹·蛇纹石化大理岩"></div>
         <div class="cast-name">纹纹</div><div class="cast-role">蛇纹石化大理岩 · 变质岩</div>
       </div>
-      <div class="cast-item" onclick="go('rock-igneous')">
+      <div class="cast-item" onclick="go('rock-mineral-prehnite')">
         <div class="portrait"><img src="assets/prehnite.png" alt="葡葡·葡萄石"></div>
         <div class="cast-name">葡葡</div><div class="cast-role">葡萄石 · 次生矿物</div>
       </div>
@@ -347,8 +361,8 @@ body{background:
           </g>
           <g class="region-label">
             <text x="215" y="270" text-anchor="middle" fill="#eafaff" font-size="42" font-weight="800" letter-spacing="8">海 洋</text>
-            <text x="215" y="302" text-anchor="middle" fill="#9ee3ff" font-size="18" letter-spacing="4">古生代海洋 · 澄海之境</text>
-            <text x="215" y="330" text-anchor="middle" fill="#bfefff" font-size="16" letter-spacing="2">按海洋生活区域分类 · 观看角色短片</text>
+            <text x="215" y="302" text-anchor="middle" fill="#9ee3ff" font-size="18" letter-spacing="4">海洋生态 · 洋壳地质</text>
+            <text x="215" y="330" text-anchor="middle" fill="#bfefff" font-size="16" letter-spacing="2">区域分类 · 角色与岩石详情</text>
             <rect x="145" y="352" width="140" height="34" rx="17" fill="rgba(127,227,255,.16)" stroke="#7fe3ff"/>
             <text x="215" y="374" text-anchor="middle" fill="#eafaff" font-size="16" letter-spacing="3">点击进入 →</text>
           </g>
@@ -394,17 +408,17 @@ body{background:
             <text x="330" y="466" fill="#eafaff" font-size="18" font-weight="700">澜澜</text>
             <text x="330" y="482" fill="#9ee3ff" font-size="12">海蓝宝石</text>
           </g>
-          <g onclick="go('rock-igneous')" style="cursor:pointer">
+          <g onclick="go('ocean','zone-abyss')" style="cursor:pointer">
             <circle cx="845" cy="200" r="26" fill="#4a2a18" stroke="#ffb26b" stroke-width="2"/>
             <text x="845" y="196" fill="#fff3df" font-size="18" font-weight="700">玄仔</text>
             <text x="845" y="212" fill="#ffd9ad" font-size="12">玄武岩</text>
           </g>
-          <g onclick="go('rock-metamorphic')" style="cursor:pointer">
+          <g onclick="go('rock-item-marble')" style="cursor:pointer">
             <circle cx="620" cy="240" r="26" fill="#4a2a18" stroke="#ffb26b" stroke-width="2"/>
             <text x="620" y="236" fill="#fff3df" font-size="18" font-weight="700">纹纹</text>
             <text x="620" y="252" fill="#ffd9ad" font-size="12">大理岩</text>
           </g>
-          <g onclick="go('rock-igneous')" style="cursor:pointer">
+          <g onclick="go('rock-mineral-prehnite')" style="cursor:pointer">
             <circle cx="900" cy="300" r="26" fill="#4a2a18" stroke="#ffb26b" stroke-width="2"/>
             <text x="900" y="296" fill="#fff3df" font-size="18" font-weight="700">葡葡</text>
             <text x="900" y="312" fill="#ffd9ad" font-size="12">葡萄石</text>
@@ -416,7 +430,7 @@ body{background:
     <div class="map-buttons">
       <div class="big-entry ocean" onclick="go('ocean')">
         <span class="ico">🌊</span>
-        <div><b>探索海洋之境</b><span>按海洋生活的不同区域分类 · 三叶虫自我介绍视频</span></div>
+        <div><b>探索海洋之境</b><span>浅海陆架 · 远洋 · 深海海盆 · 分层浏览</span></div>
       </div>
       <div class="big-entry land" onclick="go('land')">
         <span class="ico">⛰️</span>
@@ -431,133 +445,24 @@ body{background:
   <div class="wrap">
     <button class="back-link" onclick="go('map')">← 返回探索地图</button>
     <div class="sec-head">
-      <div class="sec-kicker">OCEAN REALM · MARINE LIFE ZONES</div>
+      <div class="sec-kicker">OCEAN REALM · GEOLOGICAL ZONES</div>
       <h2 class="sec-title">海洋之境</h2>
-      <p class="sec-desc">按照海洋生活的不同区域分类，认识栖居其中的石语者，观看它们的自我介绍短片</p>
+      <p class="sec-desc">先选择海洋区域，再浏览角色短列表与独立详情。生物、矿物与岩石各有真实身份。</p>
     </div>
-
-    <div class="zone-nav">
-      <button class="zone-chip active" onclick="jump('zone-shallow',this)">浅海陆架 · 三叶虫</button>
-      <button class="zone-chip" onclick="jump('zone-open',this)">澄海远洋 · 海蓝宝石</button>
-      <button class="zone-chip" onclick="jump('zone-abyss',this)">深海海盆 · 洋壳玄武岩</button>
+    <div class="ocean-zone-grid">
+      <button type="button" class="rock-card ocean-zone-card" id="zone-shallow" onclick="go('ocean-list-shallow')">
+        <div class="en">CONTINENTAL SHELF</div><h3>浅海陆架</h3>
+        <p>浅海底栖生物与古海化石 · 进入角色列表 →</p>
+      </button>
+      <button type="button" class="rock-card ocean-zone-card" id="zone-open" onclick="go('ocean-list-open')">
+        <div class="en">OPEN OCEAN</div><h3>远洋 / 开放海域</h3>
+        <p>海色与航海故事中的矿物宝石 · 进入角色列表 →</p>
+      </button>
+      <button type="button" class="rock-card ocean-zone-card" id="zone-abyss" onclick="go('ocean-list-abyss')">
+        <div class="en">DEEP OCEAN BASIN</div><h3>深海海盆</h3>
+        <p>构成洋壳的火成岩与深海地质 · 进入角色列表 →</p>
+      </button>
     </div>
-
-    <!-- Shallow sea : Trilobite + video -->
-    <div class="zone ocean-zone rev" id="zone-shallow">
-      <div class="zone-visual">
-        <div class="char-card">
-          <div class="portrait"><img src="assets/trilobite.png" alt="三三"></div>
-          <div>
-            <h4>三三</h4>
-            <div class="sub">深海小精灵 · 寒武纪的见证者</div>
-            <div class="say">「岁月失语，可我记得每一片古海的颜色。」</div>
-          </div>
-        </div>
-        <div class="video-box">
-          <div class="video-label">▶ 角色自我介绍 · 三叶虫</div>
-          <video controls preload="metadata" poster="assets/trilobite.png" playsinline>
-            <source src="assets/intro-trilobite.mp4" type="video/mp4">
-            您的浏览器不支持 HTML5 视频播放。
-          </video>
-        </div>
-        <div class="mini-note">视频：自我介绍-三叶虫.mp4 · 可直接在上方播放器观看</div>
-      </div>
-      <div class="zone-info">
-        <div class="zone-tag">🌊 区域一 · 浅海陆架 / 潮间带</div>
-        <h3>浅海底栖的古老精灵</h3>
-        <div class="latin">Trilobita · 三叶虫纲（节肢动物门）</div>
-        <p>三叶虫是早古生代海洋生物，寒武纪早期出现（约 5.2 亿年前），繁盛于寒武纪—奥陶纪，志留纪后衰退，于二叠纪末（约 2.52 亿年前）全部灭绝，横跨古生代约 2.7 亿年。多为<strong>浅海底栖爬行或半游泳</strong>，一生多次蜕壳生长。</p>
-        <div class="quote">背壳被两条纵沟分为「中轴叶 + 左右肋叶」三部分，故名"三叶虫"；头部具复眼，是生物演化史上最早的眼睛之一。</div>
-        <p>背壳（外骨骼）高度矿化，以碳酸钙（方解石）为主并含磷酸钙，故化石多为背壳。化石演化快、分布广，是划分对比寒武纪地层的重要标准化石，我国更是三叶虫化石重要产地并以此确立多处"金钉子"。</p>
-        <div class="facts">
-          <span class="fact"><b>年代</b> 约 5.2 亿年前起</span>
-          <span class="fact"><b>矿化</b> 碳酸钙（方解石）</span>
-          <span class="fact"><b>代表</b> 蝙蝠虫 / 莱德利基虫 / 王冠虫</span>
-        </div>
-        <div class="traits">
-          <span class="trait">温柔博学的老灵魂</span><span class="trait">有「壳」的坚韧感</span>
-          <span class="trait">蜕壳成长型选手</span><span class="trait">认真纠错的小老师</span><span class="trait">最早的眼睛之一</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Open ocean : Aquamarine -->
-    <div class="zone ocean-zone" id="zone-open">
-      <div class="zone-info">
-        <div class="zone-tag">🌊 区域二 · 澄海远洋 / 开放海域</div>
-        <h3>一身海蓝的澄海守望者</h3>
-        <div class="latin">Aquamarine · 海蓝宝石（绿柱石家族）</div>
-        <p>海蓝宝石是绿柱石（Beryl）的蓝色变种，属环状硅酸盐矿物，化学式 Be₃Al₂Si₆O₁₈，因含微量二价铁离子（Fe²⁺）致海蓝色。英文名源自拉丁语 <em>aqua marina</em>（海水），是三月诞生石，象征沉着与勇敢，古代水手佩戴以祈航海平安，被称为"福神石"。</p>
-        <div class="quote">「风浪再大也别慌，我这一身海蓝，替你守着这片海。」</div>
-        <p>浅蓝至海蓝色，透明至半透明，玻璃光泽，硬度 7.5~8，化学性质稳定。六方晶系，晶体常呈六方柱状、柱面有纵纹；主产于花岗伟晶岩，著名产地有巴西米纳斯吉拉斯、俄罗斯乌拉尔、马达加斯加及中国新疆、云南、内蒙古、四川、海南等。</p>
-        <div class="facts">
-          <span class="fact"><b>致色</b> Fe²⁺</span>
-          <span class="fact"><b>晶系</b> 六方晶系</span>
-          <span class="fact"><b>硬度</b> 7.5~8</span>
-          <span class="fact"><b>寓意</b> 三月诞生石 · 福神石</span>
-        </div>
-        <div class="traits">
-          <span class="trait">沉稳勇敢的护航者</span><span class="trait">澄澈通透的明白人</span><span class="trait">有棱有角的原则派</span>
-        </div>
-      </div>
-      <div class="zone-visual">
-        <div class="char-card">
-          <div class="portrait"><img src="assets/aquamarine.png" alt="澜澜"></div>
-          <div>
-            <h4>澜澜</h4>
-            <div class="sub">澄海守望者 · 三月福神石</div>
-            <div class="say">「风浪再大也别慌，我这一身海蓝，替你守着这片海。」</div>
-          </div>
-        </div>
-        <div class="video-slot">
-          <div class="vi">🎬</div>
-          <b>角色短片 · 视频插入位</b>
-          <span>可在此插入澜澜（海蓝宝石）的自我介绍视频</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Deep sea : Basalt ocean crust -->
-    <div class="zone ocean-zone rev" id="zone-abyss">
-      <div class="zone-visual">
-        <div class="char-card">
-          <div class="portrait"><img src="assets/basalt.png" alt="玄仔"></div>
-          <div>
-            <h4>玄仔</h4>
-            <div class="sub">熔心少年 · 大地基石</div>
-            <div class="say">「别看我冷，我心里还留着一千二百度。」</div>
-          </div>
-        </div>
-        <div class="video-box">
-          <div class="video-label">▶ 角色自我介绍 · 玄武岩</div>
-          <video controls preload="metadata" poster="assets/basalt.png" playsinline>
-            <source src="assets/intro-basalt.mp4" type="video/mp4">
-            您的浏览器不支持 HTML5 视频播放。
-          </video>
-        </div>
-        <div class="mini-note">视频：自我介绍-玄武岩.mp4 · 玄仔亦是洋壳的主要缔造者</div>
-      </div>
-      <div class="zone-info">
-        <div class="zone-tag">🌊 区域三 · 深海海盆 / 大洋中脊</div>
-        <h3>托起洋底的熔心少年</h3>
-        <div class="latin">Basalt · 玄武岩（基性喷出岩）</div>
-        <p>玄武岩由地幔部分熔融形成的玄武岩浆喷出地表冷凝而成，多产于<strong>大洋中脊、岛弧及大陆裂谷</strong>，熔岩黏度小、流动性强，喷出温度约 1200℃。它是<strong>地球洋壳与月球月海的主要组成</strong>，也是地球分布最广的火山岩——深海之下的海床，正是由玄仔默默铺就。</p>
-        <div class="quote">「我不耀眼，但世界踩在我身上。」冷却收缩形成规则的五边形或六边形柱状节理，整齐而坚毅。</div>
-        <p>主要矿物为基性斜长石与辉石，常含橄榄石；黑色、灰黑或暗绿色，致密坚硬，抗压强度可达 300 MPa，耐久性强，常见气孔构造与杏仁构造。想深入了解三大类岩石中的岩浆岩？前往陆地之境继续探索。</p>
-        <div class="facts">
-          <span class="fact"><b>喷出温度</b> 约 1200℃</span>
-          <span class="fact"><b>SiO₂</b> 约 45%~52%</span>
-          <span class="fact"><b>抗压</b> 可达 300 MPa</span>
-          <span class="fact"><b>构造</b> 柱状节理 / 气孔</span>
-        </div>
-        <div class="traits">
-          <span class="trait">外冷内热的反差萌</span><span class="trait">硬核靠谱的担当</span>
-          <span class="trait">秩序感「强迫症」</span><span class="trait">低调的大地基石</span>
-        </div>
-        <div style="margin-top:16px"><button class="back-link" style="margin:0" onclick="go('rock-igneous')">前往陆地 · 岩浆岩 →</button></div>
-      </div>
-    </div>
-
   </div>
 </section>
 
@@ -713,7 +618,8 @@ const rockCatalog=[
         {id:'amphibolite',name:'角闪岩',english:'Amphibolite',brief:'以角闪石和斜长石为主，构造可呈片理状或块状。',overview:'角闪岩通常以角闪石和斜长石为主要矿物，常由基性火成岩经变质作用形成。',formation:'基性原岩在中高级变质条件下重结晶形成；具体矿物组合受原岩化学成分、压力温度及流体影响。',features:'暗色角闪石与浅色斜长石常呈粒状集合体，可出现片理或片麻状构造，也有块状类型。',key:'角闪岩的构造和成因类型多样；此处列于片理类仅代表常见具定向构造的实例。',facts:[['常见矿物','角闪石、斜长石'],['常见原岩','基性火成岩'],['构造','可具片理，也可块状']]}
       ]},
       {id:'metamorphic-nonfoliated',title:'块状或非片理构造常见',rocks:[
-        {id:'marble',name:'大理岩',english:'Marble',brief:'石灰岩或白云岩等碳酸盐岩重结晶形成。',overview:'大理岩是由碳酸盐岩经变质重结晶形成的岩石，主要矿物常为方解石或白云石。',formation:'石灰岩、白云岩等原岩在变质作用下发生重结晶，原有沉积构造可能减弱或消失。',features:'常呈粒状变晶结构，颜色和纹理受矿物组成及杂质影响；可由多种碳酸盐岩原岩形成。',key:'大理岩是变质岩，不应与外观相似的石灰岩混淆；二者原岩与形成过程不同。',facts:[['构造','常见块状、粒状变晶'],['常见原岩','石灰岩、白云岩'],['主要矿物','方解石或白云石']],
+        {id:'marble',name:'大理岩',english:'Marble',brief:'石灰岩或白云岩等碳酸盐岩重结晶形成。',overview:'大理岩是由碳酸盐岩经变质重结晶形成的岩石，主要矿物常为方解石或白云石。纹纹的原型是蛇纹石化大理岩，具体矿物组合随样品而异。',formation:'石灰岩、白云岩等原岩在变质作用下发生重结晶；若含镁流体参与交代，局部可形成蛇纹石等矿物，原有沉积构造可能减弱或消失。',features:'常呈粒状变晶结构，颜色和纹理受矿物组成及杂质影响。纹纹所代表的蛇纹石化大理岩可见蛇纹石、方解石与白云石等组分，绿色或浅色纹带因样品而异；其硬度受组分影响，整体不及石英质岩石坚硬。',key:'大理岩是变质岩，不应与外观相似的石灰岩混淆；蛇纹石化是流体交代改造，不等同于所有大理岩的普遍特征。',facts:[['构造','常见块状、粒状变晶'],['常见原岩','石灰岩、白云岩'],['主要矿物','方解石或白云石'],['角色相关组分','蛇纹石、方解石、白云石'],['纹理与硬度','可见纹带；硬度随矿物组合变化']],
+          character:{name:'纹纹',image:'assets/serpentine-marble.png',subtitle:'蛇纹石化大理岩 · 温润的变质纹理',quote:'那些曲折的纹路，是大地慢慢写下的年轮。',identity:'蛇纹石化大理岩 · 变质岩',personality:'温和细腻、韧性而不张扬；纹带像她的记忆，方解石与白云石的温润质感也映照出柔和可靠的一面。',traits:['温润而有韧性','把变化织成纹带','细腻可靠','不以坚硬衡量力量']},
         },
         {id:'quartzite',name:'石英岩',english:'Quartzite',brief:'石英砂岩重结晶形成，石英颗粒紧密结合、岩石坚硬。',overview:'石英岩是以石英为主的变质岩，常由石英砂岩经重结晶形成。',formation:'石英砂岩在变质作用下，石英颗粒发生重结晶并相互紧密结合。',features:'通常坚硬致密，断裂常穿过石英颗粒而非沿颗粒边界；具体构造受原岩和变质作用影响。',key:'石英岩属于变质岩；未变质的石英砂岩仍保留碎屑颗粒和胶结特征。',facts:[['构造','常见块状'],['常见原岩','石英砂岩'],['主要矿物','石英']],
         },
@@ -768,6 +674,108 @@ sedimentaryType.categories=[
 function escapeRockText(value){
   return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
+const oceanCatalog=[
+  {id:'shallow',name:'浅海陆架',english:'CONTINENTAL SHELF',
+    description:'浅海底栖生物与古海化石。三三是早古生代海洋动物，不是岩石。',
+    characters:[{
+      id:'trilobite',name:'三三',english:'Trilobita',identity:'三叶虫纲 · 节肢动物门 · 古生代海洋生物',
+      subtitle:'浅海小精灵 · 寒武纪的见证者',quote:'岁月失语，可我记得每一片古海的颜色。',
+      image:'assets/trilobite.png',video:'assets/intro-trilobite.mp4',videoLabel:'角色自我介绍 · 三叶虫',
+      videoNote:'自我介绍-三叶虫.mp4 · 可直接在播放器观看',
+      brief:'浅海底栖的古老节肢动物，化石记录了古生代海洋的生命。',
+      overview:'三叶虫是早古生代海洋生物，寒武纪早期出现（约 5.2 亿年前），繁盛于寒武纪—奥陶纪，志留纪后衰退，于二叠纪末（约 2.52 亿年前）全部灭绝，横跨古生代约 2.7 亿年。多数在浅海底栖爬行或半游泳，一生多次蜕壳生长。',
+      formation:'三叶虫属于已灭绝的海生节肢动物，不是矿物或岩石。背壳高度矿化，化石常保存其外骨骼；其化石丰富且演化快、分布广，是划分对比寒武纪地层的重要标准化石。',
+      features:'背壳被两条纵沟分为中轴叶与左右肋叶三部分，因此得名“三叶虫”；头部常有复眼。背壳以碳酸钙（方解石）为主并含磷酸钙，常见化石包括蝙蝠虫、莱德利基虫与王冠虫。',
+      personality:'温柔博学、坚韧而善于成长；蜕壳象征不断更新，复眼则呼应敏锐观察与认真求知。',
+      facts:[['出现','约 5.2 亿年前'],['灭绝','约 2.52 亿年前'],['背壳矿化','方解石为主'],['生活方式','浅海底栖或半游泳']],
+      traits:['温柔博学的老灵魂','有「壳」的坚韧感','蜕壳成长型选手','认真纠错的小老师','最早的眼睛之一']
+    }]},
+  {id:'open',name:'远洋 / 开放海域',english:'OPEN OCEAN',
+    description:'以海洋色彩与航海故事相连的矿物宝石；澜澜是海蓝宝石，不是海洋生物。',
+    characters:[{
+      id:'aquamarine',name:'澜澜',english:'Aquamarine · Beryl',identity:'海蓝宝石 · 绿柱石的蓝色宝石变种 · 非生物',
+      subtitle:'澄海守望者 · 三月诞生石',quote:'风浪再大也别慌，我这一身海蓝，替你守着这片海。',
+      image:'assets/aquamarine.png',video:null,
+      brief:'海蓝宝石以海色和航海寓意映射远洋故事，实际是产于伟晶岩的宝石矿物。',
+      overview:'澜澜的地质原型是海蓝宝石，属于绿柱石（Beryl）的蓝色宝石变种，是矿物而非海洋生物。将她放在远洋区域，是依据海蓝色与航海守护的角色故事，不表示她生活在海水中。',
+      formation:'化学式 Be₃Al₂Si₆O₁₈，属六方晶系的环状硅酸盐矿物；微量二价铁离子（Fe²⁺）使其呈蓝色。主要产于花岗伟晶岩，常形成六方柱状晶体，柱面可见纵纹。',
+      features:'颜色从浅蓝至海蓝，透明至半透明，具玻璃光泽，硬度 7.5–8，化学性质较稳定。英文名源自拉丁语 aqua marina（海水）；它是三月诞生石，传统上象征沉着与勇敢，古代水手也曾佩戴以祈求航行平安。',
+      personality:'沉稳勇敢、澄澈通透而有原则；以稳定的硬度和清晰的晶形呼应可靠、守护与坚定。',
+      facts:[['矿物家族','绿柱石'],['化学式','Be₃Al₂Si₆O₁₈'],['致色离子','Fe²⁺'],['晶系','六方晶系'],['硬度','7.5–8'],['主要产状','花岗伟晶岩'],['象征','三月诞生石 · 福神石']],
+      traits:['沉稳勇敢的护航者','澄澈通透的明白人','有棱有角的原则派']
+    }]},
+  {id:'abyss',name:'深海海盆',english:'DEEP OCEAN BASIN',
+    description:'洋壳火成岩与深海地质。玄仔是玄武岩，不是海洋生物；它与深海的联系来自洋壳。',
+    characters:[{
+      id:'basalt',name:'玄仔',english:'Basalt',identity:'玄武岩 · 基性喷出岩 · 非海洋生物',
+      subtitle:'熔心少年 · 大地基石',quote:'别看我冷，我心里还留着一千二百度。',
+      image:'assets/basalt.png',video:'assets/intro-basalt.mp4',videoLabel:'角色自我介绍 · 玄武岩',
+      videoNote:'保留仓库现有视频资源；本轮新附件未能取得，尚未替换。',
+      imageNote:'使用仓库现有玄武岩肖像；本轮新 PNG 附件未能取得，尚未替换。',
+      relatedView:'rock-igneous',relatedLabel:'前往陆地之境的岩浆岩 →',
+      brief:'基性火山岩，是洋壳的重要组成；角色与深海相连，不代表它是生物。',
+      overview:'玄武岩是基性喷出岩，由地幔部分熔融形成的玄武质岩浆喷出地表或海底后冷凝而成。它不是海洋生物；将玄仔映射到深海海盆，是因为玄武岩构成洋壳的重要部分，也常见于大洋中脊。',
+      formation:'玄武质岩浆常见于大洋中脊、岛弧及大陆裂谷，喷出温度约 1200℃。年代依产地而异：海南琼北玄武岩形成于上新世至更新世；月球玄武岩样品约为 33–37 亿年前。',
+      features:'主要矿物为基性斜长石和辉石，常含橄榄石；常呈黑色、灰黑色或暗绿色，富铁、镁、钙，SiO₂ 约 45%–52%。可见气孔或杏仁构造，熔岩冷却收缩可形成柱状节理；密度约 2.8–3.3 g/cm³，致密玄武岩抗压强度可达 300 MPa。',
+      personality:'外冷内热、可靠担当；柱状节理的规整呼应秩序感，而作为洋壳基石则象征低调、坚实的守护。',
+      facts:[['类别','基性喷出岩'],['喷出温度','约 1200℃'],['SiO₂','约 45%–52%'],['矿物','基性斜长石、辉石，常含橄榄石'],['密度','约 2.8–3.3 g/cm³'],['抗压','致密者可达 300 MPa'],['构造','气孔 / 杏仁构造、柱状节理'],['年代示例','琼北上新世—更新世；月岩 33–37 亿年前']],
+      traits:['外冷内热的反差感','硬核靠谱的担当','规整有序','低调的大地基石']
+    }]}
+];
+function renderOceanPages(){
+  const views=[];
+  oceanCatalog.forEach(zone=>{
+    const roleCards=zone.characters.map(role=>
+      `<button type="button" class="rock-list-card" onclick="go('ocean-detail-${escapeRockText(role.id)}')">
+        <h3>${escapeRockText(role.name)} · ${escapeRockText(role.identity)}</h3>
+        <p>${escapeRockText(role.brief)}</p></button>`
+    ).join('');
+    views.push(`<section class="view rock-detail rock-list-page ocean-list-page" id="v-ocean-list-${escapeRockText(zone.id)}"><div class="wrap">
+      <button class="back-link" onclick="go('ocean')">← 返回海洋区域分类</button>
+      <div class="sec-head"><div class="sec-kicker">${escapeRockText(zone.english)} · 角色列表</div><h2 class="sec-title">${escapeRockText(zone.name)}</h2><p class="sec-desc">${escapeRockText(zone.description)}</p></div>
+      <div class="rock-list">${roleCards}</div></div></section>`);
+    zone.characters.forEach(role=>{
+      const facts=role.facts.map(([label,value])=>
+        `<span class="fact"><b>${escapeRockText(label)}</b> ${escapeRockText(value)}</span>`
+      ).join('');
+      const traits=role.traits.map(trait=>`<span class="trait">${escapeRockText(trait)}</span>`).join('');
+      const media=role.video
+        ?`<div class="video-box"><div class="video-label">▶ ${escapeRockText(role.videoLabel)}</div>
+            <video controls preload="metadata" poster="${escapeRockText(role.image)}" playsinline>
+              <source src="${escapeRockText(role.video)}" type="video/mp4">您的浏览器不支持 HTML5 视频播放。
+            </video></div><div class="mini-note">${escapeRockText(role.videoNote)}</div>`
+        :'<div class="video-slot"><div class="vi">🎬</div><b>目前暂无角色自我介绍视频</b><span>可在后续提供澜澜的短片后补充</span></div>';
+      views.push(`<section class="view rock-detail rock-item-page ocean-detail-page" id="v-ocean-detail-${escapeRockText(role.id)}"><div class="wrap">
+        <div class="ocean-detail-nav">
+          <button class="back-link" onclick="go('ocean-list-${escapeRockText(zone.id)}')">← 返回${escapeRockText(zone.name)}角色列表</button>
+          <button class="back-link" onclick="go('ocean')">返回海洋区域分类</button>
+          <button class="back-link" onclick="go('map')">返回探索地图</button>
+        </div>
+        <div class="sec-head"><div class="sec-kicker">${escapeRockText(zone.name)} · ${escapeRockText(zone.english)}</div><h2 class="sec-title">${escapeRockText(role.name)}</h2><div class="latin">${escapeRockText(role.english)}</div><span class="identity-note">${escapeRockText(role.identity)}</span></div>
+        <div class="ocean-detail-grid">
+          <div class="rock-detail-content">
+            <div class="rock-intro"><b>基本概述：</b>${escapeRockText(role.overview)}</div>
+            <section class="rock-group"><h3>形成与来历</h3><p>${escapeRockText(role.formation)}</p></section>
+            <section class="rock-group"><h3>主要特征</h3><p>${escapeRockText(role.features)}</p></section>
+            <section class="rock-group"><h3>角色性格</h3><p>${escapeRockText(role.personality)}</p></section>
+            <div class="facts">${facts}</div>
+            <div class="quote">${escapeRockText(role.quote)}</div>
+            <div class="traits">${traits}</div>
+          </div>
+          <aside class="ocean-detail-media">
+            <div class="char-card"><div class="portrait"><img src="${escapeRockText(role.image)}" alt="${escapeRockText(role.name)} · ${escapeRockText(role.identity)}"></div>
+              <div><h4>${escapeRockText(role.name)}</h4><div class="sub">${escapeRockText(role.subtitle)}</div><div class="say">「${escapeRockText(role.quote)}」</div></div>
+            </div>
+            ${media}
+            ${role.imageNote?`<div class="mini-note">${escapeRockText(role.imageNote)}</div>`:''}
+            ${role.relatedView?`<button type="button" class="rock-card" onclick="go('${escapeRockText(role.relatedView)}')">${escapeRockText(role.relatedLabel)}</button>`:''}
+          </aside>
+        </div></div></section>`);
+    });
+  });
+  document.body.insertAdjacentHTML('beforeend',views.join(''));
+}
+renderOceanPages();
 function renderRockPages(){
   const views=[];
   const categoryTarget=category=>category.categories?.length
@@ -788,16 +796,24 @@ function renderRockPages(){
       const facts=rock.facts.map(([label,value])=>
         `<span class="fact"><b>${escapeRockText(label)}</b> ${escapeRockText(value)}</span>`
       ).join('');
+      const characterCard=rock.character
+        ?`<div class="char-card"><div class="portrait"><img src="${escapeRockText(rock.character.image)}" alt="${escapeRockText(rock.character.name)} · ${escapeRockText(rock.character.identity)}"></div>
+            <div><h4>${escapeRockText(rock.character.name)}</h4><div class="sub">${escapeRockText(rock.character.subtitle)}</div><div class="say">「${escapeRockText(rock.character.quote)}」</div></div></div>`
+        :'';
+      const characterTraits=rock.character
+        ?`<section class="rock-group"><h3>角色性格</h3><p>${escapeRockText(rock.character.personality)}</p><div class="traits">${rock.character.traits.map(trait=>`<span class="trait">${escapeRockText(trait)}</span>`).join('')}</div></section>`
+        :'';
       views.push(`<section class="view rock-detail rock-item-page" id="v-rock-item-${escapeRockText(rock.id)}"><div class="wrap">
         <button class="back-link" onclick="go('rock-list-${escapeRockText(category.id)}')">← 返回${escapeRockText(category.title)}列表</button>
         <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.name)} · ${escapeRockText(category.title)}</div><h2 class="sec-title">${escapeRockText(rock.name)}</h2><div class="latin">${escapeRockText(rock.english)}</div></div>
+        ${characterCard}
         <div class="rock-intro"><b>基本概述：</b>${escapeRockText(rock.overview)}</div>
         <div class="rock-detail-grid">
           <section class="rock-group"><h3>形成与成因</h3><p>${escapeRockText(rock.formation)}</p></section>
           <section class="rock-group"><h3>主要特征</h3><p>${escapeRockText(rock.features)}</p></section>
         </div>
         <div class="facts">${facts}</div>
-        <div class="quote">${escapeRockText(rock.key)}</div></div></section>`);
+        <div class="quote">${escapeRockText(rock.key)}</div>${characterTraits}</div></section>`);
     });
   };
   const renderNestedCategory=(type,category,parentView)=>{
@@ -814,7 +830,40 @@ function renderRockPages(){
     views.push(`<section class="view rock-detail rock-type-page" id="v-rock-${escapeRockText(type.id)}"><div class="wrap">
       <button class="back-link" onclick="go('land')">← 返回陆地之境</button>
       <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.english)}</div><h2 class="sec-title">${escapeRockText(type.name)}</h2></div>
-      <div class="rock-category-grid">${renderCategoryCards(type.categories)}</div></div></section>`);
+      <div class="rock-category-grid">${renderCategoryCards(type.categories)}</div>
+      ${type.id==='igneous'?`<div class="rock-group"><h3>火山岩相关矿物角色</h3><p class="group-note">葡萄石常见于玄武岩气孔中的热液次生矿物，不是火成岩类别。</p>
+        <button type="button" class="rock-list-card" onclick="go('rock-mineral-prehnite')"><h3>葡葡 · 葡萄石</h3><p>走进玄武岩气孔中的绿色次生矿物 →</p></button></div>`:''}</div></section>`);
+    if(type.id==='igneous'){
+      views.push(`<section class="view rock-detail rock-item-page" id="v-rock-mineral-prehnite"><div class="wrap">
+        <div class="ocean-detail-nav">
+          <button class="back-link" onclick="go('rock-igneous')">← 返回岩浆岩分类</button>
+          <button class="back-link" onclick="go('land')">返回陆地之境</button>
+          <button class="back-link" onclick="go('map')">返回探索地图</button>
+        </div>
+        <div class="sec-head"><div class="sec-kicker">VOLCANIC ROCK-RELATED MINERAL</div><h2 class="sec-title">葡葡</h2><div class="latin">Prehnite · 葡萄石 · 含水钙铝硅酸盐矿物</div>
+          <span class="identity-note">次生矿物 · 非火成岩</span></div>
+        <div class="ocean-detail-grid">
+          <div class="rock-detail-content">
+            <div class="rock-intro"><b>基本概述：</b>葡萄石是一种含水钙铝硅酸盐矿物，常呈浅绿或黄绿色。葡葡的故事来自它在玄武岩气孔中由热液沉淀、慢慢生长的地质经历；它不是岩浆岩，也不是玄武岩本身。</div>
+            <section class="rock-group"><h3>形成与命名</h3><p>低温热液沿玄武岩等基性火山岩的气孔和裂隙流动，葡萄石可作为次生矿物充填孔洞或与沸石等矿物共生。英文名 Prehnite 以荷兰军官 Hendrik von Prehn 命名。</p></section>
+            <section class="rock-group"><h3>矿物特征</h3><p>化学式 Ca₂Al(AlSi₃O₁₀)(OH)₂，属含水钙铝硅酸盐；常见浅绿、黄绿至近白色，玻璃光泽至珍珠光泽，硬度约 6–6.5，常呈葡萄状、球状或放射纤维状集合体。</p></section>
+            <section class="rock-group"><h3>角色性格</h3><p>温和耐心、善于在缝隙中发现生机；柔和的绿色与细密集合体，映照出安静、细致而可靠的力量。</p>
+              <div class="traits"><span class="trait">温暖柔和</span><span class="trait">细致耐心</span><span class="trait">在孔隙中悄悄生长</span></div></section>
+            <div class="facts">
+              <span class="fact"><b>矿物类别</b> 含水钙铝硅酸盐</span>
+              <span class="fact"><b>化学式</b> Ca₂Al(AlSi₃O₁₀)(OH)₂</span>
+              <span class="fact"><b>常见产状</b> 玄武岩气孔、裂隙中的热液次生矿物</span>
+              <span class="fact"><b>硬度</b> 约 6–6.5</span>
+              <span class="fact"><b>常见集合体</b> 葡萄状、放射状</span>
+            </div>
+            <div class="quote">「我不是熔岩，却在火山岩的孔洞里长出温柔。」</div>
+          </div>
+          <aside class="ocean-detail-media"><div class="char-card">
+            <div class="portrait"><img src="assets/prehnite.png" alt="葡葡·葡萄石"></div>
+            <div><h4>葡葡</h4><div class="sub">玄武岩气孔中的热液来客</div><div class="say">「我不是熔岩，却在火山岩的孔洞里长出温柔。」</div></div>
+          </div></aside>
+        </div></div></section>`);
+    }
     type.categories.forEach(category=>{
       if(category.categories?.length)renderNestedCategory(type,category,`rock-${type.id}`);
       else renderList(type,category,`rock-${type.id}`);
@@ -828,6 +877,11 @@ function stopVideos(){
   document.querySelectorAll('video').forEach(v=>{v.pause();});
 }
 function go(view, target){
+  const oceanTargets={
+    'zone-shallow':'ocean-detail-trilobite',
+    'zone-open':'ocean-detail-aquamarine',
+    'zone-abyss':'ocean-detail-basalt'
+  };
   const landTargets={
     'zone-igneous':'rock-igneous',
     'zone-sedimentary':'rock-sedimentary',
@@ -837,12 +891,16 @@ function go(view, target){
     view=landTargets[target];
     target=null;
   }
+  if(view==='ocean'&&oceanTargets[target]){
+    view=oceanTargets[target];
+    target=null;
+  }
   const activeView=document.getElementById('v-'+view);
   if(!activeView)return;
   stopVideos();
   document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
   activeView.classList.add('active');
-  const navView=view.startsWith('rock-')?'land':view;
+  const navView=view.startsWith('rock-')?'land':view.startsWith('ocean-')?'ocean':view;
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===navView));
   window.scrollTo({top:0,behavior:'smooth'});
   document.querySelectorAll('.zone').forEach(z=>z.classList.remove('highlight'));
