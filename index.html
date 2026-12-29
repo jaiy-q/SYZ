@@ -241,9 +241,6 @@ body{background:
 .rock-detail .facts{margin:18px 0}
 .rock-detail .quote{margin-top:18px}
 
-footer{text-align:center;color:var(--muted);font-size:11px;letter-spacing:.12em;margin-top:50px;
-  padding-top:24px;border-top:1px solid var(--line);line-height:2}
-footer b{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -561,7 +558,6 @@ footer b{color:var(--gold)}
       </div>
     </div>
 
-    <footer>石语者 · AI 地质拟人互动平台 &nbsp;|&nbsp; <b>奇石物语</b> · 河北地质大学地球科学学院</footer>
   </div>
 </section>
 
@@ -592,7 +588,6 @@ footer b{color:var(--gold)}
         <p>原岩在固态下经变质作用形成 · 按片理等结构特征分类</p>
       </button>
     </div>
-    <footer>石语者 · AI 地质拟人互动平台 &nbsp;|&nbsp; <b>奇石物语</b> · 河北地质大学地球科学学院</footer>
   </div>
 </section>
 
@@ -773,9 +768,6 @@ sedimentaryType.categories=[
 function escapeRockText(value){
   return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
-function rockFooter(){
-  return '<footer>石语者 · AI 地质拟人互动平台 &nbsp;|&nbsp; <b>奇石物语</b> · 河北地质大学地球科学学院</footer>';
-}
 function renderRockPages(){
   const views=[];
   const categoryTarget=category=>category.categories?.length
@@ -791,7 +783,7 @@ function renderRockPages(){
     views.push(`<section class="view rock-detail rock-list-page" id="v-rock-list-${escapeRockText(category.id)}"><div class="wrap">
       <button class="back-link" onclick="go('${parentView}')">← 返回上一级分类</button>
       <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.name)} · 分类列表</div><h2 class="sec-title">${escapeRockText(category.title)}</h2></div>
-      <div class="rock-list">${rockCards}</div>${rockFooter()}</div></section>`);
+      <div class="rock-list">${rockCards}</div></div></section>`);
     category.rocks.forEach(rock=>{
       const facts=rock.facts.map(([label,value])=>
         `<span class="fact"><b>${escapeRockText(label)}</b> ${escapeRockText(value)}</span>`
@@ -805,14 +797,14 @@ function renderRockPages(){
           <section class="rock-group"><h3>主要特征</h3><p>${escapeRockText(rock.features)}</p></section>
         </div>
         <div class="facts">${facts}</div>
-        <div class="quote">${escapeRockText(rock.key)}</div>${rockFooter()}</div></section>`);
+        <div class="quote">${escapeRockText(rock.key)}</div></div></section>`);
     });
   };
   const renderNestedCategory=(type,category,parentView)=>{
     views.push(`<section class="view rock-detail rock-type-page" id="v-rock-category-${escapeRockText(category.id)}"><div class="wrap">
       <button class="back-link" onclick="go('${parentView}')">← 返回上一级分类</button>
       <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.english)}</div><h2 class="sec-title">${escapeRockText(category.title)}</h2></div>
-      <div class="rock-category-grid">${renderCategoryCards(category.categories)}</div>${rockFooter()}</div></section>`);
+      <div class="rock-category-grid">${renderCategoryCards(category.categories)}</div></div></section>`);
     category.categories.forEach(child=>{
       if(child.categories?.length)renderNestedCategory(type,child,`rock-category-${category.id}`);
       else renderList(type,child,`rock-category-${category.id}`);
@@ -822,7 +814,7 @@ function renderRockPages(){
     views.push(`<section class="view rock-detail rock-type-page" id="v-rock-${escapeRockText(type.id)}"><div class="wrap">
       <button class="back-link" onclick="go('land')">← 返回陆地之境</button>
       <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.english)}</div><h2 class="sec-title">${escapeRockText(type.name)}</h2></div>
-      <div class="rock-category-grid">${renderCategoryCards(type.categories)}</div>${rockFooter()}</div></section>`);
+      <div class="rock-category-grid">${renderCategoryCards(type.categories)}</div></div></section>`);
     type.categories.forEach(category=>{
       if(category.categories?.length)renderNestedCategory(type,category,`rock-${type.id}`);
       else renderList(type,category,`rock-${type.id}`);
