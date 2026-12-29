@@ -681,7 +681,6 @@ const oceanCatalog=[
       id:'trilobite',name:'三三',english:'Trilobita',identity:'三叶虫纲 · 节肢动物门 · 古生代海洋生物',
       subtitle:'浅海小精灵 · 寒武纪的见证者',quote:'岁月失语，可我记得每一片古海的颜色。',
       image:'assets/trilobite.png',video:'assets/intro-trilobite.mp4',videoLabel:'角色自我介绍 · 三叶虫',
-      videoNote:'自我介绍-三叶虫.mp4 · 可直接在播放器观看',
       brief:'浅海底栖的古老节肢动物，化石记录了古生代海洋的生命。',
       overview:'三叶虫是早古生代海洋生物，寒武纪早期出现（约 5.2 亿年前），繁盛于寒武纪—奥陶纪，志留纪后衰退，于二叠纪末（约 2.52 亿年前）全部灭绝，横跨古生代约 2.7 亿年。多数在浅海底栖爬行或半游泳，一生多次蜕壳生长。',
       formation:'三叶虫属于已灭绝的海生节肢动物，不是矿物或岩石。背壳高度矿化，化石常保存其外骨骼；其化石丰富且演化快、分布广，是划分对比寒武纪地层的重要标准化石。',
@@ -710,8 +709,6 @@ const oceanCatalog=[
       id:'basalt',name:'玄仔',english:'Basalt',identity:'玄武岩 · 基性喷出岩 · 非海洋生物',
       subtitle:'熔心少年 · 大地基石',quote:'别看我冷，我心里还留着一千二百度。',
       image:'assets/basalt.png',video:'assets/intro-basalt.mp4',videoLabel:'角色自我介绍 · 玄武岩',
-      videoNote:'保留仓库现有视频资源；本轮新附件未能取得，尚未替换。',
-      imageNote:'使用仓库现有玄武岩肖像；本轮新 PNG 附件未能取得，尚未替换。',
       relatedView:'rock-igneous',relatedLabel:'前往陆地之境的岩浆岩 →',
       brief:'基性火山岩，是洋壳的重要组成；角色与深海相连，不代表它是生物。',
       overview:'玄武岩是基性喷出岩，由地幔部分熔融形成的玄武质岩浆喷出地表或海底后冷凝而成。它不是海洋生物；将玄仔映射到深海海盆，是因为玄武岩构成洋壳的重要部分，也常见于大洋中脊。',
@@ -743,7 +740,7 @@ function renderOceanPages(){
         ?`<div class="video-box"><div class="video-label">▶ ${escapeRockText(role.videoLabel)}</div>
             <video controls preload="metadata" poster="${escapeRockText(role.image)}" playsinline>
               <source src="${escapeRockText(role.video)}" type="video/mp4">您的浏览器不支持 HTML5 视频播放。
-            </video></div><div class="mini-note">${escapeRockText(role.videoNote)}</div>`
+            </video></div>`
         :'<div class="video-slot"><div class="vi">🎬</div><b>目前暂无角色自我介绍视频</b><span>可在后续提供澜澜的短片后补充</span></div>';
       views.push(`<section class="view rock-detail rock-item-page ocean-detail-page" id="v-ocean-detail-${escapeRockText(role.id)}"><div class="wrap">
         <div class="ocean-detail-nav">
@@ -767,7 +764,6 @@ function renderOceanPages(){
               <div><h4>${escapeRockText(role.name)}</h4><div class="sub">${escapeRockText(role.subtitle)}</div><div class="say">「${escapeRockText(role.quote)}」</div></div>
             </div>
             ${media}
-            ${role.imageNote?`<div class="mini-note">${escapeRockText(role.imageNote)}</div>`:''}
             ${role.relatedView?`<button type="button" class="rock-card" onclick="go('${escapeRockText(role.relatedView)}')">${escapeRockText(role.relatedLabel)}</button>`:''}
           </aside>
         </div></div></section>`);
