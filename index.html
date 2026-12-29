@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>石语者 · AI地质拟人互动平台</title>
+<style>
+:root{
+  --bg:#060e16;
+  --bg2:#0b1824;
+  --panel:rgba(15,29,42,.78);
+  --panel-solid:#0f1d2a;
+  --line:rgba(214,178,110,.22);
+  --gold:#e0be7c;
+  --gold-bright:#f6dc9e;
+  --ink:#eaf1f5;
+  --muted:#9fb2bf;
+  --ocean:#4fc3e8;
+  --ocean-deep:#1d6fa8;
+  --land:#e08b4c;
+  --magma:#ff8a3d;
+  --jade:#9ed3a6;
+  --paper:#f3ede1;
+  --paper-ink:#2d2a26;
+  --shadow:0 24px 60px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:
+  radial-gradient(1200px 700px at 50% -10%,rgba(37,92,128,.28),transparent 60%),
+  radial-gradient(900px 600px at 90% 100%,rgba(180,96,40,.12),transparent 60%),
+  radial-gradient(700px 500px at 5% 80%,rgba(40,130,160,.12),transparent 60%),
+  var(--bg);}
+#dust{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.7}
+
+/* ===== Top bar ===== */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;
+  justify-content:space-between;padding:14px clamp(16px,4vw,48px);
+  background:linear-gradient(180deg,rgba(6,14,22,.94),rgba(6,14,22,.55) 70%,transparent);
+  backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.14em;
+  color:var(--gold-bright);cursor:pointer}
+.brand .mark{width:30px;height:30px;border-radius:8px;border:1px solid var(--gold);
+  display:grid;place-items:center;font-size:15px;background:rgba(224,190,124,.1)}
+.brand small{display:block;font-size:9px;letter-spacing:.22em;color:var(--muted);font-weight:400;margin-top:2px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.nav button{background:transparent;border:1px solid transparent;color:var(--muted);
+  padding:7px 14px;border-radius:999px;font-size:13px;cursor:pointer;transition:.25s;letter-spacing:.06em}
+.nav button:hover{color:var(--ink);border-color:var(--line)}
+.nav button.active{color:var(--gold-bright);background:rgba(224,190,124,.12);border-color:var(--gold)}
+
+/* ===== Views ===== */
+.view{position:relative;z-index:1;display:none;min-height:100vh;padding:92px clamp(16px,5vw,64px) 64px;
+  animation:fadeUp .6s ease both}
+.view.active{display:block}
+.view.cover.active{display:flex}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.wrap{max-width:1180px;margin:0 auto}
+
+/* ===== Cover ===== */
+.cover{flex-direction:column;align-items:center;text-align:center;justify-content:center;
+  min-height:100vh;padding-top:110px}
+.cover-meta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}
+.pill{border:1px solid var(--line);color:var(--gold);border-radius:999px;padding:6px 15px;
+  font-size:12px;letter-spacing:.1em;background:rgba(224,190,124,.06)}
+.eyebrow{font-size:12px;letter-spacing:.42em;color:var(--ocean);margin-bottom:14px;text-transform:uppercase}
+.title{font-size:clamp(64px,12vw,132px);font-weight:900;letter-spacing:.12em;line-height:1;
+  background:linear-gradient(180deg,#fff6df 0%,#e7c98a 45%,#b98d4e 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 26px rgba(224,190,124,.25));position:relative}
+.title::after{content:"";display:block;width:min(360px,60vw);height:1px;margin:20px auto 0;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.subtitle{font-size:clamp(18px,2.6vw,28px);letter-spacing:.28em;color:var(--ink);margin-top:22px;font-weight:500}
+.slogan{font-size:clamp(15px,2vw,19px);color:var(--gold-bright);letter-spacing:.24em;margin-top:16px;
+  font-family:"Songti SC","SimSun",serif}
+.intro-line{max-width:640px;color:var(--muted);line-height:2;font-size:14px;margin-top:16px;letter-spacing:.05em}
+
+.cast{display:flex;gap:clamp(10px,2vw,26px);justify-content:center;align-items:flex-end;
+  flex-wrap:wrap;margin:38px 0 28px;perspective:1000px}
+.cast-item{width:clamp(96px,12vw,148px);text-align:center;cursor:pointer;transition:transform .35s,filter .35s}
+.cast-item:hover{transform:translateY(-12px) scale(1.05)}
+.cast-item:nth-child(1){transform:translateY(10px)}.cast-item:nth-child(1):hover{transform:translateY(-6px) scale(1.05)}
+.cast-item:nth-child(3){transform:translateY(-10px)}.cast-item:nth-child(3):hover{transform:translateY(-22px) scale(1.05)}
+.cast-item:nth-child(5){transform:translateY(10px)}.cast-item:nth-child(5):hover{transform:translateY(-6px) scale(1.05)}
+.portrait{width:100%;aspect-ratio:1/1.15;border-radius:50% 50% 46% 46% / 48% 48% 40% 40%;
+  overflow:hidden;border:2px solid rgba(224,190,124,.55);position:relative;
+  background:#f3ede1;box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 5px rgba(224,190,124,.08);
+  -webkit-mask-image:radial-gradient(ellipse 76% 80% at 50% 46%,#000 66%,transparent 100%);
+  mask-image:radial-gradient(ellipse 76% 80% at 50% 46%,#000 66%,transparent 100%)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 38%;display:block}
+.cast-name{margin-top:8px;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:.1em}
+.cast-role{font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:.06em}
+
+.cta{display:inline-flex;align-items:center;gap:12px;padding:14px 34px;border-radius:999px;
+  border:1px solid var(--gold);background:linear-gradient(135deg,rgba(224,190,124,.24),rgba(224,190,124,.08));
+  color:var(--gold-bright);font-size:15px;letter-spacing:.16em;cursor:pointer;transition:.3s;font-weight:600}
+.cta:hover{background:linear-gradient(135deg,rgba(224,190,124,.4),rgba(224,190,124,.16));
+  transform:translateY(-3px);box-shadow:0 10px 30px rgba(224,190,124,.22)}
+.cover-foot{margin-top:30px;color:var(--muted);font-size:12px;letter-spacing:.12em;line-height:1.9}
+.cover-foot b{color:var(--gold);font-weight:600}
+
+/* ===== Section headers ===== */
+.sec-head{text-align:center;margin-bottom:26px}
+.sec-kicker{font-size:11px;letter-spacing:.4em;color:var(--ocean);text-transform:uppercase;margin-bottom:10px}
+.sec-title{font-size:clamp(28px,4.5vw,46px);font-weight:800;letter-spacing:.14em;color:var(--gold-bright)}
+.sec-desc{color:var(--muted);font-size:14px;margin-top:12px;letter-spacing:.08em;line-height:1.8}
+.back-link{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);
+  border:1px solid var(--line);color:var(--muted);padding:7px 16px;border-radius:999px;
+  font-size:12px;letter-spacing:.08em;cursor:pointer;margin-bottom:18px;transition:.25s}
+.back-link:hover{color:var(--gold-bright);border-color:var(--gold)}
+
+/* ===== Map ===== */
+.map-stage{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  box-shadow:var(--shadow);background:#081622}
+.map-svg{width:100%;height:auto;display:block}
+.map-region{cursor:pointer;transition:opacity .3s}
+.map-region:hover .region-glow{opacity:1}
+.map-region:hover .region-label{filter:brightness(1.25)}
+.region-glow{opacity:0;transition:opacity .35s}
+.map-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);
+  background:rgba(6,14,22,.8);border:1px solid var(--line);padding:8px 20px;border-radius:999px;
+  font-size:12px;color:var(--gold-bright);letter-spacing:.14em;pointer-events:none;white-space:nowrap}
+.map-buttons{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.big-entry{display:flex;align-items:center;gap:16px;padding:16px 28px;border-radius:16px;
+  border:1px solid;cursor:pointer;transition:.3s;min-width:230px;text-align:left}
+.big-entry:hover{transform:translateY(-4px)}
+.big-entry.ocean{border-color:rgba(79,195,232,.5);background:linear-gradient(135deg,rgba(29,111,168,.35),rgba(12,54,86,.25))}
+.big-entry.ocean:hover{box-shadow:0 12px 34px rgba(79,195,232,.22)}
+.big-entry.land{border-color:rgba(224,139,76,.5);background:linear-gradient(135deg,rgba(180,96,40,.32),rgba(92,48,22,.22))}
+.big-entry.land:hover{box-shadow:0 12px 34px rgba(224,139,76,.22)}
+.big-entry .ico{font-size:30px}
+.big-entry b{display:block;font-size:17px;letter-spacing:.12em}
+.big-entry span{display:block;font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.06em}
+
+/* ===== Category zones ===== */
+.zone-nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.zone-chip{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);
+  padding:9px 18px;border-radius:999px;cursor:pointer;font-size:13px;letter-spacing:.08em;transition:.25s}
+.zone-chip:hover{color:var(--ink);border-color:var(--gold)}
+.zone-chip.active{color:#081622;background:var(--gold);border-color:var(--gold);font-weight:700}
+
+.zone{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(320px,1.1fr);gap:28px;
+  align-items:start;margin-bottom:30px;padding:26px;border-radius:20px;
+  border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);
+  scroll-margin-top:96px;transition:box-shadow .4s,border-color .4s}
+.zone.highlight{border-color:var(--gold);box-shadow:0 0 0 2px rgba(224,190,124,.35),var(--shadow)}
+.zone.ocean-zone{background:linear-gradient(135deg,rgba(18,62,96,.55),rgba(10,28,44,.82))}
+.zone.land-zone{background:linear-gradient(135deg,rgba(78,44,24,.45),rgba(16,26,34,.85))}
+.zone.rev{grid-template-columns:minmax(320px,1.1fr) minmax(280px,.9fr)}
+.zone.rev .zone-visual{order:2}
+@media(max-width:820px){.zone,.zone.rev{grid-template-columns:1fr}.zone.rev .zone-visual{order:0}}
+
+.zone-tag{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.18em;
+  padding:5px 12px;border-radius:999px;border:1px solid; margin-bottom:14px}
+.ocean-zone .zone-tag{color:var(--ocean);border-color:rgba(79,195,232,.5);background:rgba(79,195,232,.1)}
+.land-zone .zone-tag{color:var(--land);border-color:rgba(224,139,76,.5);background:rgba(224,139,76,.1)}
+.zone h3{font-size:clamp(20px,2.6vw,28px);letter-spacing:.1em;margin-bottom:6px;color:var(--ink)}
+.zone .latin{font-size:12px;color:var(--muted);letter-spacing:.12em;margin-bottom:14px;font-style:italic}
+.zone p{color:#c7d5de;font-size:13.5px;line-height:1.95;letter-spacing:.03em}
+.quote{font-family:"Songti SC","SimSun",serif;color:var(--gold-bright);font-size:14px;
+  letter-spacing:.1em;margin:14px 0;padding:10px 0 10px 14px;border-left:2px solid var(--gold);line-height:1.7}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.fact{font-size:11.5px;color:var(--ink);background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);padding:5px 11px;border-radius:8px;letter-spacing:.04em}
+.fact b{color:var(--gold);font-weight:600}
+.traits{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.trait{font-size:11px;color:var(--gold-bright);border:1px solid rgba(224,190,124,.3);
+  background:rgba(224,190,124,.07);padding:4px 10px;border-radius:999px}
+
+.zone-visual{display:flex;flex-direction:column;gap:14px}
+.char-card{display:flex;gap:16px;align-items:center;background:var(--paper);border-radius:16px;
+  padding:14px;color:var(--paper-ink);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.char-card .portrait{width:104px;border-color:#c9b48a;box-shadow:none;flex-shrink:0;
+  -webkit-mask-image:none;mask-image:none;border-radius:14px;aspect-ratio:1/1}
+.char-card .portrait img{object-position:center 36%}
+.char-card h4{font-size:19px;letter-spacing:.1em;color:#2b2620}
+.char-card .sub{font-size:11px;color:#7a6c58;margin:4px 0 8px;letter-spacing:.06em}
+.char-card .say{font-size:12px;color:#5c5040;font-family:"Songti SC","SimSun",serif;line-height:1.6}
+
+/* Video */
+.video-box{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  background:#000;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.video-box video{width:100%;display:block;aspect-ratio:16/9;background:#000}
+.video-label{position:absolute;top:12px;left:12px;z-index:2;background:rgba(6,14,22,.78);
+  border:1px solid var(--gold);color:var(--gold-bright);font-size:11px;letter-spacing:.14em;
+  padding:5px 12px;border-radius:999px;pointer-events:none}
+.video-slot{aspect-ratio:16/9;border-radius:14px;border:1px dashed rgba(224,190,124,.4);
+  background:repeating-linear-gradient(45deg,rgba(224,190,124,.04) 0 12px,transparent 12px 24px),#0c1a26;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted)}
+.video-slot .vi{font-size:34px;opacity:.7}
+.video-slot b{font-size:13px;letter-spacing:.1em;color:var(--gold);font-weight:500}
+.video-slot span{font-size:11px;letter-spacing:.06em}
+.mini-note{font-size:11px;color:var(--muted);letter-spacing:.05em;line-height:1.7;text-align:center}
+
+.rock-types{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:30px}
+@media(max-width:720px){.rock-types{grid-template-columns:1fr}}
+.rock-card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--panel);cursor:pointer;transition:.3s}
+.rock-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.rock-card .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px}
+.rock-card h4{font-size:15px;letter-spacing:.1em;display:flex;align-items:center}
+.rock-card p{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.7}
+.rock-card .en{font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+
+footer{text-align:center;color:var(--muted);font-size:11px;letter-spacing:.12em;margin-top:50px;
+  padding-top:24px;border-top:1px solid var(--line);line-height:2}
+footer b{color:var(--gold)}
+</style>
+</head>
+<body>
+<canvas id="dust"></canvas>
+
+<header class="topbar">
+  <div class="brand" onclick="go('cover')">
+    <span class="mark">石</span>
+    <span>石语者<small>STONE SPEAKERS · 奇石物语</small></span>
+  </div>
+  <nav class="nav" id="nav">
+    <button data-v="cover" class="active">封面</button>
+    <button data-v="map">探索地图</button>
+    <button data-v="ocean">海洋之境</button>
+    <button data-v="land">陆地之境</button>
+  </nav>
+</header>
+
+<!-- ============ VIEW 1 : COVER ============ -->
+<section class="view cover active" id="v-cover">
+  <div class="wrap">
+    <div class="cover-meta">
+      <span class="pill">河北地质大学 · 地球科学学院</span>
+      <span class="pill">首届「超级个体」OPC 创业挑战赛</span>
+      <span class="pill">AI + 数字文创与消费创新类</span>
+    </div>
+    <div class="eyebrow">AI · GEOLOGICAL ANTHROPOMORPHIC IP UNIVERSE</div>
+    <h1 class="title">石语者</h1>
+    <div class="subtitle">AI 地质拟人互动平台</div>
+    <div class="slogan">「 岁月失语，唯石能言。 」</div>
+    <p class="intro-line">以地质岩石、矿物与化石为原型，借 AIGC 赋予它们生命与故事。<br>让沉默亿万年的石头，开口讲述地球的秘密。</p>
+
+    <div class="cast">
+      <div class="cast-item" onclick="go('ocean','zone-shallow')">
+        <div class="portrait"><img src="trilobite.png" alt="三三·三叶虫"></div>
+        <div class="cast-name">三三</div><div class="cast-role">三叶虫 · 古生代海洋</div>
+      </div>
+      <div class="cast-item" onclick="go('land','zone-igneous')">
+        <div class="portrait"><img src="basalt.png" alt="玄仔·玄武岩"></div>
+        <div class="cast-name">玄仔</div><div class="cast-role">玄武岩 · 火成岩</div>
+      </div>
+      <div class="cast-item" onclick="go('land','zone-metamorphic')">
+        <div class="portrait"><img src="serpentine-marble.png" alt="纹纹·蛇纹石化大理岩"></div>
+        <div class="cast-name">纹纹</div><div class="cast-role">蛇纹石化大理岩 · 变质岩</div>
+      </div>
+      <div class="cast-item" onclick="go('land','zone-igneous')">
+        <div class="portrait"><img src="prehnite.png" alt="葡葡·葡萄石"></div>
+        <div class="cast-name">葡葡</div><div class="cast-role">葡萄石 · 次生矿物</div>
+      </div>
+      <div class="cast-item" onclick="go('ocean','zone-open')">
+        <div class="portrait"><img src="aquamarine.png" alt="澜澜·海蓝宝石"></div>
+        <div class="cast-name">澜澜</div><div class="cast-role">海蓝宝石 · 宝石晶体</div>
+      </div>
+    </div>
+
+    <button class="cta" onclick="go('map')">开启石语世界 · 探索地图 <span>→</span></button>
+    <div class="cover-foot">
+      团队 <b>奇石物语</b> &nbsp;·&nbsp; 项目负责人 <b>刘梦源</b> &nbsp;·&nbsp; 校内指导教师 <b>李振</b><br>
+      申报日期 2026 年 11 月 27 日 &nbsp;·&nbsp; 河北地质大学首届「超级个体」OPC 创业挑战赛
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIEW 2 : MAP ============ -->
+<section class="view" id="v-map">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">THE WORLD OF STONE SPEAKERS</div>
+      <h2 class="sec-title">石语世界 · 探索地图</h2>
+      <p class="sec-desc">一方古海，一片大陆。点击「海洋」或「陆地」，开启不同的地质旅程</p>
+    </div>
+
+    <div class="map-stage">
+      <svg class="map-svg" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0c3c66"/><stop offset="0.55" stop-color="#125784"/><stop offset="1" stop-color="#082b4d"/>
+          </linearGradient>
+          <linearGradient id="landg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5a3a24"/><stop offset="0.5" stop-color="#7a5232"/><stop offset="1" stop-color="#3d2a1c"/>
+          </linearGradient>
+          <radialGradient id="seaGlow"><stop offset="0" stop-color="#7fe3ff" stop-opacity=".45"/><stop offset="1" stop-color="#7fe3ff" stop-opacity="0"/></radialGradient>
+          <radialGradient id="landGlow"><stop offset="0" stop-color="#ffb26b" stop-opacity=".45"/><stop offset="1" stop-color="#ffb26b" stop-opacity="0"/></radialGradient>
+          <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+        </defs>
+
+        <!-- OCEAN REGION (left & bottom) -->
+        <g class="map-region" onclick="go('ocean')">
+          <path d="M0 0 H1000 V560 H0 Z" fill="url(#sea)"/>
+          <!-- wave texture -->
+          <g stroke="#7fd9f5" stroke-opacity=".13" stroke-width="2" fill="none">
+            <path d="M0 90 q30 -14 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+            <path d="M0 150 q30 -14 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+            <path d="M0 430 q30 -14 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+            <path d="M0 490 q30 -14 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+          </g>
+          <!-- bubbles -->
+          <g fill="none" stroke="#a9e9ff" stroke-opacity=".45" stroke-width="2">
+            <circle cx="120" cy="380" r="14"/><circle cx="150" cy="340" r="7"/>
+            <circle cx="250" cy="470" r="10"/><circle cx="90" cy="250" r="9"/>
+            <circle cx="330" cy="420" r="6"/><circle cx="200" cy="180" r="5"/>
+          </g>
+          <ellipse class="region-glow" cx="240" cy="300" rx="240" ry="180" fill="url(#seaGlow)"/>
+          <!-- trilobite silhouette hint -->
+          <g opacity=".18" fill="#bfefff" transform="translate(150,235) scale(0.8)">
+            <ellipse cx="0" cy="0" rx="46" ry="62"/>
+            <path d="M-44 -10 h88 M-40 12 h80 M-32 34 h64" stroke="#0c3c66" stroke-width="4"/>
+            <path d="M0 -60 v120" stroke="#0c3c66" stroke-width="4"/>
+          </g>
+          <!-- crystal hint -->
+          <g opacity=".22" stroke="#bfefff" stroke-width="2" fill="none" transform="translate(330,320)">
+            <path d="M0 30 L-16 -10 L0 -38 L16 -10 Z M0 -38 v68 M-16 -10 h32"/>
+          </g>
+          <g class="region-label">
+            <text x="215" y="270" text-anchor="middle" fill="#eafaff" font-size="34" font-weight="800" letter-spacing="8">海 洋</text>
+            <text x="215" y="302" text-anchor="middle" fill="#9ee3ff" font-size="14" letter-spacing="4">古生代海洋 · 澄海之境</text>
+            <text x="215" y="330" text-anchor="middle" fill="#bfefff" font-size="12" letter-spacing="2">按海洋生活区域分类 · 观看角色短片</text>
+            <rect x="145" y="352" width="140" height="34" rx="17" fill="rgba(127,227,255,.16)" stroke="#7fe3ff"/>
+            <text x="215" y="374" text-anchor="middle" fill="#eafaff" font-size="13" letter-spacing="3">点击进入 →</text>
+          </g>
+        </g>
+
+        <!-- LAND REGION (upper-right continent) -->
+        <g class="map-region" onclick="go('land')">
+          <path d="M440 -10 Q470 90 520 140 Q570 200 640 215 Q720 260 800 275 Q880 320 950 315 L1010 305 L1010 -10 Z" fill="url(#landg)" stroke="#c79a62" stroke-width="3" stroke-opacity=".6"/>
+          <path d="M440 -10 Q470 90 520 140 Q570 200 640 215 Q720 260 800 275 Q880 320 950 315 L1010 305" fill="none" stroke="#ffe0ab" stroke-width="5" stroke-opacity=".5" filter="url(#soft)"/>
+          <!-- mountains -->
+          <g stroke="#e7c18a" stroke-opacity=".55" stroke-width="2" fill="none">
+            <path d="M585 95 l30 -40 l30 40 M615 55 l-8 12 M615 55 l8 12"/>
+            <path d="M700 120 l26 -34 l26 34 M726 86 l-7 10 M726 86 l7 10"/>
+          </g>
+          <!-- hexagonal basalt columns -->
+          <g stroke="#ffb26b" stroke-opacity=".35" stroke-width="1.6" fill="rgba(255,178,107,.06)">
+            <polygon points="905,70 917,63 929,70 929,84 917,91 905,84"/>
+            <polygon points="929,70 941,63 953,70 953,84 941,91 929,84"/>
+            <polygon points="917,91 929,84 941,91 941,105 929,112 917,105"/>
+          </g>
+          <!-- strata layers -->
+          <g stroke="#e7c18a" stroke-opacity=".3" stroke-width="2" fill="none">
+            <path d="M500 55 q60 12 120 0 t120 0"/><path d="M500 68 q60 12 120 0 t120 0"/>
+          </g>
+          <ellipse class="region-glow" cx="790" cy="130" rx="280" ry="150" fill="url(#landGlow)"/>
+          <g class="region-label">
+            <text x="790" y="95" text-anchor="middle" fill="#fff3df" font-size="30" font-weight="800" letter-spacing="8">陆 地</text>
+            <text x="790" y="123" text-anchor="middle" fill="#ffd9ad" font-size="13" letter-spacing="3">三大类岩石 · 火成 / 沉积 / 变质</text>
+            <rect x="720" y="138" width="140" height="28" rx="14" fill="rgba(255,178,107,.18)" stroke="#ffb26b"/>
+            <text x="790" y="157" text-anchor="middle" fill="#fff3df" font-size="12" letter-spacing="3">点击进入 →</text>
+          </g>
+        </g>
+
+        <!-- character pins -->
+        <g font-family="sans-serif" font-size="11" text-anchor="middle">
+          <g onclick="go('ocean','zone-shallow')" style="cursor:pointer">
+            <circle cx="410" cy="210" r="26" fill="#0d3a5c" stroke="#8fe0ff" stroke-width="2"/>
+            <text x="410" y="206" fill="#eafaff" font-size="15" font-weight="700">三三</text>
+            <text x="410" y="222" fill="#9ee3ff" font-size="9">三叶虫</text>
+          </g>
+          <g onclick="go('ocean','zone-open')" style="cursor:pointer">
+            <circle cx="330" cy="470" r="26" fill="#0d3a5c" stroke="#8fe0ff" stroke-width="2"/>
+            <text x="330" y="466" fill="#eafaff" font-size="15" font-weight="700">澜澜</text>
+            <text x="330" y="482" fill="#9ee3ff" font-size="9">海蓝宝石</text>
+          </g>
+          <g onclick="go('land','zone-igneous')" style="cursor:pointer">
+            <circle cx="845" cy="200" r="26" fill="#4a2a18" stroke="#ffb26b" stroke-width="2"/>
+            <text x="845" y="196" fill="#fff3df" font-size="15" font-weight="700">玄仔</text>
+            <text x="845" y="212" fill="#ffd9ad" font-size="9">玄武岩</text>
+          </g>
+          <g onclick="go('land','zone-metamorphic')" style="cursor:pointer">
+            <circle cx="620" cy="240" r="26" fill="#4a2a18" stroke="#ffb26b" stroke-width="2"/>
+            <text x="620" y="236" fill="#fff3df" font-size="15" font-weight="700">纹纹</text>
+            <text x="620" y="252" fill="#ffd9ad" font-size="9">大理岩</text>
+          </g>
+          <g onclick="go('land','zone-igneous')" style="cursor:pointer">
+            <circle cx="900" cy="300" r="26" fill="#4a2a18" stroke="#ffb26b" stroke-width="2"/>
+            <text x="900" y="296" fill="#fff3df" font-size="15" font-weight="700">葡葡</text>
+            <text x="900" y="312" fill="#ffd9ad" font-size="9">葡萄石</text>
+          </g>
+        </g>
+      </svg>
+      <div class="map-hint">点击地图中的「海洋」或「陆地」，也可点击角色徽章直达</div>
+    </div>
+
+    <div class="map-buttons">
+      <div class="big-entry ocean" onclick="go('ocean')">
+        <span class="ico">🌊</span>
+        <div><b>探索海洋之境</b><span>按海洋生活的不同区域分类 · 三叶虫自我介绍视频</span></div>
+      </div>
+      <div class="big-entry land" onclick="go('land')">
+        <span class="ico">⛰️</span>
+        <div><b>探索陆地之境</b><span>按三大类岩石分类 · 玄武岩自我介绍视频</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIEW 3 : OCEAN ============ -->
+<section class="view" id="v-ocean">
+  <div class="wrap">
+    <button class="back-link" onclick="go('map')">← 返回探索地图</button>
+    <div class="sec-head">
+      <div class="sec-kicker">OCEAN REALM · MARINE LIFE ZONES</div>
+      <h2 class="sec-title">海洋之境</h2>
+      <p class="sec-desc">按照海洋生活的不同区域分类，认识栖居其中的石语者，观看它们的自我介绍短片</p>
+    </div>
+
+    <div class="zone-nav">
+      <button class="zone-chip active" onclick="jump('zone-shallow',this)">浅海陆架 · 三叶虫</button>
+      <button class="zone-chip" onclick="jump('zone-open',this)">澄海远洋 · 海蓝宝石</button>
+      <button class="zone-chip" onclick="jump('zone-abyss',this)">深海海盆 · 洋壳玄武岩</button>
+    </div>
+
+    <!-- Shallow sea : Trilobite + video -->
+    <div class="zone ocean-zone rev" id="zone-shallow">
+      <div class="zone-visual">
+        <div class="char-card">
+          <div class="portrait"><img src="trilobite.png" alt="三三"></div>
+          <div>
+            <h4>三三</h4>
+            <div class="sub">深海小精灵 · 寒武纪的见证者</div>
+            <div class="say">「岁月失语，可我记得每一片古海的颜色。」</div>
+          </div>
+        </div>
+        <div class="video-box">
+          <div class="video-label">▶ 角色自我介绍 · 三叶虫</div>
+          <video controls preload="metadata" poster="trilobite.png" playsinline>
+            <source src="intro-trilobite.mp4" type="video/mp4">
+            您的浏览器不支持 HTML5 视频播放。
+          </video>
+        </div>
+        <div class="mini-note">视频：自我介绍-三叶虫.mp4 · 可直接在上方播放器观看</div>
+      </div>
+      <div class="zone-info">
+        <div class="zone-tag">🌊 区域一 · 浅海陆架 / 潮间带</div>
+        <h3>浅海底栖的古老精灵</h3>
+        <div class="latin">Trilobita · 三叶虫纲（节肢动物门）</div>
+        <p>三叶虫是早古生代海洋生物，寒武纪早期出现（约 5.2 亿年前），繁盛于寒武纪—奥陶纪，志留纪后衰退，于二叠纪末（约 2.52 亿年前）全部灭绝，横跨古生代约 2.7 亿年。多为<strong>浅海底栖爬行或半游泳</strong>，一生多次蜕壳生长。</p>
+        <div class="quote">背壳被两条纵沟分为「中轴叶 + 左右肋叶」三部分，故名"三叶虫"；头部具复眼，是生物演化史上最早的眼睛之一。</div>
+        <p>背壳（外骨骼）高度矿化，以碳酸钙（方解石）为主并含磷酸钙，故化石多为背壳。化石演化快、分布广，是划分对比寒武纪地层的重要标准化石，我国更是三叶虫化石重要产地并以此确立多处"金钉子"。</p>
+        <div class="facts">
+          <span class="fact"><b>年代</b> 约 5.2 亿年前起</span>
+          <span class="fact"><b>矿化</b> 碳酸钙（方解石）</span>
+          <span class="fact"><b>代表</b> 蝙蝠虫 / 莱德利基虫 / 王冠虫</span>
+        </div>
+        <div class="traits">
+          <span class="trait">温柔博学的老灵魂</span><span class="trait">有「壳」的坚韧感</span>
+          <span class="trait">蜕壳成长型选手</span><span class="trait">认真纠错的小老师</span><span class="trait">最早的眼睛之一</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Open ocean : Aquamarine -->
+    <div class="zone ocean-zone" id="zone-open">
+      <div class="zone-info">
+        <div class="zone-tag">🌊 区域二 · 澄海远洋 / 开放海域</div>
+        <h3>一身海蓝的澄海守望者</h3>
+        <div class="latin">Aquamarine · 海蓝宝石（绿柱石家族）</div>
+        <p>海蓝宝石是绿柱石（Beryl）的蓝色变种，属环状硅酸盐矿物，化学式 Be₃Al₂Si₆O₁₈，因含微量二价铁离子（Fe²⁺）致海蓝色。英文名源自拉丁语 <em>aqua marina</em>（海水），是三月诞生石，象征沉着与勇敢，古代水手佩戴以祈航海平安，被称为"福神石"。</p>
+        <div class="quote">「风浪再大也别慌，我这一身海蓝，替你守着这片海。」</div>
+        <p>浅蓝至海蓝色，透明至半透明，玻璃光泽，硬度 7.5~8，化学性质稳定。六方晶系，晶体常呈六方柱状、柱面有纵纹；主产于花岗伟晶岩，著名产地有巴西米纳斯吉拉斯、俄罗斯乌拉尔、马达加斯加及中国新疆、云南、内蒙古、四川、海南等。</p>
+        <div class="facts">
+          <span class="fact"><b>致色</b> Fe²⁺</span>
+          <span class="fact"><b>晶系</b> 六方晶系</span>
+          <span class="fact"><b>硬度</b> 7.5~8</span>
+          <span class="fact"><b>寓意</b> 三月诞生石 · 福神石</span>
+        </div>
+        <div class="traits">
+          <span class="trait">沉稳勇敢的护航者</span><span class="trait">澄澈通透的明白人</span><span class="trait">有棱有角的原则派</span>
+        </div>
+      </div>
+      <div class="zone-visual">
+        <div class="char-card">
+          <div class="portrait"><img src="aquamarine.png" alt="澜澜"></div>
+          <div>
+            <h4>澜澜</h4>
+            <div class="sub">澄海守望者 · 三月福神石</div>
+            <div class="say">「风浪再大也别慌，我这一身海蓝，替你守着这片海。」</div>
+          </div>
+        </div>
+        <div class="video-slot">
+          <div class="vi">🎬</div>
+          <b>角色短片 · 视频插入位</b>
+          <span>可在此插入澜澜（海蓝宝石）的自我介绍视频</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deep sea : Basalt ocean crust -->
+    <div class="zone ocean-zone rev" id="zone-abyss">
+      <div class="zone-visual">
+        <div class="char-card">
+          <div class="portrait"><img src="basalt.png" alt="玄仔"></div>
+          <div>
+            <h4>玄仔</h4>
+            <div class="sub">熔心少年 · 大地基石</div>
+            <div class="say">「别看我冷，我心里还留着一千二百度。」</div>
+          </div>
+        </div>
+        <div class="video-box">
+          <div class="video-label">▶ 角色自我介绍 · 玄武岩</div>
+          <video controls preload="metadata" poster="basalt.png" playsinline>
+            <source src="intro-basalt.mp4" type="video/mp4">
+            您的浏览器不支持 HTML5 视频播放。
+          </video>
+        </div>
+        <div class="mini-note">视频：自我介绍-玄武岩.mp4 · 玄仔亦是洋壳的主要缔造者</div>
+      </div>
+      <div class="zone-info">
+        <div class="zone-tag">🌊 区域三 · 深海海盆 / 大洋中脊</div>
+        <h3>托起洋底的熔心少年</h3>
+        <div class="latin">Basalt · 玄武岩（基性喷出岩）</div>
+        <p>玄武岩由地幔部分熔融形成的玄武岩浆喷出地表冷凝而成，多产于<strong>大洋中脊、岛弧及大陆裂谷</strong>，熔岩黏度小、流动性强，喷出温度约 1200℃。它是<strong>地球洋壳与月球月海的主要组成</strong>，也是地球分布最广的火山岩——深海之下的海床，正是由玄仔默默铺就。</p>
+        <div class="quote">「我不耀眼，但世界踩在我身上。」冷却收缩形成规则的五边形或六边形柱状节理，整齐而坚毅。</div>
+        <p>主要矿物为基性斜长石与辉石，常含橄榄石；黑色、灰黑或暗绿色，致密坚硬，抗压强度可达 300 MPa，耐久性强，常见气孔构造与杏仁构造。想深入了解三大类岩石中的岩浆岩？前往陆地之境继续探索。</p>
+        <div class="facts">
+          <span class="fact"><b>喷出温度</b> 约 1200℃</span>
+          <span class="fact"><b>SiO₂</b> 约 45%~52%</span>
+          <span class="fact"><b>抗压</b> 可达 300 MPa</span>
+          <span class="fact"><b>构造</b> 柱状节理 / 气孔</span>
+        </div>
+        <div class="traits">
+          <span class="trait">外冷内热的反差萌</span><span class="trait">硬核靠谱的担当</span>
+          <span class="trait">秩序感「强迫症」</span><span class="trait">低调的大地基石</span>
+        </div>
+        <div style="margin-top:16px"><button class="back-link" style="margin:0" onclick="go('land','zone-igneous')">前往陆地 · 岩浆岩 →</button></div>
+      </div>
+    </div>
+
+    <footer>石语者 · AI 地质拟人互动平台 &nbsp;|&nbsp; <b>奇石物语</b> · 河北地质大学地球科学学院</footer>
+  </div>
+</section>
+
+<!-- ============ VIEW 4 : LAND ============ -->
+<section class="view" id="v-land">
+  <div class="wrap">
+    <button class="back-link" onclick="go('map')">← 返回探索地图</button>
+    <div class="sec-head">
+      <div class="sec-kicker">LAND REALM · THREE MAJOR ROCK TYPES</div>
+      <h2 class="sec-title">陆地之境</h2>
+      <p class="sec-desc">按照三大类岩石分类——岩浆岩、沉积岩、变质岩，认识石语者家族的大地成员</p>
+    </div>
+
+    <div class="rock-types">
+      <div class="rock-card" onclick="jump('zone-igneous')">
+        <h4><span class="dot" style="background:#ff8a3d"></span>岩浆岩（火成岩）</h4>
+        <div class="en">Igneous Rock</div>
+        <p>岩浆冷凝而成 · 代表角色：玄仔（玄武岩），伴生次生矿物葡葡（葡萄石）</p>
+      </div>
+      <div class="rock-card" onclick="jump('zone-sedimentary')">
+        <h4><span class="dot" style="background:#d9c08a"></span>沉积岩</h4>
+        <div class="en">Sedimentary Rock</div>
+        <p>风化搬运沉积成岩 · 承载古生物化石，三叶虫化石即赋存于沉积岩地层</p>
+      </div>
+      <div class="rock-card" onclick="jump('zone-metamorphic')">
+        <h4><span class="dot" style="background:#9ed3a6"></span>变质岩</h4>
+        <div class="en">Metamorphic Rock</div>
+        <p>高温高压交代变质 · 代表角色：纹纹（蛇纹石化大理岩）</p>
+      </div>
+    </div>
+
+    <!-- Igneous : Basalt + Prehnite + video -->
+    <div class="zone land-zone" id="zone-igneous">
+      <div class="zone-info">
+        <div class="zone-tag">🔥 类别一 · 岩浆岩（火成岩）</div>
+        <h3>熔心少年 · 玄武岩</h3>
+        <div class="latin">Basalt · 基性喷出岩（火山岩）</div>
+        <p>由地幔部分熔融形成的玄武岩浆喷出地表冷凝而成，多产于大洋中脊、岛弧及大陆裂谷；熔岩黏度小、流动性强，喷出温度约 1200℃。玄武岩是岩性名称而非特定地质年代单位，各地质时期均有产出，如海南琼北玄武岩属新生代上新世—更新世，月球玄武岩形成于约 33—37 亿年前。</p>
+        <div class="quote">「别看我冷，我心里还留着一千二百度。」1200℃ 岩浆迅速冷却成岩——冷的是壳，热的是心。</div>
+        <p>主要矿物为基性斜长石（拉长石、中长石）与辉石（普通辉石），常含橄榄石；SiO₂ 约 45%~52%，富 Fe、Mg、Ca。致密坚硬，抗压强度可达 300 MPa，常见气孔构造、杏仁构造及规则五/六边形柱状节理。</p>
+        <div class="facts">
+          <span class="fact"><b>喷出温度</b> 约 1200℃</span>
+          <span class="fact"><b>密度</b> 2.8~3.3 g/cm³</span>
+          <span class="fact"><b>抗压</b> 可达 300 MPa</span>
+          <span class="fact"><b>主要矿物</b> 基性斜长石 / 辉石</span>
+        </div>
+        <div class="traits">
+          <span class="trait">外冷内热的反差萌</span><span class="trait">硬核靠谱的担当</span>
+          <span class="trait">秩序感「强迫症」</span><span class="trait">低调的大地基石</span>
+        </div>
+      </div>
+      <div class="zone-visual">
+        <div class="char-card">
+          <div class="portrait"><img src="basalt.png" alt="玄仔"></div>
+          <div>
+            <h4>玄仔</h4>
+            <div class="sub">熔心少年 · 大地基石</div>
+            <div class="say">「别看我冷，我心里还留着一千二百度。」</div>
+          </div>
+        </div>
+        <div class="video-box">
+          <div class="video-label">▶ 角色自我介绍 · 玄武岩</div>
+          <video controls preload="metadata" poster="basalt.png" playsinline>
+            <source src="intro-basalt.mp4" type="video/mp4">
+            您的浏览器不支持 HTML5 视频播放。
+          </video>
+        </div>
+        <div class="mini-note">视频：自我介绍-玄武岩.mp4 · 可直接在上方播放器观看</div>
+      </div>
+    </div>
+
+    <!-- Associated secondary mineral : Prehnite -->
+    <div class="zone land-zone rev" id="zone-secondary">
+      <div class="zone-visual">
+        <div class="char-card">
+          <div class="portrait"><img src="prehnite.png" alt="葡葡"></div>
+          <div>
+            <h4>葡葡</h4>
+            <div class="sub">翠珠抱团者 · 气孔里的温柔</div>
+            <div class="say">「一颗挨着一颗抱成串，就再也不怕孤单啦～」</div>
+          </div>
+        </div>
+        <div class="video-slot">
+          <div class="vi">🎬</div>
+          <b>角色短片 · 视频插入位</b>
+          <span>可在此插入葡葡（葡萄石）的自我介绍视频</span>
+        </div>
+      </div>
+      <div class="zone-info">
+        <div class="zone-tag">💠 关联角色 · 次生矿物（玄武岩气孔中生成）</div>
+        <h3>气孔里慢慢长出的耐心派</h3>
+        <div class="latin">Prehnite · 葡萄石（含水钙铝硅酸盐）</div>
+        <p>葡萄石是经热液蚀变形成的<strong>次生矿物</strong>，主要产在<strong>玄武岩等基性喷出岩的气孔和裂隙中</strong>，常与沸石类、方解石共生。化学式 Ca₂Al(AlSi₃O₁₀)(OH)₂，斜方晶系，集合体常呈葡萄状、肾状，因颗颗圆润凸起形似葡萄串而得名，故与玄仔紧密相伴。</p>
+        <div class="quote">「一颗挨着一颗抱成串，就再也不怕孤单啦～」是团队里最爱热闹的黏合剂。</div>
+        <p>常呈浅绿色，以黄绿色为佳，透明至半透明，玻璃光泽至珍珠光泽，优质者质感似"冰种翡翠"；摩氏硬度 6~6.5。为纪念 18 世纪在南非发现该矿物的荷兰陆军上校 Hendrik von Prehn，优质黄绿色种曾被称为"好望角祖母绿"。</p>
+        <div class="facts">
+          <span class="fact"><b>硬度</b> 6~6.5</span>
+          <span class="fact"><b>产状</b> 玄武岩气孔 / 裂隙</span>
+          <span class="fact"><b>命名</b> Hendrik von Prehn</span>
+        </div>
+        <div class="traits">
+          <span class="trait">爱抱团的人气王</span><span class="trait">圆润温柔的软萌担当</span>
+          <span class="trait">气孔里的耐心派</span><span class="trait">记着上校的念旧人</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sedimentary : fossils -->
+    <div class="zone land-zone" id="zone-sedimentary">
+      <div class="zone-info">
+        <div class="zone-tag">📜 类别二 · 沉积岩（Sedimentary Rock）</div>
+        <h3>保存亿年记忆的岩层书页</h3>
+        <div class="latin">Sedimentary Rock · 化石的载体</div>
+        <p>沉积岩由风化剥蚀产物经搬运、沉积、固结成岩而形成，常呈层状，是<strong>保存古生物化石最重要的岩石类型</strong>。我们熟悉的三叶虫背壳化石、石灰岩、白云岩等，大多赋存于沉积岩地层之中；地质学家正是依靠沉积岩层与标准化石，重建古地理环境、划分对比地质年代。</p>
+        <div class="quote">「岁月失语，唯石能言。」一层层沉积岩，就是地球写下的编年史。</div>
+        <p>与三叶虫的相遇，就藏在沉积岩的层理之间——点击下方可回到海洋之境，观看三三（三叶虫）的自我介绍短片。</p>
+        <div class="facts">
+          <span class="fact"><b>典型构造</b> 层理</span>
+          <span class="fact"><b>常见类型</b> 石灰岩 / 砂岩 / 页岩</span>
+          <span class="fact"><b>科学价值</b> 化石载体 · 地层划分</span>
+        </div>
+        <div style="margin-top:16px"><button class="back-link" style="margin:0" onclick="go('ocean','zone-shallow')">前往海洋 · 看三叶虫短片 →</button></div>
+      </div>
+      <div class="zone-visual">
+        <div class="char-card">
+          <div class="portrait"><img src="trilobite.png" alt="三叶虫化石"></div>
+          <div>
+            <h4>三三 · 化石印记</h4>
+            <div class="sub">沉积岩地层中的寒武纪标准化石</div>
+            <div class="say">「我不是昆虫哦，我是三叶虫纲！」</div>
+          </div>
+        </div>
+        <div class="video-slot">
+          <div class="vi">🐚</div>
+          <b>古生物化石 · 沉积岩的珍藏</b>
+          <span>三叶虫自我介绍视频见「海洋之境 · 浅海陆架」</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metamorphic : Serpentinized marble -->
+    <div class="zone land-zone rev" id="zone-metamorphic">
+      <div class="zone-visual">
+        <div class="char-card">
+          <div class="portrait"><img src="serpentine-marble.png" alt="纹纹"></div>
+          <div>
+            <h4>纹纹</h4>
+            <div class="sub">碧玉织纹者 · 山河的记事本</div>
+            <div class="say">「我身上的每一道纹，都是山川慢慢写给我的信。」</div>
+          </div>
+        </div>
+        <div class="video-slot">
+          <div class="vi">🎬</div>
+          <b>角色短片 · 视频插入位</b>
+          <span>可在此插入纹纹（蛇纹石化大理岩）的自我介绍视频</span>
+        </div>
+      </div>
+      <div class="zone-info">
+        <div class="zone-tag">🌿 类别三 · 变质岩（Metamorphic Rock）</div>
+        <h3>碧玉织纹者 · 蛇纹石化大理岩</h3>
+        <div class="latin">Serpentinized Marble · 区域变质岩</div>
+        <p>含蛇纹石的大理岩，属区域变质岩类，由含二氧化硅的热液在区域变质条件下交代白云岩等含镁质碳酸盐岩而成。主要矿物为方解石（约 45%~55%）、白云石（约 5%~10%）与蛇纹石（约 10%~35%）；因含碳酸盐，<strong>遇稀盐酸起泡</strong>。</p>
+        <div class="quote">「我身上的每一道纹，都是山川慢慢写给我的信。」黄绿与墨绿交织的蜿蜒"蛇纹"酷似蛇皮。</div>
+        <p>浅绿灰至绿色、黄绿色或黄白色，鳞片—粒状变晶结构、块状构造，蜡状光泽、质地细腻温润，蛇纹石摩氏硬度约 2.5~4，手摸有滑感。优质者可作彩石与玉石，陕西"蓝田玉"即属此类；河北承德、山东莱阳、辽宁辽阳、重庆城口、内蒙古武川等地均有产出。</p>
+        <div class="facts">
+          <span class="fact"><b>结构</b> 鳞片—粒状变晶</span>
+          <span class="fact"><b>硬度</b> 蛇纹石约 2.5~4</span>
+          <span class="fact"><b>鉴定</b> 遇稀盐酸起泡</span>
+          <span class="fact"><b>名产</b> 陕西「蓝田玉」</span>
+        </div>
+        <div class="traits">
+          <span class="trait">温柔治愈的老好人</span><span class="trait">慢工出细活的慢热派</span>
+          <span class="trait">遇酸吐泡泡的诚实小可爱</span><span class="trait">身怀「玉」质的宝藏</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gem crystal world : Aquamarine cross-link -->
+    <div class="zone land-zone" id="zone-gem">
+      <div class="zone-info">
+        <div class="zone-tag">✨ 延伸世界 · 宝石晶体 / 花岗伟晶岩</div>
+        <h3>宝石晶体世界 · 澜澜</h3>
+        <div class="latin">Aquamarine · 产于花岗伟晶岩 / 云母片岩</div>
+        <p>海蓝宝石形成于花岗伟晶岩或云母片岩中，常与锡、钨共生，其形成时代取决于所在岩体（如中国新疆可可托海伟晶岩）。作为「石语者」五位主角之一，澜澜以澄澈的海蓝与六方柱状晶形，守护着宝石晶体世界。</p>
+        <div class="facts">
+          <span class="fact"><b>产状</b> 花岗伟晶岩</span>
+          <span class="fact"><b>共生</b> 锡 / 钨</span>
+          <span class="fact"><b>著名产地</b> 新疆可可托海 / 巴西</span>
+        </div>
+        <div style="margin-top:16px"><button class="back-link" style="margin:0" onclick="go('ocean','zone-open')">前往海洋 · 澄海守望者 →</button></div>
+      </div>
+      <div class="zone-visual">
+        <div class="char-card">
+          <div class="portrait"><img src="aquamarine.png" alt="澜澜"></div>
+          <div>
+            <h4>澜澜</h4>
+            <div class="sub">澄海守望者 · 三月福神石</div>
+            <div class="say">「风浪再大也别慌，我这一身海蓝，替你守着这片海。」</div>
+          </div>
+        </div>
+        <div class="video-slot">
+          <div class="vi">💎</div>
+          <b>宝石晶体 · 角色短片位</b>
+          <span>可在此插入澜澜（海蓝宝石）的自我介绍视频</span>
+        </div>
+      </div>
+    </div>
+
+    <footer>石语者 · AI 地质拟人互动平台 &nbsp;|&nbsp; <b>奇石物语</b> · 河北地质大学地球科学学院</footer>
+  </div>
+</section>
+
+<script>
+function stopVideos(){
+  document.querySelectorAll('video').forEach(v=>{v.pause();});
+}
+function go(view, target){
+  stopVideos();
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  document.getElementById('v-'+view).classList.add('active');
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===view));
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelectorAll('.zone').forEach(z=>z.classList.remove('highlight'));
+  if(target){
+    setTimeout(()=>{
+      const el=document.getElementById(target);
+      if(el){
+        el.scrollIntoView({behavior:'smooth',block:'start'});
+        el.classList.add('highlight');
+        setTimeout(()=>el.classList.remove('highlight'),2400);
+      }
+    },120);
+  }
+}
+function jump(id, chip){
+  if(chip){
+    chip.parentElement.querySelectorAll('.zone-chip').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+  }
+  const el=document.getElementById(id);
+  if(el){
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+    el.classList.add('highlight');
+    setTimeout(()=>el.classList.remove('highlight'),2400);
+  }
+}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+
+// ambient dust particles
+const cv=document.getElementById('dust'),ctx=cv.getContext('2d');
+let W,H,pts=[];
+function init(){
+  W=cv.width=innerWidth;H=cv.height=innerHeight;
+  pts=Array.from({length:70},()=>({
+    x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,
+    s:Math.random()*.4+.1,a:Math.random()*.5+.2
+  }));
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  for(const p of pts){
+    p.y-=p.s;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle='rgba(224,190,124,'+p.a+')';ctx.fill();
+  }
+  requestAnimationFrame(draw);
+}
+init();draw();addEventListener('resize',init);
+</script>
+</body>
+</html>
