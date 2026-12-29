@@ -572,7 +572,7 @@ footer b{color:var(--gold)}
     <div class="sec-head">
       <div class="sec-kicker">LAND REALM · THREE MAJOR ROCK TYPES</div>
       <h2 class="sec-title">陆地之境</h2>
-      <p class="sec-desc">选择一类岩石，按普通地质学中的常见分类继续探索</p>
+      <p class="sec-desc">选择岩石大类，按成因、物质来源和常见分类继续探索</p>
     </div>
 
     <div class="rock-types">
@@ -584,7 +584,7 @@ footer b{color:var(--gold)}
       <button type="button" class="rock-card" onclick="go('rock-sedimentary')">
         <h4><span class="dot" style="background:#d9c08a"></span>沉积岩</h4>
         <div class="en">Sedimentary Rock</div>
-        <p>沉积物或沉淀物固结形成 · 按物质来源与成因分类</p>
+        <p>先分外源与内源 · 外源继续分为陆源碎屑岩和火山碎屑岩</p>
       </button>
       <button type="button" class="rock-card" onclick="go('rock-metamorphic')">
         <h4><span class="dot" style="background:#9ed3a6"></span>变质岩</h4>
@@ -739,6 +739,45 @@ const rockCatalog=[
   }
 ];
 
+const sedimentaryType=rockCatalog.find(type=>type.id==='sedimentary');
+const sedimentarySource=new Map(sedimentaryType.categories.flatMap(category=>category.rocks).map(rock=>[rock.id,rock]));
+const takeSedimentaryRocks=ids=>ids.map(id=>{
+  const rock=sedimentarySource.get(id);
+  if(!rock)throw new Error(`Missing sedimentary rock data: ${id}`);
+  return rock;
+});
+const sedimentaryRock=(id,name,english,brief,overview,formation,features,key,facts)=>({
+  id,name,english,brief,overview,formation,features,key,facts
+});
+sedimentaryType.description='沉积岩由沉积物固结或物质沉淀、堆积形成；本目录先按物质来源分为外源与内源。';
+sedimentaryType.classification='这里采用便于浏览的来源口径：外源类包括陆源碎屑及火山碎屑，内源类按沉淀物质或生物、有机质来源分组。传统教材也常按碎屑岩、化学岩和生物成因岩分类；实际成因可能交叉，边界随分类方案而异。';
+sedimentaryType.categories=[
+  {id:'sedimentary-exogenous',title:'外源沉积岩',note:'物质来自陆地风化碎屑或火山喷发碎屑，经搬运、沉积及固结形成；火山碎屑岩的具体归类在不同体系中略有差异。',categories:[
+    {id:'sedimentary-terrigenous',title:'陆源碎屑岩',note:'陆地先存岩石风化形成的碎屑，经搬运、沉积、压实和胶结固结。',rocks:takeSedimentaryRocks([
+      'conglomerate','breccia','sandstone','siltstone','mudstone','shale','arkose','graywacke','quartz-arenite','litharenite','diamictite'
+    ])},
+    {id:'sedimentary-volcaniclastic',title:'火山碎屑岩',note:'火山喷发产生的碎屑经堆积并固结；依据碎屑粒级和形态常分为集块岩、火山角砾岩和凝灰岩。',rocks:[
+      sedimentaryRock('volcanic-agglomerate','集块岩','Volcanic Agglomerate','以较粗大的火山弹或火山碎屑为主，碎屑多呈较圆或不规则状。','集块岩是由粗大火山碎屑堆积固结形成的火山碎屑岩，常含火山弹或其他大粒级碎屑。','爆发式喷发抛出的较大熔岩团块和火山物质落积后，经压实、胶结或熔结而固结。','碎屑粒径通常较大，形态可较圆、不规则或呈火山弹状；具体结构取决于喷发和沉积过程。','集块岩通常以较粗火山碎屑为特征；火山碎屑岩粒级界线依所采用的分类规范而定。',[['大类','火山碎屑岩'],['主要碎屑','粗大火山弹、火山岩块'],['常见过程','喷发、堆积与固结']]),
+      sedimentaryRock('volcanic-breccia','火山角砾岩','Volcanic Breccia','由棱角状火山岩块或火山碎屑组成，常见于火山喷发及其周边堆积。','火山角砾岩是以棱角状火山碎屑为重要组成的火山碎屑岩。','火山爆发、火山穹丘破碎或熔岩流崩解等过程可产生角砾，随后堆积并固结；成因需结合地质背景判断。','常见棱角状火山岩块及较细基质，粒度、基质比例和胶结程度变化较大。','“火山角砾岩”限定了火山碎屑成因，与成因多样的普通角砾岩不可仅凭名称等同。',[['大类','火山碎屑岩'],['主要碎屑','棱角状火山岩块'],['识别线索','粗碎屑与火山成因证据']]),
+      sedimentaryRock('tuff','凝灰岩','Tuff','以火山灰级碎屑为主，常较细粒，也可含晶屑和岩屑。','凝灰岩是由火山灰等细粒火山碎屑堆积并固结形成的火山碎屑岩。','喷发产生的火山灰在空中降落或经水流再搬运后沉积，随后压实、胶结或发生熔结。','通常较细粒，可含晶体和岩石碎屑；颜色、层理和固结程度随物源与成岩作用变化。','凝灰岩依据火山灰粒级及火山碎屑成分命名；再搬运火山灰岩层的归类会因分类口径而异。',[['大类','火山碎屑岩'],['主要碎屑','火山灰、晶屑和岩屑'],['常见过程','火山灰沉积与固结']])
+    ]}
+  ]},
+  {id:'sedimentary-endogenous',title:'内源沉积岩',note:'主要由水体中的化学、生物化学沉淀，生物遗骸或有机质富集形成；各组之间可能存在成因联系。',categories:[
+    {id:'sedimentary-carbonate',title:'碳酸盐岩',note:'以碳酸盐矿物为主，包括石灰岩、白云岩及其生物碎屑、化学沉淀和混合类型。',rocks:[
+      sedimentaryRock('limestone','石灰岩','Limestone','以方解石等碳酸盐矿物为主，成因可包括生物作用、化学沉淀及二者共同作用。','石灰岩是以碳酸钙矿物为主的碳酸盐沉积岩，成分、结构和形成过程多样。','碳酸盐可由生物骨骼堆积、海水或淡水中的化学沉淀及成岩改造等过程形成。','可呈泥晶、颗粒、生物碎屑或结晶结构；外观相似的石灰岩可能具有不同成因。','石灰岩可按成分、结构或成因进一步分类；目录中的化学、生物成因代表并非互斥的绝对类别。',[['大类','碳酸盐沉积岩'],['主要矿物','方解石等碳酸盐矿物'],['常见成因','生物作用、化学沉淀或混合过程']]),
+      ...takeSedimentaryRocks(['dolostone','marl','travertine','bioclastic-limestone','chalk','coquina','stromatolitic-limestone','oolitic-limestone'])
+    ]},
+    {id:'sedimentary-evaporite',title:'蒸发岩',note:'受限水体蒸发浓缩，使盐类矿物沉淀并累积形成。',rocks:takeSedimentaryRocks(['gypsum-rock','rock-salt'])},
+    {id:'sedimentary-siliceous',title:'硅质岩',note:'以二氧化硅或硅质生物遗骸为主，既有化学沉淀类型，也有生物成因类型。',rocks:takeSedimentaryRocks(['chert','diatomite','radiolarite'])},
+    {id:'sedimentary-chemical-rich',title:'铁质、锰质、磷质与铝质岩',note:'按富集的主要元素或矿物概分；其沉淀、风化和成岩过程复杂，具体归属并非所有体系都一致。',rocks:[
+      ...takeSedimentaryRocks(['banded-iron-formation','phosphorite']),
+      sedimentaryRock('bauxite-rock','铝土质岩','Bauxitic Rock','富含铝的风化壳或沉积堆积物，常由含铝矿物组成。','铝土质岩是富铝岩石的概称，常见于强烈风化形成的残积层，也可经搬运再沉积。','铝硅酸盐在湿热条件下风化淋滤，铝质物质残留或经搬运沉积并成岩；成因依产状而异。','常含一水硬铝石、一水软铝石或三水铝石等矿物，也可混有铁质和黏土矿物。','铝土质岩常作为铝质沉积物讨论，但残积成因与搬运沉积类型应结合具体地质背景区分。',[['富集组分','铝质矿物'],['常见矿物','一水硬铝石、一水软铝石或三水铝石'],['常见过程','强烈风化、残积或再沉积']]),
+      sedimentaryRock('manganese-rock','锰质岩','Manganese-rich Sedimentary Rock','以锰氧化物或含锰矿物富集为特征的沉积岩或沉积矿层。','锰质岩是对富锰沉积岩及沉积矿层的概称，矿物组成和成因类型多样。','锰可在水体中沉淀，也可经生物地球化学作用、成岩迁移或热液输入而富集。','可含锰氧化物、碳酸盐或硅酸盐矿物，常呈结核、层状或透镜状；外观不足以单独判定成因。','锰质岩包含多种矿床和岩石类型，具体成因与“沉积岩”边界需结合地质背景判断。',[['富集组分','锰'],['常见矿物','锰氧化物、碳酸盐或硅酸盐矿物'],['常见产状','结核状、层状或透镜状']])
+    ]},
+    {id:'sedimentary-organic',title:'可燃有机岩',note:'以保存并转化的有机质为重要组成，包括煤和富有机质页岩等。',rocks:takeSedimentaryRocks(['coal','oil-shale'])}
+  ]}
+];
+
 function escapeRockText(value){
   return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
@@ -747,38 +786,56 @@ function rockFooter(){
 }
 function renderRockPages(){
   const views=[];
-  rockCatalog.forEach(type=>{
-    const categories=type.categories.map(category=>
-      `<button type="button" class="rock-category-card" onclick="go('rock-list-${escapeRockText(category.id)}')"><h3>${escapeRockText(category.title)}</h3><p>${escapeRockText(category.note)}</p></button>`
+  const categoryTarget=category=>category.categories?.length
+    ?`rock-category-${escapeRockText(category.id)}`
+    :`rock-list-${escapeRockText(category.id)}`;
+  const renderCategoryCards=categories=>categories.map(category=>
+    `<button type="button" class="rock-category-card" onclick="go('${categoryTarget(category)}')"><h3>${escapeRockText(category.title)}</h3><p>${escapeRockText(category.note)}</p></button>`
+  ).join('');
+  const renderList=(type,category,parentView)=>{
+    const rockCards=category.rocks.map(rock=>
+      `<button type="button" class="rock-list-card" onclick="go('rock-item-${escapeRockText(rock.id)}')"><h3>${escapeRockText(rock.name)}</h3><p>${escapeRockText(rock.brief)}</p></button>`
     ).join('');
+    views.push(`<section class="view rock-detail rock-list-page" id="v-rock-list-${escapeRockText(category.id)}"><div class="wrap">
+      <button class="back-link" onclick="go('${parentView}')">← 返回上一级分类</button>
+      <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.name)} · 分类列表</div><h2 class="sec-title">${escapeRockText(category.title)}</h2><p class="sec-desc">${escapeRockText(category.note)}</p></div>
+      <div class="rock-intro">本页列出这一分类中的常见代表岩石。选择名称可查看形成过程、主要特征和相关信息。</div>
+      <div class="rock-list">${rockCards}</div>${rockFooter()}</div></section>`);
+    category.rocks.forEach(rock=>{
+      const facts=rock.facts.map(([label,value])=>
+        `<span class="fact"><b>${escapeRockText(label)}</b> ${escapeRockText(value)}</span>`
+      ).join('');
+      views.push(`<section class="view rock-detail rock-item-page" id="v-rock-item-${escapeRockText(rock.id)}"><div class="wrap">
+        <button class="back-link" onclick="go('rock-list-${escapeRockText(category.id)}')">← 返回${escapeRockText(category.title)}列表</button>
+        <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.name)} · ${escapeRockText(category.title)}</div><h2 class="sec-title">${escapeRockText(rock.name)}</h2><div class="latin">${escapeRockText(rock.english)}</div></div>
+        <div class="rock-intro"><b>基本概述：</b>${escapeRockText(rock.overview)}</div>
+        <div class="rock-detail-grid">
+          <section class="rock-group"><h3>形成与成因</h3><p>${escapeRockText(rock.formation)}</p></section>
+          <section class="rock-group"><h3>主要特征</h3><p>${escapeRockText(rock.features)}</p></section>
+        </div>
+        <div class="facts">${facts}</div>
+        <div class="quote">${escapeRockText(rock.key)}</div>${rockFooter()}</div></section>`);
+    });
+  };
+  const renderNestedCategory=(type,category,parentView)=>{
+    views.push(`<section class="view rock-detail rock-type-page" id="v-rock-category-${escapeRockText(category.id)}"><div class="wrap">
+      <button class="back-link" onclick="go('${parentView}')">← 返回上一级分类</button>
+      <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.english)}</div><h2 class="sec-title">${escapeRockText(category.title)}</h2><p class="sec-desc">${escapeRockText(category.note)}</p></div>
+      <div class="rock-category-grid">${renderCategoryCards(category.categories)}</div>${rockFooter()}</div></section>`);
+    category.categories.forEach(child=>{
+      if(child.categories?.length)renderNestedCategory(type,child,`rock-category-${category.id}`);
+      else renderList(type,child,`rock-category-${category.id}`);
+    });
+  };
+  rockCatalog.forEach(type=>{
     views.push(`<section class="view rock-detail rock-type-page" id="v-rock-${escapeRockText(type.id)}"><div class="wrap">
       <button class="back-link" onclick="go('land')">← 返回陆地之境</button>
       <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.english)}</div><h2 class="sec-title">${escapeRockText(type.name)}</h2><p class="sec-desc">${escapeRockText(type.description)}</p></div>
-      <div class="rock-category-grid">${categories}</div>${rockFooter()}</div></section>`);
+      ${type.classification?`<div class="rock-intro"><b>分类说明：</b>${escapeRockText(type.classification)}</div>`:''}
+      <div class="rock-category-grid">${renderCategoryCards(type.categories)}</div>${rockFooter()}</div></section>`);
     type.categories.forEach(category=>{
-      const rockCards=category.rocks.map(rock=>
-        `<button type="button" class="rock-list-card" onclick="go('rock-item-${escapeRockText(rock.id)}')"><h3>${escapeRockText(rock.name)}</h3><p>${escapeRockText(rock.brief)}</p></button>`
-      ).join('');
-      views.push(`<section class="view rock-detail rock-list-page" id="v-rock-list-${escapeRockText(category.id)}"><div class="wrap">
-        <button class="back-link" onclick="go('rock-${escapeRockText(type.id)}')">← 返回${escapeRockText(type.name)}分类</button>
-        <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.name)} · 分类列表</div><h2 class="sec-title">${escapeRockText(category.title)}</h2><p class="sec-desc">${escapeRockText(category.note)}</p></div>
-        <div class="rock-intro">本页列出这一分类中的常见代表岩石。选择名称可查看形成过程、主要特征和相关信息。</div>
-        <div class="rock-list">${rockCards}</div>${rockFooter()}</div></section>`);
-      category.rocks.forEach(rock=>{
-        const facts=rock.facts.map(([label,value])=>
-          `<span class="fact"><b>${escapeRockText(label)}</b> ${escapeRockText(value)}</span>`
-        ).join('');
-        views.push(`<section class="view rock-detail rock-item-page" id="v-rock-item-${escapeRockText(rock.id)}"><div class="wrap">
-          <button class="back-link" onclick="go('rock-list-${escapeRockText(category.id)}')">← 返回${escapeRockText(category.title)}列表</button>
-          <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.name)} · ${escapeRockText(category.title)}</div><h2 class="sec-title">${escapeRockText(rock.name)}</h2><div class="latin">${escapeRockText(rock.english)}</div></div>
-          <div class="rock-intro"><b>基本概述：</b>${escapeRockText(rock.overview)}</div>
-          <div class="rock-detail-grid">
-            <section class="rock-group"><h3>形成与成因</h3><p>${escapeRockText(rock.formation)}</p></section>
-            <section class="rock-group"><h3>主要特征</h3><p>${escapeRockText(rock.features)}</p></section>
-          </div>
-          <div class="facts">${facts}</div>
-          <div class="quote">${escapeRockText(rock.key)}</div>${rockFooter()}</div></section>`);
-      });
+      if(category.categories?.length)renderNestedCategory(type,category,`rock-${type.id}`);
+      else renderList(type,category,`rock-${type.id}`);
     });
   });
   document.body.insertAdjacentHTML('beforeend',views.join(''));
