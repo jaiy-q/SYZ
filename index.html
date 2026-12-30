@@ -90,25 +90,15 @@ body{background:
   font-family:"Songti SC","SimSun",serif}
 .intro-line{max-width:640px;color:var(--muted);line-height:2;font-size:14px;margin-top:16px;letter-spacing:.05em}
 
-.cast{display:flex;gap:clamp(10px,2vw,26px);justify-content:center;align-items:flex-end;
-  flex-wrap:wrap;margin:28px 0 20px;perspective:1000px}
-.cast-item{width:clamp(96px,12vw,148px);text-align:center;cursor:pointer;transition:transform .35s,filter .35s}
-.cast-item:hover{transform:translateY(-12px) scale(1.05)}
-.cast-item:nth-child(1){transform:translateY(10px)}.cast-item:nth-child(1):hover{transform:translateY(-6px) scale(1.05)}
-.cast-item:nth-child(3){transform:translateY(-10px)}.cast-item:nth-child(3):hover{transform:translateY(-22px) scale(1.05)}
-.cast-item:nth-child(5){transform:translateY(10px)}.cast-item:nth-child(5):hover{transform:translateY(-6px) scale(1.05)}
+.cover-emblem{width:clamp(168px,20vw,232px);aspect-ratio:1/1;margin:28px auto 22px;
+  border-radius:50%;filter:drop-shadow(0 16px 38px rgba(0,0,0,.5))}
+.cover-emblem svg{width:100%;height:100%;display:block}
 .portrait{width:100%;aspect-ratio:1/1.15;border-radius:50% 50% 46% 46% / 48% 48% 40% 40%;
   overflow:hidden;border:2px solid rgba(224,190,124,.55);position:relative;
   background:#f3ede1;box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 5px rgba(224,190,124,.08);
   -webkit-mask-image:radial-gradient(ellipse 76% 80% at 50% 46%,#000 66%,transparent 100%);
   mask-image:radial-gradient(ellipse 76% 80% at 50% 46%,#000 66%,transparent 100%)}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 38%;display:block}
-.portrait.emblem{background:radial-gradient(circle at 50% 38%,#163c56,#0a1c2b);
-  -webkit-mask-image:none;mask-image:none;box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 5px rgba(224,190,124,.08)}
-.portrait.emblem.warm{background:radial-gradient(circle at 50% 38%,#4c3524,#1d1611)}
-.portrait.emblem svg{width:100%;height:100%;display:block}
-.cast-name{margin-top:8px;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:.1em}
-.cast-role{font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:.06em}
 
 .cta{display:inline-flex;align-items:center;gap:12px;padding:14px 34px;border-radius:999px;
   border:1px solid var(--gold);background:linear-gradient(135deg,rgba(224,190,124,.24),rgba(224,190,124,.08));
@@ -286,67 +276,29 @@ body{background:
     <div class="slogan">「 岁月失语，唯石能言。 」</div>
     <p class="intro-line">以地质岩石、矿物与化石为原型，借 AIGC 赋予它们生命与故事。<br>让沉默亿万年的石头，开口讲述地球的秘密。</p>
 
-    <div class="cast">
-      <div class="cast-item" onclick="go('ocean','zone-shallow')">
-        <div class="portrait emblem"><svg viewBox="0 0 120 138" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三叶虫化石图案">
-          <defs><radialGradient id="em-tri" cx="50%" cy="40%"><stop offset="0" stop-color="#7fe3ff" stop-opacity=".24"/><stop offset="1" stop-color="#7fe3ff" stop-opacity="0"/></radialGradient></defs>
-          <circle cx="60" cy="68" r="54" fill="url(#em-tri)"/>
-          <path d="M60 20 C40 20 30 34 30 48 C30 56 42 61 60 61 C78 61 90 56 90 48 C90 34 80 20 60 20Z" fill="rgba(158,227,255,.16)" stroke="#9ee3ff" stroke-width="2"/>
-          <path d="M60 22 V118" stroke="#bfefff" stroke-width="2" stroke-opacity=".8"/>
-          <g fill="none" stroke="#9ee3ff" stroke-width="2">
-            <path d="M31 61 Q60 70 89 61"/><path d="M33 71 Q60 80 87 71"/><path d="M36 81 Q60 90 84 81"/><path d="M40 91 Q60 99 80 91"/><path d="M45 101 Q60 108 75 101"/>
-          </g>
-          <path d="M46 106 Q60 124 74 106" fill="rgba(158,227,255,.16)" stroke="#9ee3ff" stroke-width="2"/>
-          <circle cx="50" cy="40" r="2.6" fill="#eafaff"/><circle cx="70" cy="40" r="2.6" fill="#eafaff"/>
-        </svg></div>
-        <div class="cast-name">三三</div><div class="cast-role">三叶虫 · 古生代海洋</div>
-      </div>
-      <div class="cast-item" onclick="go('ocean','zone-abyss')">
-        <div class="portrait emblem warm"><svg viewBox="0 0 120 138" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="玄武岩柱状节理图案">
-          <g stroke="#ffb26b" stroke-width="2" fill="rgba(255,178,107,.18)">
-            <polygon points="60,20 76,29 76,47 60,56 44,47 44,29"/>
-            <polygon points="44,47 60,56 60,74 44,83 28,74 28,56"/>
-            <polygon points="76,47 92,56 92,74 76,83 60,74 60,56"/>
-            <polygon points="60,74 76,83 76,101 60,110 44,101 44,83"/>
-          </g>
-          <g stroke="#ffe0ab" stroke-width="1.3" stroke-opacity=".55" fill="none"><path d="M52 25 L52 43 M68 25 L68 43 M36 52 L36 70 M84 52 L84 70 M52 79 L52 97 M68 79 L68 97"/></g>
-          <g fill="#ffe0ab" fill-opacity=".6"><circle cx="55" cy="39" r="2"/><circle cx="67" cy="65" r="2.4"/><circle cx="51" cy="92" r="1.8"/><circle cx="83" cy="65" r="1.6"/></g>
-        </svg></div>
-        <div class="cast-name">玄仔</div><div class="cast-role">玄武岩 · 火成岩</div>
-      </div>
-      <div class="cast-item" onclick="go('rock-item-marble')">
-        <div class="portrait emblem warm"><svg viewBox="0 0 120 138" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="大理岩蛇纹纹带图案">
-          <g fill="none" stroke-linecap="round">
-            <path d="M-6 36 C26 16 54 56 86 32 S124 24 132 38" stroke="#f6dc9e" stroke-width="7" stroke-opacity=".5"/>
-            <path d="M-6 55 C28 35 56 75 88 51 S124 43 132 57" stroke="#9ed3a6" stroke-width="6" stroke-opacity=".62"/>
-            <path d="M-6 74 C26 54 56 94 88 70 S124 62 132 76" stroke="#f6dc9e" stroke-width="7" stroke-opacity=".48"/>
-            <path d="M-6 93 C28 73 56 113 88 89 S124 81 132 95" stroke="#9ed3a6" stroke-width="6" stroke-opacity=".58"/>
-            <path d="M-6 112 C26 92 56 132 88 108 S124 100 132 114" stroke="#f6dc9e" stroke-width="5" stroke-opacity=".42"/>
-          </g>
-          <path d="M-6 45 C28 25 56 65 88 41 S124 33 132 47" stroke="#fff3df" stroke-width="1.5" stroke-opacity=".6" fill="none"/>
-        </svg></div>
-        <div class="cast-name">纹纹</div><div class="cast-role">蛇纹石化大理岩 · 变质岩</div>
-      </div>
-      <div class="cast-item" onclick="go('rock-mineral-prehnite')">
-        <div class="portrait emblem warm"><svg viewBox="0 0 120 138" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="葡萄石葡萄状晶簇图案">
-          <g stroke="#cfe8c2" stroke-width="1.2" stroke-opacity=".45"><path d="M60 104 L24 40 M60 104 L40 30 M60 104 L60 22 M60 104 L80 30 M60 104 L96 40"/></g>
-          <g fill="#9ed3a6" fill-opacity=".48" stroke="#d9f0d0" stroke-width="1.6">
-            <circle cx="60" cy="48" r="17"/><circle cx="38" cy="60" r="14"/><circle cx="82" cy="60" r="14"/>
-            <circle cx="48" cy="84" r="13"/><circle cx="72" cy="84" r="13"/><circle cx="60" cy="68" r="15"/>
-          </g>
-          <g fill="#f2fff0" fill-opacity=".75"><circle cx="55" cy="43" r="3"/><circle cx="34" cy="55" r="2.5"/><circle cx="77" cy="55" r="2.5"/></g>
-        </svg></div>
-        <div class="cast-name">葡葡</div><div class="cast-role">葡萄石 · 次生矿物</div>
-      </div>
-      <div class="cast-item" onclick="go('ocean','zone-open')">
-        <div class="portrait emblem"><svg viewBox="0 0 120 138" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="海蓝宝石六方晶体图案">
-          <defs><linearGradient id="em-aqua" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfefff" stop-opacity=".62"/><stop offset=".55" stop-color="#4fc3e8" stop-opacity=".36"/><stop offset="1" stop-color="#1d6f9c" stop-opacity=".5"/></linearGradient></defs>
-          <polygon points="60,16 86,32 86,98 60,118 34,98 34,32" fill="url(#em-aqua)" stroke="#9ee3ff" stroke-width="2.4"/>
-          <path d="M34 32 L60 48 L86 32 M60 48 V118 M34 98 L60 82 L86 98" fill="none" stroke="#bfefff" stroke-width="1.6" stroke-opacity=".8"/>
-          <path d="M44 42 V92" stroke="#eafaff" stroke-width="2" stroke-opacity=".55"/>
-        </svg></div>
-        <div class="cast-name">澜澜</div><div class="cast-role">海蓝宝石 · 宝石晶体</div>
-      </div>
+    <div class="cover-emblem">
+      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="石语者徽章：岩层、晶体与古海">
+        <defs>
+          <radialGradient id="emBg" cx="50%" cy="42%"><stop offset="0" stop-color="#1b3f57"/><stop offset="1" stop-color="#081622"/></radialGradient>
+          <linearGradient id="emCrystal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8f5ff" stop-opacity=".85"/><stop offset=".5" stop-color="#4fc3e8" stop-opacity=".5"/><stop offset="1" stop-color="#1d6f9c" stop-opacity=".65"/></linearGradient>
+          <linearGradient id="emRock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a06a" stop-opacity=".5"/><stop offset="1" stop-color="#5a3a24" stop-opacity=".45"/></linearGradient>
+        </defs>
+        <circle cx="120" cy="120" r="114" fill="url(#emBg)" stroke="#e0be7c" stroke-width="2.4"/>
+        <circle cx="120" cy="120" r="102" fill="none" stroke="rgba(224,190,124,.42)" stroke-width="1" stroke-dasharray="3 7"/>
+        <path d="M34 168 L74 104 L98 132 L124 84 L166 138 L186 116 L206 168 Z" fill="url(#emRock)" stroke="#e0be7c" stroke-width="1.8" stroke-linejoin="round"/>
+        <g fill="none" stroke="#f6dc9e" stroke-width="2" stroke-opacity=".65" stroke-linecap="round">
+          <path d="M44 152 Q82 140 120 152 T196 152"/>
+          <path d="M40 164 Q82 152 120 164 T200 164"/>
+        </g>
+        <polygon points="120,44 146,60 146,110 120,128 94,110 94,60" fill="url(#emCrystal)" stroke="#bfefff" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M94 60 L120 76 L146 60 M120 76 V128" fill="none" stroke="#eafaff" stroke-width="1.6" stroke-opacity=".85"/>
+        <path d="M106 68 V102" stroke="#ffffff" stroke-width="1.8" stroke-opacity=".5"/>
+        <g fill="none" stroke="#7fe3ff" stroke-width="2" stroke-opacity=".8" stroke-linecap="round">
+          <path d="M48 184 Q72 176 96 184 T144 184 T192 184"/>
+          <path d="M62 196 Q84 189 106 196 T150 196 T186 196"/>
+        </g>
+        <circle cx="120" cy="28" r="2.5" fill="#f6dc9e"/><circle cx="120" cy="212" r="2.5" fill="#f6dc9e"/>
+      </svg>
     </div>
 
     <button class="cta" onclick="go('map')">开启石语世界 · 探索地图 <span>→</span></button>
