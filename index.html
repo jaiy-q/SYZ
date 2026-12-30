@@ -165,6 +165,14 @@ body{background:
 .zone p{color:#c7d5de;font-size:13.5px;line-height:1.95;letter-spacing:.03em}
 .quote{font-family:"Songti SC","SimSun",serif;color:var(--gold-bright);font-size:14px;
   letter-spacing:.1em;margin:14px 0;padding:10px 0 10px 14px;border-left:2px solid var(--gold);line-height:1.7}
+.mineral-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.mineral-chip{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 16px;border-radius:12px;
+  border:1px solid rgba(224,190,124,.34);background:rgba(224,190,124,.08);color:var(--ink);
+  cursor:pointer;transition:.25s;font:inherit;text-align:left}
+.mineral-chip:hover{border-color:var(--gold);background:rgba(224,190,124,.18);transform:translateY(-2px)}
+.mineral-chip b{font-size:14px;color:var(--gold-bright);letter-spacing:.06em}
+.mineral-chip span{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.mineral-note{font-size:13px;color:#c7d5de;line-height:1.9}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .fact{font-size:11.5px;color:var(--ink);background:rgba(255,255,255,.06);
   border:1px solid rgba(255,255,255,.1);padding:5px 11px;border-radius:8px;letter-spacing:.04em}
@@ -698,6 +706,169 @@ function renderOceanPages(){
   document.body.insertAdjacentHTML('beforeend',views.join(''));
 }
 renderOceanPages();
+
+/* ===== Mineral composition catalog ===== */
+const mineralCatalog=[
+  {id:'quartz',name:'石英',english:'Quartz',category:'架状硅酸盐',formula:'SiO₂',hardness:'7',
+   overview:'石英是地壳中分布最广的矿物之一，由硅氧四面体构成三维骨架，性质稳定、耐风化。',
+   features:'常呈无色或乳白色，玻璃光泽，无解理，断口呈贝壳状，晶体常为六方柱状。',
+   occurrence:'广泛见于花岗岩、流纹岩、砂岩与石英岩，也是许多热液脉的主要矿物。'},
+  {id:'potassium-feldspar',name:'钾长石',english:'Potassium Feldspar',category:'架状硅酸盐',formula:'KAlSi₃O₈',hardness:'6–6.5',
+   overview:'钾长石是富含钾的长石类矿物，包括正长石与微斜长石，是花岗岩类岩石的重要组分。',
+   features:'常呈肉红色、浅黄或灰白色，具两组近正交解理，玻璃光泽，常见卡式双晶。',
+   occurrence:'常见于花岗岩、伟晶岩、片麻岩及长石砂岩中，风化后可形成高岭石。'},
+  {id:'plagioclase',name:'斜长石',english:'Plagioclase',category:'架状硅酸盐',formula:'(Na,Ca)Al(Si,Al)Si₂O₈',hardness:'6–6.5',
+   overview:'斜长石是钠长石与钙长石构成的固溶体系列，是地壳中最丰富的长石类矿物。',
+   features:'多为灰白至浅灰色，具两组近正交解理，常见聚片双晶，性质随钙钠比例变化。',
+   occurrence:'广泛出现于玄武岩、安山岩、闪长岩、辉长岩及片麻岩中。'},
+  {id:'biotite',name:'黑云母',english:'Biotite',category:'层状硅酸盐',formula:'K(Mg,Fe)₃AlSi₃O₁₀(F,OH)₂',hardness:'2.5–3',
+   overview:'黑云母是富含铁镁的云母类矿物，常作为花岗岩与变质岩中的暗色片状矿物出现。',
+   features:'黑褐色至黑色，具极完全片状解理，可剥成薄片，珍珠光泽，薄片具弹性。',
+   occurrence:'常见于花岗岩、闪长岩、片岩、片麻岩及角岩中。'},
+  {id:'muscovite',name:'白云母',english:'Muscovite',category:'层状硅酸盐',formula:'KAl₂(AlSi₃O₁₀)(F,OH)₂',hardness:'2–2.5',
+   overview:'白云母是富铝钾的云母类矿物，颜色浅、耐风化，常见于酸性侵入岩和变质岩。',
+   features:'无色至银白色，具极完全片状解理，薄片透明且有弹性，珍珠光泽。',
+   occurrence:'见于花岗岩、伟晶岩、云母片岩、板岩及石英岩中。'},
+  {id:'hornblende',name:'角闪石',english:'Hornblende',category:'链状硅酸盐',formula:'(Ca,Na)₂(Mg,Fe,Al)₅(Si,Al)₈O₂₂(OH)₂',hardness:'5–6',
+   overview:'普通角闪石是角闪石族中最常见的矿物，常为中性至基性岩中的主要暗色矿物。',
+   features:'深绿至黑色，长柱状晶体，具两组斜交解理，玻璃光泽，横切面常呈六边形。',
+   occurrence:'常见于闪长岩、安山岩、花岗闪长岩、角闪岩及片麻岩。'},
+  {id:'pyroxene',name:'辉石',english:'Pyroxene',category:'链状硅酸盐',formula:'(Mg,Fe,Ca)Si₂O₆ 等',hardness:'5–6',
+   overview:'辉石是镁铁质岩石中最主要的链状硅酸盐矿物，常见单斜辉石与斜方辉石两类。',
+   features:'常呈深绿至黑色，短柱状晶体，具两组近正交解理，玻璃光泽。',
+   occurrence:'广泛见于玄武岩、辉长岩、橄榄岩及科马提岩中。'},
+  {id:'olivine',name:'橄榄石',english:'Olivine',category:'岛状硅酸盐',formula:'(Mg,Fe)₂SiO₄',hardness:'6.5–7',
+   overview:'橄榄石是富镁铁的岛状硅酸盐，是上地幔与超镁铁质岩的核心矿物。',
+   features:'典型橄榄绿色，玻璃光泽，常呈粒状，断口呈贝壳状，易受热液蚀变为蛇纹石。',
+   occurrence:'常见于橄榄岩、纯橄岩、玄武岩及科马提岩，是地幔的代表矿物之一。'},
+  {id:'magnetite',name:'磁铁矿',english:'Magnetite',category:'氧化物',formula:'Fe₃O₄',hardness:'5.5–6.5',
+   overview:'磁铁矿是常见的铁氧化物矿物，具强磁性，是许多火成岩中的副矿物及重要铁矿资源。',
+   features:'铁黑色，金属光泽，不透明，具磁性，常呈粒状或八面体晶体。',
+   occurrence:'见于玄武岩、辉长岩、橄榄岩及部分变质岩中。'},
+  {id:'ilmenite',name:'钛铁矿',english:'Ilmenite',category:'氧化物',formula:'FeTiO₃',hardness:'5–6',
+   overview:'钛铁矿是铁钛氧化物矿物，是钛的主要来源，常与磁铁矿共生。',
+   features:'铁黑色至钢灰色，金属至半金属光泽，常呈板状或粒状，磁性弱或无磁性。',
+   occurrence:'常见于玄武岩、辉长岩及花岗质岩石中。'},
+  {id:'volcanic-glass',name:'火山玻璃',english:'Volcanic Glass',category:'非晶质',formula:'无固定化学式',hardness:'约 5–5.5',
+   overview:'火山玻璃是熔岩快速冷却、矿物来不及结晶形成的非晶质固体，常见于黑曜岩与浮岩。',
+   features:'具玻璃光泽和贝壳状断口，颜色随成分从黑色到浅色不等，性脆。',
+   occurrence:'主要见于黑曜岩、浮岩、流纹岩及凝灰岩的火山碎屑中。'},
+  {id:'zeolite',name:'沸石',english:'Zeolite',category:'含水架状硅酸盐',formula:'含水铝硅酸盐',hardness:'3.5–5',
+   overview:'沸石是一类含水的架状铝硅酸盐矿物，晶体结构中有孔道，常由火山玻璃蚀变形成。',
+   features:'多为浅色，玻璃光泽，加热时可失水，具吸附与离子交换能力。',
+   occurrence:'常见于凝灰岩、玄武岩气孔和裂隙中，多属次生矿物。'},
+  {id:'calcite',name:'方解石',english:'Calcite',category:'碳酸盐',formula:'CaCO₃',hardness:'3',
+   overview:'方解石是最常见的碳酸盐矿物，是石灰岩和大理岩的主要造岩矿物。',
+   features:'无色或白色，玻璃光泽，具三组完全菱面体解理，遇稀盐酸强烈起泡。',
+   occurrence:'广泛见于石灰岩、泥灰岩、大理岩及沉积岩的碳酸盐胶结物中。'},
+  {id:'dolomite',name:'白云石',english:'Dolomite',category:'碳酸盐',formula:'CaMg(CO₃)₂',hardness:'3.5–4',
+   overview:'白云石是含镁的碳酸盐矿物，常由富镁流体交代方解石形成。',
+   features:'灰白至浅黄褐色，具三组解理，遇冷稀盐酸起泡较弱，常呈粒状集合体。',
+   occurrence:'是白云岩的主要矿物，也见于大理岩、泥灰岩与石灰岩中。'},
+  {id:'clay-minerals',name:'黏土矿物',english:'Clay Minerals',category:'层状硅酸盐',formula:'高岭石、伊利石、蒙脱石等',hardness:'约 2',
+   overview:'黏土矿物是长石等铝硅酸盐风化形成的细粒层状硅酸盐，是泥质岩的主要成分。',
+   features:'颗粒极细，常呈土状，具可塑性，吸水后性质变化明显，需借助显微镜或 X 射线鉴别。',
+   occurrence:'广泛分布于页岩、泥岩、泥灰岩，也是砂岩的细粒基质与长石蚀变产物。'},
+  {id:'gypsum',name:'石膏',english:'Gypsum',category:'含水硫酸盐',formula:'CaSO₄·2H₂O',hardness:'2',
+   overview:'石膏是常见的含水硫酸盐矿物，多在蒸发环境中沉淀形成。',
+   features:'无色或白色，具一组极完全解理，可剥成薄片，硬度低，指甲可刻划。',
+   occurrence:'主要见于石膏岩、蒸发岩层及热液脉中，常与石盐共生。'},
+  {id:'halite',name:'石盐',english:'Halite',category:'卤化物',formula:'NaCl',hardness:'2–2.5',
+   overview:'石盐即岩盐矿物，由盐水蒸发浓缩沉淀形成，是蒸发岩的代表矿物。',
+   features:'无色或带杂色，玻璃光泽，具三组完全立方解理，味咸，易溶于水。',
+   occurrence:'主要形成岩盐层，常与石膏等蒸发矿物伴生。'},
+  {id:'hematite',name:'赤铁矿',english:'Hematite',category:'氧化物',formula:'Fe₂O₃',hardness:'5–6',
+   overview:'赤铁矿是重要的铁氧化物矿物，常使岩石呈红色或红褐色。',
+   features:'钢灰至红褐色，条痕为樱红色，金属至土状光泽，常呈致密块状或鲕状。',
+   occurrence:'见于沉积铁质岩、红层砂岩、页岩及风化壳中。'},
+  {id:'apatite',name:'磷灰石',english:'Apatite',category:'磷酸盐',formula:'Ca₅(PO₄)₃(F,Cl,OH)',hardness:'5',
+   overview:'磷灰石是主要的含磷矿物，既可作为火成岩副矿物，也可富集形成磷块岩。',
+   features:'常呈黄绿、蓝绿或灰白色，玻璃光泽，六方柱状晶体，硬度 5。',
+   occurrence:'广泛作为副矿物见于各类岩石，在沉积磷块岩中高度富集。'},
+  {id:'opal',name:'蛋白石',english:'Opal',category:'含水二氧化硅',formula:'SiO₂·nH₂O',hardness:'5.5–6.5',
+   overview:'蛋白石是非晶质含水二氧化硅，常由硅质生物遗骸成岩转化形成。',
+   features:'乳白或浅色，玻璃至蜡状光泽，部分可具变彩，硬度低于石英。',
+   occurrence:'是硅藻土、放射虫硅质岩等生物硅质沉积岩的重要组分。'},
+  {id:'bauxite-mineral',name:'铝土矿物',english:'Bauxite Minerals',category:'氢氧化物',formula:'AlO(OH)、Al(OH)₃ 等',hardness:'约 3–4',
+   overview:'铝土矿物主要包括一水硬铝石、一水软铝石和三水铝石，是铝土质岩的富铝组分。',
+   features:'常呈土状、鲕状或致密块状，颜色灰白至红褐色，常与铁质氧化物共生。',
+   occurrence:'形成于湿热气候的风化壳与残积层中，也可经搬运再沉积。'},
+  {id:'manganese-oxide',name:'锰氧化物',english:'Manganese Oxides',category:'氧化物',formula:'MnO₂ 等',hardness:'变化较大',
+   overview:'锰氧化物包括软锰矿、硬锰矿等，是锰质岩与锰矿层的主要富集矿物。',
+   features:'多呈黑色或黑褐色，土状至块状，常形成结核、层状或浸染状集合体。',
+   occurrence:'见于浅海、湖泊沉积及热水沉积成因的锰质岩中。'},
+  {id:'organic-matter',name:'有机质',english:'Organic Matter',category:'有机组分',formula:'干酪根、碳质等',hardness:'—',
+   overview:'岩石中的有机质主要来自古代生物遗体，经埋藏与煤化或成岩作用转化而成。',
+   features:'常呈黑色或暗色，富碳，可燃，在页岩与煤中可形成层状或分散状富集。',
+   occurrence:'是煤、油页岩及富有机质页岩的关键组分。'},
+  {id:'chlorite',name:'绿泥石',english:'Chlorite',category:'层状硅酸盐',formula:'(Mg,Fe)₆(Si,Al)₄O₁₀(OH)₈',hardness:'2–3',
+   overview:'绿泥石是含镁铁的层状硅酸盐，常见于低级变质岩和蚀变岩石中。',
+   features:'暗绿色，具片状解理，薄片缺乏弹性，常呈鳞片状集合体。',
+   occurrence:'见于板岩、绿片岩、片岩及玄武岩的次生蚀变产物中。'},
+  {id:'garnet',name:'石榴子石',english:'Garnet',category:'岛状硅酸盐',formula:'(Ca,Mg,Fe)₃(Al,Fe,Si)₃O₁₂',hardness:'6.5–7.5',
+   overview:'石榴子石是一族等轴晶系的岛状硅酸盐，是中级至高级变质岩的典型标志矿物。',
+   features:'常呈红褐、暗红或黄绿色，玻璃光泽，晶体多为菱形十二面体，硬度高。',
+   occurrence:'见于片岩、片麻岩、榴辉岩及角岩中，也可作为花岗岩副矿物。'},
+  {id:'serpentine',name:'蛇纹石',english:'Serpentine',category:'层状硅酸盐',formula:'Mg₃Si₂O₅(OH)₄',hardness:'2.5–4',
+   overview:'蛇纹石是橄榄石等超镁铁质矿物经含水流体蚀变形成的含水镁硅酸盐。',
+   features:'多呈黄绿至墨绿色，常具蜡状或油脂光泽，呈叶片状或纤维状集合体。',
+   occurrence:'是蛇纹岩的主要矿物，也见于蛇纹石化大理岩与橄榄岩蚀变带。'},
+  {id:'graphite',name:'石墨',english:'Graphite',category:'单质碳',formula:'C',hardness:'1–2',
+   overview:'石墨是碳元素的天然单质矿物，可由有机质在高级变质条件下转化形成。',
+   features:'铁黑色，金属光泽，具极完全片状解理，质软、有滑腻感，导电性好。',
+   occurrence:'见于大理岩、片岩、片麻岩等高级变质岩及部分热液脉中。'}
+];
+const mineralById=new Map(mineralCatalog.map(m=>[m.id,m]));
+const rockMineralMap={
+  rhyolite:['quartz','potassium-feldspar','plagioclase','biotite','volcanic-glass'],
+  obsidian:['volcanic-glass','quartz'],
+  pumice:['volcanic-glass','quartz','plagioclase'],
+  andesite:['plagioclase','hornblende','pyroxene','biotite'],
+  dacite:['plagioclase','quartz','hornblende','biotite'],
+  basalt:['plagioclase','pyroxene','olivine','magnetite','ilmenite'],
+  komatiite:['olivine','pyroxene','magnetite'],
+  granite:['quartz','potassium-feldspar','plagioclase','biotite','muscovite'],
+  pegmatite:['quartz','potassium-feldspar','muscovite','biotite'],
+  aplite:['quartz','potassium-feldspar','plagioclase','muscovite'],
+  diorite:['plagioclase','hornblende','biotite','quartz'],
+  granodiorite:['plagioclase','quartz','potassium-feldspar','hornblende','biotite'],
+  gabbro:['plagioclase','pyroxene','olivine','magnetite','ilmenite'],
+  dolerite:['plagioclase','pyroxene','olivine','magnetite'],
+  peridotite:['olivine','pyroxene','magnetite'],
+  dunite:['olivine','pyroxene','magnetite'],
+  harzburgite:['olivine','pyroxene'],
+  conglomerate:['quartz','potassium-feldspar','calcite','clay-minerals'],
+  sandstone:['quartz','potassium-feldspar','plagioclase','calcite','clay-minerals'],
+  shale:['clay-minerals','quartz','organic-matter','hematite'],
+  'volcanic-agglomerate':['volcanic-glass','plagioclase','pyroxene'],
+  'volcanic-breccia':['volcanic-glass','plagioclase','hornblende'],
+  tuff:['volcanic-glass','quartz','plagioclase','zeolite'],
+  limestone:['calcite','dolomite','clay-minerals'],
+  dolostone:['dolomite','calcite','clay-minerals'],
+  marl:['calcite','clay-minerals','quartz'],
+  'gypsum-rock':['gypsum','halite','clay-minerals'],
+  'rock-salt':['halite','gypsum'],
+  chert:['quartz','calcite'],
+  diatomite:['opal','quartz','clay-minerals'],
+  radiolarite:['quartz','opal'],
+  phosphorite:['apatite','calcite','quartz'],
+  'bauxite-rock':['bauxite-mineral','hematite','clay-minerals'],
+  'manganese-rock':['manganese-oxide','calcite','quartz'],
+  coal:['organic-matter','clay-minerals','quartz'],
+  'oil-shale':['organic-matter','clay-minerals','calcite','quartz'],
+  slate:['muscovite','chlorite','quartz'],
+  schist:['muscovite','biotite','quartz','garnet','chlorite'],
+  gneiss:['quartz','potassium-feldspar','plagioclase','biotite','hornblende','garnet'],
+  marble:['calcite','dolomite','serpentine','graphite'],
+  quartzite:['quartz','muscovite','hematite'],
+  hornfels:['quartz','biotite','plagioclase','hornblende','garnet']
+};
+const allLandRocks=rockCatalog.flatMap(type=>{
+  const collect=cats=>cats.flatMap(c=>c.categories?collect(c.categories):c.rocks);
+  return collect(type.categories);
+});
+const allRocksById=new Map(allLandRocks.map(r=>[r.id,r]));
+
 function renderRockPages(){
   const views=[];
   const categoryTarget=category=>category.categories?.length
@@ -715,6 +886,10 @@ function renderRockPages(){
       <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.name)} · 分类列表</div><h2 class="sec-title">${escapeRockText(category.title)}</h2></div>
       <div class="rock-list">${rockCards}</div></div></section>`);
     category.rocks.forEach(rock=>{
+      const mineralIds=rockMineralMap[rock.id]||[];
+      const mineralNames=mineralIds.map(id=>mineralById.get(id)?.name).filter(Boolean);
+      const mineralSection=mineralIds.length?`<section class="rock-group mineral-group"><h3>主要组成矿物</h3><p class="mineral-note">${escapeRockText(rock.name)}主要由${escapeRockText(mineralNames.join('、'))}等矿物组成。点击任意矿物，可查看它的详细介绍：</p>
+        <div class="mineral-list">${mineralIds.map(id=>{const m=mineralById.get(id);return m?`<button type="button" class="mineral-chip" onclick="go('rock-mineral-${escapeRockText(m.id)}')"><b>${escapeRockText(m.name)}</b><span>${escapeRockText(m.english)}</span></button>`:'';}).join('')}</div></section>`:'';
       const facts=rock.facts.map(([label,value])=>
         `<span class="fact"><b>${escapeRockText(label)}</b> ${escapeRockText(value)}</span>`
       ).join('');
@@ -730,6 +905,7 @@ function renderRockPages(){
         <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.name)} · ${escapeRockText(category.title)}</div><h2 class="sec-title">${escapeRockText(rock.name)}</h2><div class="latin">${escapeRockText(rock.english)}</div></div>
         ${characterCard}
         <div class="rock-intro"><b>基本概述：</b>${escapeRockText(rock.overview)}</div>
+        ${mineralSection}
         <div class="rock-detail-grid">
           <section class="rock-group"><h3>形成与成因</h3><p>${escapeRockText(rock.formation)}</p></section>
           <section class="rock-group"><h3>主要特征</h3><p>${escapeRockText(rock.features)}</p></section>
@@ -794,11 +970,44 @@ function renderRockPages(){
   document.body.insertAdjacentHTML('beforeend',views.join(''));
 }
 renderRockPages();
+function renderMineralPages(){
+  const views=mineralCatalog.map(m=>{
+    const related=Object.entries(rockMineralMap)
+      .filter(([rid,ids])=>ids.includes(m.id))
+      .map(([rid])=>allRocksById.get(rid))
+      .filter(Boolean);
+    const relatedHtml=related.map(r=>`<button type="button" class="mineral-chip" onclick="go('rock-item-${escapeRockText(r.id)}')"><b>${escapeRockText(r.name)}</b><span>${escapeRockText(r.english)}</span></button>`).join('');
+    const facts=[['矿物类别',m.category],['化学式',m.formula],['莫氏硬度',m.hardness],['常见产状',m.occurrence]]
+      .map(([label,value])=>`<span class="fact"><b>${escapeRockText(label)}</b> ${escapeRockText(value)}</span>`).join('');
+    return `<section class="view rock-detail rock-item-page" id="v-rock-mineral-${escapeRockText(m.id)}"><div class="wrap">
+      <div class="ocean-detail-nav">
+        <button class="back-link" onclick="go(lastRockView)">← 返回岩石详情</button>
+        <button class="back-link" onclick="go('land')">返回陆地之境</button>
+        <button class="back-link" onclick="go('map')">返回探索地图</button>
+      </div>
+      <div class="sec-head"><div class="sec-kicker">MINERAL · 组成矿物</div><h2 class="sec-title">${escapeRockText(m.name)}</h2><div class="latin">${escapeRockText(m.english)} · ${escapeRockText(m.category)}</div></div>
+      <div class="rock-intro"><b>基本概述：</b>${escapeRockText(m.overview)}</div>
+      <div class="rock-detail-grid">
+        <section class="rock-group"><h3>化学组成</h3><p>${escapeRockText(m.formula)}</p></section>
+        <section class="rock-group"><h3>主要特征</h3><p>${escapeRockText(m.features)}</p></section>
+      </div>
+      <div class="facts">${facts}</div>
+      <section class="rock-group mineral-group"><h3>常见于以下岩石</h3><p class="mineral-note">点击下方岩石，可返回查看它的岩石档案与完整矿物组成：</p>
+        <div class="mineral-list">${relatedHtml}</div></section>
+    </div></section>`;
+  });
+  document.body.insertAdjacentHTML('beforeend',views.join(''));
+}
+renderMineralPages();
+
 
 function stopVideos(){
   document.querySelectorAll('video').forEach(v=>{v.pause();});
 }
+let lastRockView='land';
 function go(view, target){
+  const prevView=document.querySelector('.view.active')?.id?.slice(2)||'land';
+  if(view.startsWith('rock-mineral-')&&prevView.startsWith('rock-item-'))lastRockView=prevView;
   const oceanTargets={
     'zone-shallow':'ocean-detail-trilobite',
     'zone-open':'ocean-detail-aquamarine',
