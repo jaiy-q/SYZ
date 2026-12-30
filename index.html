@@ -250,21 +250,21 @@ body{background:
 .ocean-detail-grid{display:block;margin-top:22px}
 .rock-detail-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;align-items:start}
 .rock-detail-content .rock-intro{grid-column:1/-1}
-.ocean-detail-media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:18px;align-items:stretch;margin:22px 0 4px}
-.ocean-detail-media .char-card{align-items:center;gap:20px;padding:24px;height:100%}
+.ocean-detail-media{display:block;margin:22px 0 4px}
+.ocean-detail-media .char-card{align-items:center;gap:20px;padding:24px;height:auto;max-width:640px;margin:0 auto}
 .ocean-detail-media .char-card .portrait{width:clamp(120px,13vw,176px)}
 .ocean-detail-media .char-card h4{font-size:26px}
 .ocean-detail-media .char-card .sub{font-size:13px;margin:8px 0 12px}
 .ocean-detail-media .char-card .say{font-size:15px}
+.rock-detail-content .video-box,.rock-detail-content .video-slot{grid-column:1/-1;width:100%;max-width:760px;margin:4px auto}
+.rock-detail-content .quote,.rock-detail-content .traits,.rock-detail-content .facts,.rock-detail-content .rock-card{grid-column:1/-1}
 @media(max-width:820px){
-  .ocean-detail-media .char-card{gap:16px;padding:16px}
+  .ocean-detail-media .char-card{max-width:none;gap:16px;padding:16px}
   .ocean-detail-media .char-card .portrait{width:104px}
   .ocean-detail-media .char-card h4{font-size:21px}
   .ocean-detail-media .char-card .sub{font-size:12px;margin:6px 0 10px}
   .ocean-detail-media .char-card .say{font-size:13px}
 }
-.ocean-detail-media .video-box,.ocean-detail-media .video-slot{align-self:center;width:100%}
-.ocean-detail-media .rock-card{grid-column:1/-1}
 .ocean-detail-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .ocean-detail-nav .back-link{margin:0}
 .identity-note{display:inline-flex;align-items:center;margin-top:8px;padding:4px 10px;border:1px solid rgba(79,195,232,.42);border-radius:999px;color:#9ee3ff;background:rgba(79,195,232,.08);font-size:11px}
@@ -679,18 +679,18 @@ function renderOceanPages(){
           <div class="char-card"><div class="portrait"><img src="${escapeRockText(role.image)}" alt="${escapeRockText(role.name)} · ${escapeRockText(role.identity)}"></div>
             <div><h4>${escapeRockText(role.name)}</h4><div class="sub">${escapeRockText(role.subtitle)}</div><div class="say">「${escapeRockText(role.quote)}」</div></div>
           </div>
-          ${media}
-          ${role.relatedView?`<button type="button" class="rock-card" onclick="go('${escapeRockText(role.relatedView)}')">${escapeRockText(role.relatedLabel)}</button>`:''}
         </aside>
         <div class="ocean-detail-grid">
           <div class="rock-detail-content">
             <div class="rock-intro"><b>基本概述：</b>${escapeRockText(role.overview)}</div>
+            ${media}
             <section class="rock-group"><h3>形成与来历</h3><p>${escapeRockText(role.formation)}</p></section>
             <section class="rock-group"><h3>主要特征</h3><p>${escapeRockText(role.features)}</p></section>
-            <section class="rock-group"><h3>角色性格</h3><p>${escapeRockText(role.personality)}</p></section>
-            <div class="facts">${facts}</div>
             <div class="quote">${escapeRockText(role.quote)}</div>
             <div class="traits">${traits}</div>
+            <section class="rock-group"><h3>角色性格</h3><p>${escapeRockText(role.personality)}</p></section>
+            <div class="facts">${facts}</div>
+            ${role.relatedView?`<button type="button" class="rock-card" onclick="go('${escapeRockText(role.relatedView)}')">${escapeRockText(role.relatedLabel)}</button>`:''}
           </div>
         </div></div></section>`);
     });
