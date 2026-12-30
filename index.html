@@ -90,9 +90,10 @@ body{background:
   font-family:"Songti SC","SimSun",serif}
 .intro-line{max-width:640px;color:var(--muted);line-height:2;font-size:14px;margin-top:16px;letter-spacing:.05em}
 
-.cover-emblem{width:clamp(168px,20vw,232px);aspect-ratio:1/1;margin:28px auto 22px;
-  border-radius:50%;filter:drop-shadow(0 16px 38px rgba(0,0,0,.5))}
-.cover-emblem svg{width:100%;height:100%;display:block}
+.cover-emblem{width:clamp(196px,24vw,280px);aspect-ratio:1/1;margin:28px auto 22px;
+  border-radius:50%;overflow:hidden;background:#f3ede1;
+  border:3px solid var(--gold);box-shadow:0 0 0 7px rgba(224,190,124,.12),0 18px 44px rgba(0,0,0,.5)}
+.cover-emblem img{width:100%;height:100%;object-fit:cover;display:block}
 .portrait{width:100%;aspect-ratio:1/1.15;border-radius:50% 50% 46% 46% / 48% 48% 40% 40%;
   overflow:hidden;border:2px solid rgba(224,190,124,.55);position:relative;
   background:#f3ede1;box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 5px rgba(224,190,124,.08);
@@ -278,35 +279,14 @@ body{background:
 <!-- ============ VIEW 1 : COVER ============ -->
 <section class="view cover active" id="v-cover">
   <div class="wrap">
-    <div class="eyebrow">AI · GEOLOGICAL ANTHROPOMORPHIC IP UNIVERSE</div>
+    <div class="eyebrow">AI · OCEAN &amp; GEOLOGICAL ANTHROPOMORPHIC IP UNIVERSE</div>
     <h1 class="title">石语者</h1>
     <div class="subtitle">AI 地质拟人互动平台</div>
     <div class="slogan">「 岁月失语，唯石能言。 」</div>
-    <p class="intro-line">以地质岩石、矿物与化石为原型，借 AIGC 赋予它们生命与故事。<br>让沉默亿万年的石头，开口讲述地球的秘密。</p>
+    <p class="intro-line">一方古海，一片大陆。以海洋生灵、岩石、矿物与化石为原型，借 AIGC 赋予它们生命与故事。<br>从浅海三叶虫、远洋海蓝宝石到深海玄武岩与陆地三大岩类，共听地球亿万年的故事。</p>
 
     <div class="cover-emblem">
-      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="石语者徽章：岩层、晶体与古海">
-        <defs>
-          <radialGradient id="emBg" cx="50%" cy="42%"><stop offset="0" stop-color="#1b3f57"/><stop offset="1" stop-color="#081622"/></radialGradient>
-          <linearGradient id="emCrystal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8f5ff" stop-opacity=".85"/><stop offset=".5" stop-color="#4fc3e8" stop-opacity=".5"/><stop offset="1" stop-color="#1d6f9c" stop-opacity=".65"/></linearGradient>
-          <linearGradient id="emRock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a06a" stop-opacity=".5"/><stop offset="1" stop-color="#5a3a24" stop-opacity=".45"/></linearGradient>
-        </defs>
-        <circle cx="120" cy="120" r="114" fill="url(#emBg)" stroke="#e0be7c" stroke-width="2.4"/>
-        <circle cx="120" cy="120" r="102" fill="none" stroke="rgba(224,190,124,.42)" stroke-width="1" stroke-dasharray="3 7"/>
-        <path d="M34 168 L74 104 L98 132 L124 84 L166 138 L186 116 L206 168 Z" fill="url(#emRock)" stroke="#e0be7c" stroke-width="1.8" stroke-linejoin="round"/>
-        <g fill="none" stroke="#f6dc9e" stroke-width="2" stroke-opacity=".65" stroke-linecap="round">
-          <path d="M44 152 Q82 140 120 152 T196 152"/>
-          <path d="M40 164 Q82 152 120 164 T200 164"/>
-        </g>
-        <polygon points="120,44 146,60 146,110 120,128 94,110 94,60" fill="url(#emCrystal)" stroke="#bfefff" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M94 60 L120 76 L146 60 M120 76 V128" fill="none" stroke="#eafaff" stroke-width="1.6" stroke-opacity=".85"/>
-        <path d="M106 68 V102" stroke="#ffffff" stroke-width="1.8" stroke-opacity=".5"/>
-        <g fill="none" stroke="#7fe3ff" stroke-width="2" stroke-opacity=".8" stroke-linecap="round">
-          <path d="M48 184 Q72 176 96 184 T144 184 T192 184"/>
-          <path d="M62 196 Q84 189 106 196 T150 196 T186 196"/>
-        </g>
-        <circle cx="120" cy="28" r="2.5" fill="#f6dc9e"/><circle cx="120" cy="212" r="2.5" fill="#f6dc9e"/>
-      </svg>
+      <img src="assets/cover-mascot.webp" alt="石语者 Q 版卡通形象：一手托海浪、一手托晶体，融合海洋与陆地元素">
     </div>
 
     <button class="cta" onclick="go('map')">开启石语世界 · 探索地图 <span>→</span></button>
