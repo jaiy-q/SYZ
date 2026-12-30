@@ -222,10 +222,11 @@ body{background:
 .rock-intro b{color:var(--gold-bright)}
 .rock-category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:20px}
 .rock-category-card{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:pointer;
-  padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);transition:.25s}
+  padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--panel);transition:.25s}
 .rock-category-card:hover,.rock-list-card:hover{transform:translateY(-3px);border-color:var(--gold)}
-.rock-category-card h3{font-size:16px;color:var(--gold-bright);letter-spacing:.06em}
-.rock-category-card p,.rock-list-card p{font-size:12px;color:#c7d5de;line-height:1.8}
+.rock-category-card h3{font-size:clamp(20px,2.2vw,24px);line-height:1.35;margin-bottom:10px;color:var(--gold-bright);letter-spacing:.06em}
+.rock-category-card p{margin:0;font-size:13px;color:#c7d5de;line-height:1.85}
+.rock-list-card p{font-size:12px;color:#c7d5de;line-height:1.8}
 .rock-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:20px}
 .rock-list-card{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:pointer;
   padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:.25s}
@@ -854,8 +855,31 @@ function renderRockPages(){
   const categoryTarget=category=>category.categories?.length
     ?`rock-category-${escapeRockText(category.id)}`
     :`rock-list-${escapeRockText(category.id)}`;
+  const categoryBriefs={
+    'igneous-extrusive':'岩浆喷出地表或海底后迅速冷却凝固形成，因降温快，常呈细粒、隐晶质或玻璃质，也常见气孔与流纹，是洋壳与火山地貌的主要组成。',
+    'igneous-intrusive':'岩浆在地下深处缓慢冷却结晶形成，矿物晶体有充足时间长大，多呈中粗粒等粒结构，常以岩基、岩株产出，需经抬升剥蚀才出露地表。',
+    'igneous-extrusive-acid':'二氧化硅含量高（通常大于 63%），颜色偏浅、岩浆黏度大，喷发往往较剧烈；常见流纹岩、黑曜岩与浮岩，多分布于大陆火山弧与裂谷带。',
+    'igneous-extrusive-intermediate':'二氧化硅含量介于酸性与基性之间（约 52%–63%），颜色中等、黏度适中；以安山岩、英安岩为代表，常见于板块俯冲带的火山活动区。',
+    'igneous-extrusive-basic':'二氧化硅含量约 45%–52%，富含铁镁，岩浆流动性好、颜色较深；玄武岩是最典型的代表，也是大洋地壳的主体，常形成熔岩流与柱状节理。',
+    'igneous-extrusive-ultrabasic':'二氧化硅含量低于 45%，铁镁极高、颜色深黑，熔岩黏度低但极为罕见；代表岩种为科马提岩，多见于太古宙绿岩带等与地幔柱活动相关的火山区。',
+    'igneous-intrusive-acid':'二氧化硅含量高，以石英、钾长石和斜长石为主，颜色浅、硬度较高；花岗岩是最常见的代表，常构成大陆地壳上层的巨大岩基。',
+    'igneous-intrusive-intermediate':'二氧化硅含量中等，以斜长石和角闪石为主要矿物，色率介于深浅之间；闪长岩、花岗闪长岩较典型，多与造山带岩浆活动有关。',
+    'igneous-intrusive-basic':'二氧化硅含量中等偏低，富含辉石与基性斜长石，颜色较深、密度较大；辉长岩与辉绿岩为代表，常形成岩床、岩墙及层状侵入体。',
+    'igneous-intrusive-ultrabasic':'二氧化硅含量最低，几乎不含石英，以橄榄石、辉石为主，密度高、颜色深黑；橄榄岩、纯橄岩是地幔的主要岩石，也常伴生铬、镍矿。',
+    'sedimentary-exogenous':'由母岩风化或火山喷发产生的物质，经搬运、沉积与固结形成；按物源与粒级再分为陆源碎屑岩和火山碎屑岩，常保存层理、波痕等沉积构造。',
+    'sedimentary-terrigenous':'陆地母岩风化崩解的矿物与岩屑，经水流、风或冰川搬运后沉积胶结而成；按碎屑粒径从大到小常见砾岩、砂岩与页岩，是重要的储油储水岩层。',
+    'sedimentary-volcaniclastic':'由火山喷发直接产生的火山弹、岩块、晶屑与火山灰等碎屑堆积固结而成，兼有火山与沉积作用特征；按粒级常见集块岩、火山角砾岩与凝灰岩。',
+    'sedimentary-endogenous':'由水体中溶解的盐类或生物产物在盆地内部沉淀、成岩形成，受蒸发与酸碱度变化控制；包括碳酸盐岩、蒸发岩、硅质岩及可燃有机岩等。',
+    'sedimentary-carbonate':'以方解石、白云石等碳酸盐矿物为主，可由生物骨骼堆积或化学沉淀形成；石灰岩、白云岩、泥灰岩最常见，常发育喀斯特地貌与油气储层。',
+    'sedimentary-evaporite':'在封闭或半封闭盆地中，水体强烈蒸发使盐分依次过饱和沉淀而形成；常见石膏岩、岩盐等，指示干旱炎热古气候，也是重要的盐类矿产来源。',
+    'sedimentary-siliceous':'以二氧化硅矿物为主，可由硅质生物遗骸堆积或热液、海水中的硅质沉淀形成；燧石、硅藻土、放射虫硅质岩较常见，质地致密、抗风化能力强。',
+    'sedimentary-chemical-rich':'铁、锰、磷、铝等元素在特定水体或风化壳中富集沉淀形成的沉积岩或沉积矿层；常呈结核状、层状产出，与古气候、生物地球化学作用密切相关。',
+    'sedimentary-organic':'由植物、藻类等有机质在缺氧环境下堆积，经埋藏、成岩与变质作用转化而成；煤与油页岩是典型代表，既是能源矿产，也保存了古环境信息。',
+    'metamorphic-foliated':'在定向压力为主的区域变质作用下，片状、柱状矿物平行排列，形成板理、片理或片麻理；板岩、片岩、片麻岩按变质程度递增出现。',
+    'metamorphic-nonfoliated':'以温度与交代作用为主、定向压力较弱时形成，矿物均匀重结晶，无明显定向排列；大理岩、石英岩、角岩呈块状，常由碳酸盐岩或砂岩变质而来。'
+  };
   const renderCategoryCards=categories=>categories.map(category=>
-    `<button type="button" class="rock-category-card" onclick="go('${categoryTarget(category)}')"><h3>${escapeRockText(category.title)}</h3></button>`
+    `<button type="button" class="rock-category-card" onclick="go('${categoryTarget(category)}')"><h3>${escapeRockText(category.title)}</h3><p>${escapeRockText(categoryBriefs[category.id]||'')}</p></button>`
   ).join('');
   const renderList=(type,category,parentView)=>{
     const rockCards=category.rocks.map(rock=>
