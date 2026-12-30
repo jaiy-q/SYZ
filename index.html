@@ -908,9 +908,7 @@ function renderRockPages(){
     views.push(`<section class="view rock-detail rock-type-page" id="v-rock-${escapeRockText(type.id)}"><div class="wrap">
       <button class="back-link" onclick="go('land')">← 返回陆地之境</button>
       <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.english)}</div><h2 class="sec-title">${escapeRockText(type.name)}</h2></div>
-      <div class="rock-category-grid">${renderCategoryCards(type.categories)}</div>
-      ${type.id==='igneous'?`<div class="rock-group"><h3>火山岩相关矿物角色</h3><p class="group-note">葡萄石常见于玄武岩气孔中的热液次生矿物，不是火成岩类别。</p>
-        <button type="button" class="rock-list-card" onclick="go('rock-mineral-prehnite')"><h3>葡葡 · 葡萄石</h3><p>走进玄武岩气孔中的绿色次生矿物 →</p></button></div>`:''}</div></section>`);
+      <div class="rock-category-grid">${renderCategoryCards(type.categories)}</div></div></section>`);
     if(type.id==='igneous'){
       views.push(`<section class="view rock-detail rock-item-page" id="v-rock-mineral-prehnite"><div class="wrap">
         <div class="ocean-detail-nav">
