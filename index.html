@@ -258,6 +258,19 @@ body{background:
 .ocean-detail-media .char-card .say{font-size:15px}
 .rock-detail-content .video-box,.rock-detail-content .video-slot{grid-column:1/-1;width:100%;max-width:760px;margin:4px auto}
 .rock-detail-content .quote,.rock-detail-content .traits,.rock-detail-content .facts,.rock-detail-content .rock-card{grid-column:1/-1}
+.has-rock-video>.wrap>.char-card{align-items:center;gap:20px;padding:24px;height:auto;max-width:640px;margin:0 auto}
+.has-rock-video>.wrap>.char-card .portrait{width:clamp(120px,13vw,176px)}
+.has-rock-video>.wrap>.char-card h4{font-size:26px}
+.has-rock-video>.wrap>.char-card .sub{font-size:13px;margin:8px 0 12px}
+.has-rock-video>.wrap>.char-card .say{font-size:15px}
+.has-rock-video>.wrap>.video-box{width:100%;max-width:760px;margin:18px auto}
+@media(max-width:820px){
+  .has-rock-video>.wrap>.char-card{max-width:none;gap:16px;padding:16px}
+  .has-rock-video>.wrap>.char-card .portrait{width:104px}
+  .has-rock-video>.wrap>.char-card h4{font-size:21px}
+  .has-rock-video>.wrap>.char-card .sub{font-size:12px;margin:6px 0 10px}
+  .has-rock-video>.wrap>.char-card .say{font-size:13px}
+}
 @media(max-width:820px){
   .ocean-detail-media .char-card{max-width:none;gap:16px;padding:16px}
   .ocean-detail-media .char-card .portrait{width:104px}
@@ -483,7 +496,7 @@ const rockCatalog=[
           {id:'dacite',name:'英安岩',english:'Dacite',brief:'长英质至中性喷出岩，常见斑状结构。',overview:'英安岩是常见的喷出岩，整体成分通常介于安山岩与流纹岩之间，富含斜长石并常含石英。',formation:'熔岩喷出后较快冷却；喷发前形成的斑晶可嵌在细粒或玻璃质基质中。',features:'常见斜长石、石英及角闪石或辉石等矿物，颜色和结构随具体岩石而异。',key:'英安岩处于中性至长英质成分范围，不能只凭名称把所有样品划入固定的单一成分界线。',facts:[['类别','中性至长英质喷出岩'],['常见矿物','斜长石、石英'],['常见结构','细粒、斑状']]}
         ]},
         {id:'igneous-extrusive-basic',title:'基性',rocks:[
-          {id:'basalt',name:'玄武岩',english:'Basalt',brief:'常见细粒镁铁质喷出岩，也是洋壳的重要组成岩石。',overview:'玄武岩是常见的镁铁质火山岩，通常含基性斜长石和辉石，也可含橄榄石。',formation:'玄武质熔岩喷出地表或海底后较快冷却，通常形成细粒结构；气体逸出可留下气孔。',features:'多呈深色、细粒，部分熔岩流可形成柱状节理或气孔构造；这些特征并非每块玄武岩都具备。',key:'玄武岩广布于洋壳和火山熔岩流中；粗粒的辉长岩是其常见侵入岩成分对应类型。',facts:[['类别','镁铁质喷出岩'],['常见结构','细粒'],['常见构造','局部可见气孔、柱状节理']],
+          {id:'basalt',name:'玄武岩',english:'Basalt',brief:'常见细粒镁铁质喷出岩，也是洋壳的重要组成岩石。',overview:'玄武岩是常见的镁铁质火山岩，通常含基性斜长石和辉石，也可含橄榄石。',character:{name:'玄仔',image:'assets/basalt.png?v=20261230',subtitle:'熔心少年 · 大地基石',quote:'别看我冷，我心里还留着一千二百度。',identity:'玄武岩 · 基性喷出岩'},video:'assets/intro-basalt.mp4',formation:'玄武质熔岩喷出地表或海底后较快冷却，通常形成细粒结构；气体逸出可留下气孔。',features:'多呈深色、细粒，部分熔岩流可形成柱状节理或气孔构造；这些特征并非每块玄武岩都具备。',key:'玄武岩广布于洋壳和火山熔岩流中；粗粒的辉长岩是其常见侵入岩成分对应类型。',facts:[['类别','镁铁质喷出岩'],['常见结构','细粒'],['常见构造','局部可见气孔、柱状节理']],
         }
         ]},
         {id:'igneous-extrusive-ultrabasic',title:'超基性',rocks:[
@@ -912,14 +925,18 @@ function renderRockPages(){
         ?`<div class="char-card"><div class="portrait"><img src="${escapeRockText(rock.character.image)}" alt="${escapeRockText(rock.character.name)} · ${escapeRockText(rock.character.identity)}"></div>
             <div><h4>${escapeRockText(rock.character.name)}</h4><div class="sub">${escapeRockText(rock.character.subtitle)}</div><div class="say">「${escapeRockText(rock.character.quote)}」</div></div></div>`
         :'';
-      const characterTraits=rock.character
+      const characterTraits=rock.character?.personality
         ?`<section class="rock-group"><h3>角色性格</h3><p>${escapeRockText(rock.character.personality)}</p><div class="traits">${rock.character.traits.map(trait=>`<span class="trait">${escapeRockText(trait)}</span>`).join('')}</div></section>`
         :'';
-      views.push(`<section class="view rock-detail rock-item-page" id="v-rock-item-${escapeRockText(rock.id)}"><div class="wrap">
+      const characterVideo=rock.video
+        ?`<div class="video-box"><video controls preload="metadata" poster="${escapeRockText(rock.character?.image||'')}" playsinline><source src="${escapeRockText(rock.video)}" type="video/mp4">您的浏览器不支持 HTML5 视频播放。</video></div>`
+        :'';
+      views.push(`<section class="view rock-detail rock-item-page${rock.video?' has-rock-video':''}" id="v-rock-item-${escapeRockText(rock.id)}"><div class="wrap">
         <button class="back-link" onclick="go('rock-list-${escapeRockText(category.id)}')">← 返回${escapeRockText(category.title)}列表</button>
         <div class="sec-head"><div class="sec-kicker">${escapeRockText(type.name)} · ${escapeRockText(category.title)}</div><h2 class="sec-title">${escapeRockText(rock.name)}</h2><div class="latin">${escapeRockText(rock.english)}</div></div>
         ${characterCard}
         <div class="rock-intro"><b>基本概述：</b>${escapeRockText(rock.overview)}</div>
+        ${characterVideo}
         ${mineralSection}
         <div class="rock-detail-grid">
           <section class="rock-group"><h3>形成与成因</h3><p>${escapeRockText(rock.formation)}</p></section>
